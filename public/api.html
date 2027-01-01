@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel — mineplay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #09090b;
+      --bg-surface: #121216;
+      --bg-card: #22222a;
+      --bg-card-hover: #2d2d37;
+      --bg-input: #191920;
+      --bg-tab-inactive: #32323e;
+      --text-primary: #fafafa;
+      --text-secondary: #e4e4e7;
+      --text-muted: #b4b4bd;
+      --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
+      --active-translucent: rgba(139, 92, 246, 0.22);
+      --danger: #ef4444;
+      --danger-translucent: rgba(239, 68, 68, 0.16);
+      --success: #22c55e;
+      --success-translucent: rgba(34, 197, 94, 0.16);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --nav-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding-top: var(--nav-height);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      scrollbar-width: none;
+    }
+
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .navbar {
+      background-color: #09090b;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 100;
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: var(--nav-height);
+      padding: 0 24px;
+      gap: 16px;
+      width: 100%;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .brand {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-transform: lowercase;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .admin-badge {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--active-translucent);
+      color: #d8b4fe;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .user-chip {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 5px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      max-width: 240px;
+    }
+
+    .user-chip.visible {
+      display: inline-flex;
+    }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-tab-inactive);
+      flex-shrink: 0;
+    }
+
+    .user-email {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s, transform 0.12s;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--bg-tab-inactive);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #40404f;
+    }
+
+    .btn-ghost-danger {
+      background: var(--danger-translucent);
+      color: #fca5a5;
+      padding: 6px 12px;
+      font-size: 0.7rem;
+    }
+
+    .btn-ghost-danger:hover:not(:disabled) {
+      background: rgba(239, 68, 68, 0.28);
+      color: #ffffff;
+    }
+
+    .page-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px;
+      width: 100%;
+    }
+
+    /* Auth Gate */
+    .auth-gate {
+      min-height: calc(100dvh - var(--nav-height) - 96px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 0;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      text-align: center;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .auth-icon-wrap {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--active-translucent);
+      color: #d8b4fe;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .auth-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .auth-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    .google-btn {
+      width: 100%;
+      padding: 11px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #ffffff;
+      color: #09090b;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.12s;
+    }
+
+    .google-btn:hover:not(:disabled) {
+      background: #f4f4f5;
+    }
+
+    .google-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .auth-status {
+      font-size: 0.72rem;
+      color: #fca5a5;
+      min-height: 18px;
+    }
+
+    /* Admin Dashboard */
+    .admin-workspace {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .admin-workspace.active {
+      display: flex;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .panel-subtitle {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .field-hint {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .input-control:focus {
+      border-color: var(--primary);
+      background: #1e1e27;
+    }
+
+    .input-control::placeholder {
+      color: #7c7c89;
+    }
+
+    .anime-preview-banner {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .anime-preview-banner.visible {
+      display: flex;
+    }
+
+    .anime-preview-cover {
+      width: 40px;
+      height: 54px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: var(--bg-tab-inactive);
+      flex-shrink: 0;
+    }
+
+    .anime-preview-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .anime-preview-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .anime-preview-sub {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+    }
+
+    .episodes-queue {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .episode-row-card {
+      display: grid;
+      grid-template-columns: 115px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .path-preview-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #14141a;
+      border: 1px dashed rgba(139, 92, 246, 0.45);
+      font-size: 0.68rem;
+      color: #d8b4fe;
+      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .action-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+
+    .action-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toast-banner {
+      display: none;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.74rem;
+      font-weight: 500;
+    }
+
+    .toast-banner.visible {
+      display: block;
+    }
+
+    .toast-banner.success {
+      background: var(--success-translucent);
+      color: #86efac;
+    }
+
+    .toast-banner.error {
+      background: var(--danger-translucent);
+      color: #fca5a5;
+    }
+
+    /* Existing Episodes Inspector */
+    .existing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 440px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .existing-list::-webkit-scrollbar {
+      display: none;
+    }
+
+    .existing-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .existing-item-info {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .existing-ep-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .existing-ep-url {
+      font-size: 0.65rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-state {
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+    }
+
+    .site-footer {
+      width: 100%;
+      margin-top: 24px;
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    @media (max-width: 900px) {
+      .admin-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --nav-height: 58px;
+      }
+      .nav-container {
+        padding: 0 14px;
+        gap: 10px;
+      }
+      .user-email {
+        display: none;
+      }
+      .page-container {
+        padding: 16px 14px;
+      }
+      .panel-card {
+        padding: 16px 14px;
+      }
+      .episode-row-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="brand" role="button" onclick="window.location.href='/'">mineplay</div>
+        <span class="admin-badge">Admin</span>
+      </div>
+
+      <div class="nav-right">
+        <div class="user-chip" id="userChip">
+          <img class="user-avatar" id="userAvatar" src="" alt="Admin">
+          <span class="user-email" id="userEmail"></span>
+        </div>
+        <button class="btn btn-secondary" id="signOutBtn" style="display:none;" onclick="signOutGoogle()">Keluar</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <!-- Step 1: Google Auth Gate -->
+    <section class="auth-gate" id="authGate">
+      <div class="auth-card">
+        <div class="auth-icon-wrap">
+          <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+          </svg>
+        </div>
+        <h1 class="auth-title">Login Admin mineplay</h1>
+        <p class="auth-desc">Masuk menggunakan akun Google untuk mengelola data episode anime pada path <strong>anime/{idanimelist}/{numberEpisodeList}/{vidiolink}</strong>.</p>
+
+        <button class="google-btn" id="googleSignInBtn" onclick="signInWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48">
+            <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+            <path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+            <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+            <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+          </svg>
+          <span>Lanjutkan dengan Google</span>
+        </button>
+
+        <div class="auth-status" id="authStatus"></div>
+      </div>
+    </section>
+
+    <!-- Step 2: Admin Workspace -->
+    <section class="admin-workspace" id="adminWorkspace">
+      <div class="admin-grid">
+        <!-- Form Input Anime & Episodes -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Input Episode Anime</h2>
+              <p class="panel-subtitle">Tambah satu atau beberapa episode sekaligus (+ Episode)</p>
+            </div>
+            <button class="btn btn-secondary" type="button" onclick="addEpisodeRow()">+ Episode</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="animeIdInput">ID Anime (AniList ID)</label>
+            <input class="input-control" type="number" id="animeIdInput" min="1" placeholder="Contoh: 21" oninput="handleAnimeIdChange()">
+            <span class="field-hint">Otomatis mengecek info anime di AniList & daftar episode tersimpan di Firebase.</span>
+          </div>
+
+          <div class="anime-preview-banner" id="animePreviewBanner">
+            <img class="anime-preview-cover" id="animePreviewCover" src="" alt="">
+            <div class="anime-preview-meta">
+              <div class="anime-preview-title" id="animePreviewTitle"></div>
+              <div class="anime-preview-sub" id="animePreviewSub"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Daftar Nomor Episode & Link Video</label>
+            <div class="episodes-queue" id="episodesQueue"></div>
+          </div>
+
+          <div class="path-preview-box" id="pathPreviewBox">
+            Path target: anime/{idanimelist}/{numberEpisodeList}/{vidiolink}
+          </div>
+
+          <div class="toast-banner" id="toastBanner"></div>
+
+          <div class="action-bar">
+            <div class="action-left">
+              <button class="btn btn-secondary" type="button" onclick="addEpisodeRow()">+ Episode</button>
+              <button class="btn btn-secondary" type="button" onclick="resetFormRows()">Reset</button>
+            </div>
+            <button class="btn btn-primary" id="saveEpisodesBtn" type="button" onclick="saveEpisodesToFirebase()">Simpan Episode</button>
+          </div>
+        </div>
+
+        <!-- Existing Episodes in Firebase -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Episode Tersimpan</h2>
+              <p class="panel-subtitle" id="existingEpisodesSubtitle">Masukkan ID Anime untuk melihat episode di Firebase</p>
+            </div>
+            <button class="btn btn-secondary" type="button" onclick="refreshExistingEpisodes()">Refresh</button>
+          </div>
+
+          <div class="existing-list" id="existingEpisodesList">
+            <div class="empty-state">Belum ada ID Anime yang dipilih.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    copyright 2k26 : support : <a href="mailto:mineplixhelp@gmail.com">mineplixhelp@gmail.com</a>
+  </footer>
+
+  <!-- Firebase SDK (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCdZkTVOW_TrOiKtsYwojUI5GHHVh_ZMwk",
+      authDomain: "mineplix-3d91c.firebaseapp.com",
+      databaseURL: "https://mineplix-3d91c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mineplix-3d91c",
+      storageBucket: "mineplix-3d91c.firebasestorage.app",
+      messagingSenderId: "932702850146",
+      appId: "1:932702850146:web:0933bde133e94b4254953b",
+      measurementId: "G-VTMMJV3HY7"
+    };
+
+    // Opsional: isi dengan email Gmail admin yang diizinkan. Biarkan kosong [] untuk mengizinkan semua akun Google.
+    const ALLOWED_ADMIN_EMAILS = [];
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const rtdb = firebase.database();
+    const googleProvider = new firebase.auth.GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    let rowCounter = 0;
+    let animeLookupTimer = null;
+    let currentDbListenerRef = null;
+
+    function isEmailAllowed(email) {
+      if (!Array.isArray(ALLOWED_ADMIN_EMAILS) || ALLOWED_ADMIN_EMAILS.length === 0) {
+        return true;
+      }
+      if (!email) return false;
+      return ALLOWED_ADMIN_EMAILS.map(e => e.toLowerCase().trim()).includes(email.toLowerCase().trim());
+    }
+
+    function setAuthStatus(msg, isError = true) {
+      const el = document.getElementById('authStatus');
+      if (!el) return;
+      el.innerText = msg || '';
+      el.style.color = isError ? '#fca5a5' : '#86efac';
+    }
+
+    async function signInWithGoogle() {
+      const btn = document.getElementById('googleSignInBtn');
+      btn.disabled = true;
+      setAuthStatus('Membuka login Google...', false);
+
+      try {
+        const result = await auth.signInWithPopup(googleProvider);
+        const user = result.user;
+        if (user && !isEmailAllowed(user.email)) {
+          await auth.signOut();
+          setAuthStatus(`Akun ${user.email} tidak memiliki akses admin.`);
+        } else {
+          setAuthStatus('');
+        }
+      } catch (err) {
+        if (err && err.code === 'auth/popup-blocked') {
+          try {
+            await auth.signInWithRedirect(googleProvider);
+            return;
+          } catch (redirectErr) {
+            setAuthStatus(redirectErr.message || 'Gagal login dengan Google.');
+          }
+        } else if (err && err.code !== 'auth/popup-closed-by-user') {
+          setAuthStatus((err && err.message) || 'Gagal login dengan Google.');
+        } else {
+          setAuthStatus('');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function signOutGoogle() {
+      detachDbListener();
+      await auth.signOut();
+    }
+
+    function detachDbListener() {
+      if (currentDbListenerRef) {
+        currentDbListenerRef.off();
+        currentDbListenerRef = null;
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toastBanner');
+      if (!toast) return;
+      toast.className = `toast-banner visible ${type}`;
+      toast.innerText = message;
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('toastBanner');
+      if (!toast) return;
+      toast.className = 'toast-banner';
+      toast.innerText = '';
+    }
+
+    function sanitizeSegmentKey(rawValue) {
+      return String(rawValue || '')
+        .trim()
+        .replace(/[.#$/\[\]]/g, '_')
+        .replace(/\s+/g, '_');
+    }
+
+    function createEpisodeRowElement(defaultEp = '', defaultLink = '') {
+      const id = ++rowCounter;
+      const div = document.createElement('div');
+      div.className = 'episode-row-card';
+      div.dataset.rowId = String(id);
+      div.innerHTML = `
+        <input
+          class="input-control ep-number-input"
+          type="text"
+          placeholder="No. Ep (cth: 1)"
+          value="${defaultEp}"
+          oninput="updatePathPreview()"
+        >
+        <input
+          class="input-control ep-link-input"
+          type="url"
+          placeholder="https://... (Link Video)"
+          value="${defaultLink}"
+          oninput="updatePathPreview()"
+        >
+        <button
+          class="btn btn-ghost-danger"
+          type="button"
+          title="Hapus baris episode"
+          onclick="removeEpisodeRow(${id})"
+        >Hapus</button>
+      `;
+      return div;
+    }
+
+    function addEpisodeRow(epVal = '', linkVal = '') {
+      const queue = document.getElementById('episodesQueue');
+      if (!queue) return;
+      const existingCount = queue.querySelectorAll('.episode-row-card').length;
+      const suggestedEp = epVal !== '' ? epVal : String(existingCount + 1);
+      queue.appendChild(createEpisodeRowElement(suggestedEp, linkVal));
+      updatePathPreview();
+    }
+
+    function removeEpisodeRow(rowId) {
+      const queue = document.getElementById('episodesQueue');
+      if (!queue) return;
+      const rows = queue.querySelectorAll('.episode-row-card');
+      if (rows.length <= 1) {
+        const firstEp = rows[0].querySelector('.ep-number-input');
+        const firstLink = rows[0].querySelector('.ep-link-input');
+        if (firstEp) firstEp.value = '1';
+        if (firstLink) firstLink.value = '';
+        updatePathPreview();
+        return;
+      }
+      const target = queue.querySelector(`.episode-row-card[data-row-id="${rowId}"]`);
+      if (target) target.remove();
+      updatePathPreview();
+    }
+
+    function resetFormRows() {
+      const queue = document.getElementById('episodesQueue');
+      if (!queue) return;
+      queue.innerHTML = '';
+      queue.appendChild(createEpisodeRowElement('1', ''));
+      hideToast();
+      updatePathPreview();
+    }
+
+    function getCollectedEpisodeEntries() {
+      const rows = Array.from(document.querySelectorAll('#episodesQueue .episode-row-card'));
+      return rows.map(row => {
+        const rawEp = (row.querySelector('.ep-number-input')?.value || '').trim();
+        const rawLink = (row.querySelector('.ep-link-input')?.value || '').trim();
+        const epKey = sanitizeSegmentKey(rawEp);
+        return { rawEp, epKey, rawLink };
+      });
+    }
+
+    function updatePathPreview() {
+      const previewEl = document.getElementById('pathPreviewBox');
+      if (!previewEl) return;
+
+      const animeIdRaw = (document.getElementById('animeIdInput')?.value || '').trim();
+      const animeId = sanitizeSegmentKey(animeIdRaw) || '{idanimelist}';
+      const entries = getCollectedEpisodeEntries().filter(e => e.epKey || e.rawLink);
+
+      if (!entries.length) {
+        previewEl.innerText = `Path target: anime/${animeId}/{numberEpisodeList}/{vidiolink}`;
+        return;
+      }
+
+      const lines = entries.map(e => {
+        const epSeg = e.epKey || '{numberEpisodeList}';
+        const linkSeg = e.rawLink ? encodeURIComponent(e.rawLink) : '{vidiolink}';
+        return `anime/${animeId}/${epSeg}/${linkSeg}`;
+      });
+      previewEl.innerText = lines.join('\n');
+    }
+
+    async function fetchAniListPreview(animeId) {
+      const banner = document.getElementById('animePreviewBanner');
+      const coverEl = document.getElementById('animePreviewCover');
+      const titleEl = document.getElementById('animePreviewTitle');
+      const subEl = document.getElementById('animePreviewSub');
+      if (!banner) return;
+
+      const parsedId = parseInt(animeId, 10);
+      if (!parsedId || parsedId <= 0) {
+        banner.classList.remove('visible');
+        return;
+      }
+
+      try {
+        const res = await fetch('https://graphql.anilist.co', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            query: `
+              query ($id: Int) {
+                Media(id: $id, type: ANIME) {
+                  id
+                  title { romaji english }
+                  format
+                  episodes
+                  coverImage { large }
+                }
+              }
+            `,
+            variables: { id: parsedId }
+          })
+        });
+        const json = await res.json();
+        const media = json?.data?.Media;
+        if (!media) {
+          banner.classList.remove('visible');
+          return;
+        }
+        const title = media.title?.romaji || media.title?.english || `Anime #${media.id}`;
+        coverEl.src = media.coverImage?.large || '';
+        titleEl.innerText = title;
+        subEl.innerText = `ID: ${media.id} • ${media.format || 'ANIME'} • Total Ep: ${media.episodes || '?'}`;
+        banner.classList.add('visible');
+      } catch (e) {
+        banner.classList.remove('visible');
+      }
+    }
+
+    function extractVideoLinkFromNode(val) {
+      if (typeof val === 'string') return val;
+      if (val && typeof val === 'object') {
+        if (typeof val.vidiolink === 'string') return val.vidiolink;
+        if (typeof val.videoLink === 'string') return val.videoLink;
+        if (typeof val.url === 'string') return val.url;
+        const keys = Object.keys(val);
+        if (keys.length === 1) {
+          const singleKey = keys[0];
+          const inner = val[singleKey];
+          if (typeof inner === 'string') return inner;
+          try {
+            return decodeURIComponent(singleKey);
+          } catch (e) {
+            return singleKey;
+          }
+        }
+      }
+      return '';
+    }
+
+    function renderExistingEpisodes(animeId, rawData) {
+      const listEl = document.getElementById('existingEpisodesList');
+      const subEl = document.getElementById('existingEpisodesSubtitle');
+      if (!listEl || !subEl) return;
+
+      if (!animeId) {
+        subEl.innerText = 'Masukkan ID Anime untuk melihat episode di Firebase';
+        listEl.innerHTML = '<div class="empty-state">Belum ada ID Anime yang dipilih.</div>';
+        return;
+      }
+
+      subEl.innerText = `Path: anime/${animeId}`;
+
+      if (!rawData || typeof rawData !== 'object') {
+        listEl.innerHTML = '<div class="empty-state">Belum ada episode tersimpan untuk ID anime ini.</div>';
+        return;
+      }
+
+      const entries = Object.entries(rawData)
+        .filter(([k, v]) => k !== 'meta' && v != null && v !== false)
+        .sort((a, b) => {
+          const numA = parseFloat(String(a[0]).replace(/[^\d.]/g, ''));
+          const numB = parseFloat(String(b[0]).replace(/[^\d.]/g, ''));
+          if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) {
+            return numA - numB;
+          }
+          return String(a[0]).localeCompare(String(b[0]));
+        });
+
+      if (!entries.length) {
+        listEl.innerHTML = '<div class="empty-state">Belum ada episode tersimpan untuk ID anime ini.</div>';
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([epKey, val]) => {
+        const videoUrl = extractVideoLinkFromNode(val);
+        const safeEp = String(epKey).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `
+          <div class="existing-item">
+            <div class="existing-item-info">
+              <div class="existing-ep-tag">Episode ${epKey}</div>
+              <div class="existing-ep-url" title="${videoUrl}">${videoUrl || '(tersimpan)'}</div>
+            </div>
+            <button class="btn btn-ghost-danger" type="button" onclick="deleteEpisodeEntry('${animeId}', '${safeEp}')">Hapus</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function subscribeExistingEpisodes(animeId) {
+      detachDbListener();
+      const parsedId = sanitizeSegmentKey(animeId);
+      if (!parsedId) {
+        renderExistingEpisodes('', null);
+        return;
+      }
+
+      const ref = rtdb.ref(`anime/${parsedId}`);
+      currentDbListenerRef = ref;
+      ref.on('value', (snap) => {
+        renderExistingEpisodes(parsedId, snap.val());
+      }, () => {
+        renderExistingEpisodes(parsedId, null);
+      });
+    }
+
+    function refreshExistingEpisodes() {
+      const animeId = sanitizeSegmentKey((document.getElementById('animeIdInput')?.value || '').trim());
+      if (!animeId) {
+        showToast('Masukkan ID Anime terlebih dahulu.', 'error');
+        return;
+      }
+      subscribeExistingEpisodes(animeId);
+    }
+
+    async function deleteEpisodeEntry(animeId, epKey) {
+      if (!auth.currentUser) {
+        showToast('Silakan login Google terlebih dahulu.', 'error');
+        return;
+      }
+      try {
+        await rtdb.ref(`anime/${animeId}/${epKey}`).remove();
+        showToast(`Episode ${epKey} pada anime/${animeId} berhasil dihapus.`, 'success');
+      } catch (err) {
+        showToast(err.message || 'Gagal menghapus episode.', 'error');
+      }
+    }
+
+    function handleAnimeIdChange() {
+      const raw = (document.getElementById('animeIdInput')?.value || '').trim();
+      updatePathPreview();
+      clearTimeout(animeLookupTimer);
+      animeLookupTimer = setTimeout(() => {
+        fetchAniListPreview(raw);
+        subscribeExistingEpisodes(raw);
+      }, 300);
+    }
+
+    async function saveEpisodesToFirebase() {
+      hideToast();
+
+      if (!auth.currentUser || !isEmailAllowed(auth.currentUser.email)) {
+        showToast('Akses ditolak. Silakan login menggunakan akun Google admin.', 'error');
+        return;
+      }
+
+      const animeIdRaw = (document.getElementById('animeIdInput')?.value || '').trim();
+      const animeId = sanitizeSegmentKey(animeIdRaw);
+      if (!animeId) {
+        showToast('ID Anime wajib diisi.', 'error');
+        document.getElementById('animeIdInput').focus();
+        return;
+      }
+
+      const entries = getCollectedEpisodeEntries();
+      const validEntries = [];
+
+      for (const item of entries) {
+        if (!item.epKey && !item.rawLink) continue;
+        if (!item.epKey) {
+          showToast('Nomor Episode tidak boleh kosong pada baris link video.', 'error');
+          return;
+        }
+        if (!item.rawLink) {
+          showToast(`Link video untuk Episode ${item.epKey} wajib diisi.`, 'error');
+          return;
+        }
+        validEntries.push({
+          epKey: item.epKey,
+          videoLink: item.rawLink,
+          encodedLinkKey: encodeURIComponent(item.rawLink).replace(/[.#$/\[\]]/g, '_')
+        });
+      }
+
+      if (!validEntries.length) {
+        showToast('Tambahkan minimal satu episode beserta link videonya.', 'error');
+        return;
+      }
+
+      const saveBtn = document.getElementById('saveEpisodesBtn');
+      saveBtn.disabled = true;
+      saveBtn.innerText = 'Menyimpan...';
+
+      try {
+        const updates = {};
+        const timestamp = Date.now();
+        const adminEmail = auth.currentUser.email || '';
+
+        for (const entry of validEntries) {
+          // Struktur path: anime/{idanimelist}/{numberEpisodeList}/{vidiolink}
+          updates[`anime/${animeId}/${entry.epKey}/${entry.encodedLinkKey}`] = entry.videoLink;
+        }
+        updates[`anime/${animeId}/meta/updatedAt`] = timestamp;
+        updates[`anime/${animeId}/meta/updatedBy`] = adminEmail;
+
+        await rtdb.ref().update(updates);
+        showToast(
+          `Berhasil menyimpan ${validEntries.length} episode ke anime/${animeId}/{numberEpisodeList}/{vidiolink}.`,
+          'success'
+        );
+      } catch (err) {
+        showToast(err.message || 'Gagal menyimpan episode ke Firebase.', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerText = 'Simpan Episode';
+      }
+    }
+
+    auth.onAuthStateChanged((user) => {
+      const authGate = document.getElementById('authGate');
+      const workspace = document.getElementById('adminWorkspace');
+      const userChip = document.getElementById('userChip');
+      const userAvatar = document.getElementById('userAvatar');
+      const userEmail = document.getElementById('userEmail');
+      const signOutBtn = document.getElementById('signOutBtn');
+
+      if (user && isEmailAllowed(user.email)) {
+        authGate.style.display = 'none';
+        workspace.classList.add('active');
+        userChip.classList.add('visible');
+        userAvatar.src = user.photoURL || '';
+        userEmail.innerText = user.email || user.displayName || 'Admin';
+        signOutBtn.style.display = 'inline-flex';
+        setAuthStatus('');
+
+        if (!document.querySelector('#episodesQueue .episode-row-card')) {
+          resetFormRows();
+        }
+      } else {
+        detachDbListener();
+        authGate.style.display = 'flex';
+        workspace.classList.remove('active');
+        userChip.classList.remove('visible');
+        signOutBtn.style.display = 'none';
+      }
+    });
+
+    resetFormRows();
+  </script>
+</body>
+</html>
