@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://img.shields.io/badge/%E2%AD%90_mineplix_store_learn-Privat_repo!-ffc107?style=for-the-badge" alt="Star Repo">
+<img src="https://img.shields.io/badge/%E2%AD%90_tracker-anime_repo!-ffc107?style=for-the-badge" alt="Star Repo">
 
 <br><br>
 
