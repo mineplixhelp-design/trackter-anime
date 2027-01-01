@@ -4,7 +4,7 @@
 
 <br><br>
 
-<a href="https://github.com/mineplixhelp-design/Mineplix-Store" target="_blank">
+<a href="https://github.com/mineplixhelp-design/trackter-anime" target="_blank">
 </a>
 
 <p>
