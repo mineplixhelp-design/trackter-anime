@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,9 +17,11 @@
       --text-muted: #b4b4bd;
       --primary: #8b5cf6;
       --primary-hover: #7c3aed;
+      --primary-dark: #6d28d9;
       --active-translucent: rgba(139, 92, 246, 0.24);
       --glass-bg: rgba(9, 9, 11, 0.45);
       --glass-bg-hover: rgba(9, 9, 11, 0.68);
+      --glass-white: rgba(255, 255, 255, 0.28);
       --glass-blur: blur(10px);
       --radius-sm: 10px;
       --radius-md: 14px;
@@ -621,9 +623,10 @@
       width: 100%;
       height: 5px;
       border-radius: var(--radius-pill);
-      background: var(--glass-bg);
+      background: var(--glass-white);
       backdrop-filter: var(--glass-blur);
       -webkit-backdrop-filter: var(--glass-blur);
+      border: none;
       overflow: visible;
       transition: height 0.14s ease;
     }
@@ -640,7 +643,7 @@
       bottom: 0;
       width: 0%;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.68);
       pointer-events: none;
       transition: width 0.16s ease;
       z-index: 1;
@@ -665,7 +668,7 @@
       width: 12px;
       height: 12px;
       border-radius: 50%;
-      background: #ffffff;
+      background: var(--primary-dark);
       transform: translate(-50%, -50%) scale(0.85);
       transition: transform 0.14s ease;
       pointer-events: none;
@@ -728,6 +731,10 @@
     .player-title-box {
       padding: 2px 0;
       width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .player-anime-heading {
@@ -738,10 +745,44 @@
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
+      flex: 1;
+      min-width: 0;
     }
 
     .player-anime-heading:hover {
       color: #d8b4fe;
+    }
+
+    .star-fav-btn {
+      width: 34px;
+      height: 34px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+    }
+
+    .star-fav-btn:hover:not(:disabled) {
+      background: var(--active-translucent);
+      color: var(--text-primary);
+      transform: scale(1.05);
+    }
+
+    .star-fav-btn.starred {
+      background: rgba(250, 204, 21, 0.18);
+      color: var(--text-primary);
+    }
+
+    .star-fav-btn.not-loaded {
+      color: var(--text-secondary);
+      background: var(--bg-card);
+      cursor: default;
     }
 
     .stream-bottom-stack {
@@ -845,12 +886,16 @@
       padding: 16px;
       border-radius: var(--radius-sm);
       background: rgba(255, 255, 255, 0.035);
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: center;
       gap: 10px;
       text-align: center;
       margin-bottom: 14px;
+    }
+
+    .comment-auth-box.active {
+      display: flex;
     }
 
     .comment-auth-title {
@@ -1065,7 +1110,7 @@
       <div class="nav-right">
         <div class="nav-search" id="navSearchBox">
           <input type="search" id="searchInput" placeholder="Search anime..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleSearchInput()" onfocus="updateSearchPanelPosition()" onkeydown="if(event.key==='Enter') searchAnime()">
-          <button onclick="searchAnime()" title="Cari">
+          <button onclick="searchAnime()" title="Search">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/>
               <line x1="21" y1="21" x2="16.65" y2="16.65"/>
@@ -1091,7 +1136,8 @@
       </div>
 
       <div class="player-title-box">
-        <h1 class="player-anime-heading" id="playerAnimeHeading" onclick="navigateToDetail()">Memuat anime...</h1>
+        <h1 class="player-anime-heading" id="playerAnimeHeading" onclick="navigateToDetail()">Loading anime...</h1>
+        <button class="star-fav-btn" id="starFavBtn" type="button" onclick="toggleStarAnime()" title="Star anime"></button>
       </div>
     </section>
 
@@ -1106,12 +1152,12 @@
 
       <section class="section-card" id="commentContainer">
         <div class="section-bar">
-          <h2 class="section-heading">Komentar</h2>
+          <h2 class="section-heading">Comments</h2>
           <span class="count-pill" id="commentCountBadge">0</span>
         </div>
 
         <div class="comment-auth-box" id="commentAuthBox">
-          <div class="comment-auth-title">Login Google wajib untuk menulis komentar</div>
+          <div class="comment-auth-title">Google sign-in is required to write comments</div>
           <button class="google-btn" type="button" onclick="signInWithGoogle()">
             <svg width="16" height="16" viewBox="0 0 48 48">
               <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
@@ -1119,14 +1165,14 @@
               <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
               <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
             </svg>
-            <span>Lanjutkan dengan Google</span>
+            <span>Continue with Google</span>
           </button>
         </div>
 
         <div class="comment-form-box" id="commentFormBox">
           <div class="comment-bar-box">
-            <input type="text" class="comment-bar-input" id="commentInput" maxlength="600" placeholder="Tulis komentar..." onkeydown="if(event.key==='Enter') postComment()">
-            <button class="submit-comment-btn" id="submitCommentBtn" type="button" onclick="postComment()" title="Kirim komentar">
+            <input type="text" class="comment-bar-input" id="commentInput" maxlength="600" placeholder="Write a comment..." onkeydown="if(event.key==='Enter') postComment()">
+            <button class="submit-comment-btn" id="submitCommentBtn" type="button" onclick="postComment()" title="Post comment">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14"/>
                 <path d="m12 5 7 7-7 7"/>
@@ -1136,9 +1182,7 @@
           <span class="comment-error-msg" id="commentErrorMsg"></span>
         </div>
 
-        <div class="comments-list" id="commentsList">
-          <div class="empty-state">Belum ada komentar.</div>
-        </div>
+        <div class="comments-list" id="commentsList"></div>
       </section>
     </div>
   </main>
@@ -1176,6 +1220,9 @@
     const HOLD_TRIGGER_MS = 420;
 
     const STAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>`;
+    const STAR_OUTLINE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    const STAR_FILLED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    const ALERT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
     const NOTHING_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
     const PLAY_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
     const PAUSE_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
@@ -1191,9 +1238,12 @@
     let currentAnimeId = null;
     let currentAnimeTitle = 'Anime';
     let currentAnimePoster = '';
+    let isAnimeLoaded = false;
     let currentEpisodeKey = '';
     let episodesMap = {};
     let commentsRef = null;
+    let starRef = null;
+    let isStarredForAnime = false;
     let currentUser = null;
     let searchDebounceTimer = null;
 
@@ -1220,6 +1270,7 @@
     };
 
     const getEmailPrefix = (email) => String(email || '').trim().toLowerCase().split('@')[0] || 'user';
+    const sanitizeUsernameKey = (email) => getEmailPrefix(email).replace(/[.#$[\]]/g, '_');
 
     function escapeAttr(str) {
       return String(str || '').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -1320,6 +1371,108 @@
       document.title = `${currentAnimeTitle} — mineplay`;
     }
 
+    function syncCommentAuthVisibility() {
+      const authBox = document.getElementById('commentAuthBox');
+      const formBox = document.getElementById('commentFormBox');
+      const animeReady = Boolean(currentAnimeId && isAnimeLoaded);
+
+      if (!animeReady) {
+        if (authBox) authBox.classList.remove('active');
+        if (formBox) formBox.classList.remove('active');
+        return;
+      }
+
+      if (currentUser) {
+        if (authBox) authBox.classList.remove('active');
+        if (formBox) formBox.classList.add('active');
+      } else {
+        if (authBox) authBox.classList.add('active');
+        if (formBox) formBox.classList.remove('active');
+      }
+    }
+
+    function syncStarUI() {
+      const btn = document.getElementById('starFavBtn');
+      if (!btn) return;
+
+      if (!currentAnimeId || !isAnimeLoaded) {
+        btn.disabled = true;
+        btn.classList.remove('starred');
+        btn.classList.add('not-loaded');
+        btn.innerHTML = ALERT_SVG;
+        btn.title = 'Anime not loaded';
+        return;
+      }
+
+      btn.disabled = false;
+      btn.classList.remove('not-loaded');
+      btn.classList.toggle('starred', Boolean(isStarredForAnime));
+      btn.innerHTML = isStarredForAnime ? STAR_FILLED_SVG : STAR_OUTLINE_SVG;
+      btn.title = isStarredForAnime ? 'Remove star' : 'Star anime';
+    }
+
+    function subscribeStarState() {
+      if (starRef) {
+        starRef.off();
+        starRef = null;
+      }
+      isStarredForAnime = false;
+      syncStarUI();
+
+      if (!currentUser || !currentAnimeId || !isAnimeLoaded) return;
+      const usernameKey = sanitizeUsernameKey(currentUser.email);
+      starRef = rtdb.ref(`users/${usernameKey}/bintang/${currentAnimeId}`);
+      starRef.on('value', (snap) => {
+        const val = snap.val();
+        isStarredForAnime = Boolean(val && (val === true || String(val.bintang || '') === String(currentAnimeId)));
+        syncStarUI();
+      });
+    }
+
+    async function toggleStarAnime() {
+      if (!currentAnimeId || !isAnimeLoaded) return;
+      if (!currentUser) {
+        await signInWithGoogle();
+        return;
+      }
+
+      const usernameKey = sanitizeUsernameKey(currentUser.email);
+      const nextStarred = !isStarredForAnime;
+
+      try {
+        if (nextStarred) {
+          await rtdb.ref(`users/${usernameKey}/bintang/${currentAnimeId}`).set({
+            bintang: String(currentAnimeId),
+            title: currentAnimeTitle,
+            updatedAt: Date.now()
+          });
+          await rtdb.ref(`bintang/${usernameKey}/${currentAnimeId}`).set({
+            bintang: String(currentAnimeId),
+            title: currentAnimeTitle,
+            updatedAt: Date.now()
+          });
+        } else {
+          await rtdb.ref(`users/${usernameKey}/bintang/${currentAnimeId}`).remove();
+          await rtdb.ref(`bintang/${usernameKey}/${currentAnimeId}`).remove();
+        }
+      } catch (e) {}
+    }
+
+    async function saveWatchHistory(animeId, episodeKey) {
+      if (!currentUser || !animeId || !isAnimeLoaded) return;
+      const usernameKey = sanitizeUsernameKey(currentUser.email);
+      const epClean = String(episodeKey || '').replace(/^eps/i, '');
+      try {
+        await rtdb.ref(`riwayat/${usernameKey}/${animeId}`).set({
+          animeId: String(animeId),
+          title: currentAnimeTitle,
+          poster: currentAnimePoster || '',
+          episode: epClean || '',
+          watchedAt: Date.now()
+        });
+      } catch (e) {}
+    }
+
     function syncLockUI() {
       const box = document.getElementById('videoPlayerBox');
       const lockBtn = document.getElementById('lockTopLeftBtn');
@@ -1328,7 +1481,7 @@
       }
       if (lockBtn) {
         lockBtn.innerHTML = isPlayerLocked ? UNLOCK_SVG : LOCK_SVG;
-        lockBtn.title = isPlayerLocked ? 'Buka kunci layar' : 'Kunci layar';
+        lockBtn.title = isPlayerLocked ? 'Unlock screen' : 'Lock screen';
       }
     }
 
@@ -1629,7 +1782,7 @@
       if (!cleanUrl || !/^https?:\/\//i.test(cleanUrl)) {
         box.innerHTML = `
           ${posterHtml}
-          <div class="player-empty-state">Video untuk ${escapeHtml(formatEpisodeLabel(currentEpisodeKey || 'Episode'))} belum tersedia.</div>
+          <div class="player-empty-state">Video for ${escapeHtml(formatEpisodeLabel(currentEpisodeKey || 'Episode'))} is not available yet.</div>
         `;
         return;
       }
@@ -1649,10 +1802,10 @@
           <div class="seek-feedback-badge left" id="seekBadgeLeft"></div>
           <div class="seek-feedback-badge right" id="seekBadgeRight"></div>
           <div class="player-overlay-ui" id="playerOverlayUi">
-            <button class="top-overlay-btn lock-top-left-btn" id="lockTopLeftBtn" type="button" onclick="togglePlayerLock(event)" title="Kunci layar">${LOCK_SVG}</button>
+            <button class="top-overlay-btn lock-top-left-btn" id="lockTopLeftBtn" type="button" onclick="togglePlayerLock(event)" title="Lock screen">${LOCK_SVG}</button>
             <div class="ep-nav-top-right">
-              <button class="top-overlay-btn" type="button" onclick="playAdjacentEpisode(-1)" title="Episode sebelumnya" ${hasPrev ? '' : 'disabled'}>${PREV_SVG}</button>
-              <button class="top-overlay-btn" type="button" onclick="playAdjacentEpisode(1)" title="Episode berikutnya" ${hasNext ? '' : 'disabled'}>${NEXT_SVG}</button>
+              <button class="top-overlay-btn" type="button" onclick="playAdjacentEpisode(-1)" title="Previous episode" ${hasPrev ? '' : 'disabled'}>${PREV_SVG}</button>
+              <button class="top-overlay-btn" type="button" onclick="playAdjacentEpisode(1)" title="Next episode" ${hasNext ? '' : 'disabled'}>${NEXT_SVG}</button>
             </div>
             <button class="center-play-btn" id="centerPlayBtn" type="button" onclick="togglePlayPause()" title="Play/Pause">${PLAY_SVG}</button>
             <div class="custom-controls-bar" id="customControlsBar">
@@ -1665,11 +1818,11 @@
               </div>
               <div class="controls-bottom-row">
                 <div class="controls-left">
-                  <button class="ctrl-btn" id="muteBtn" type="button" onclick="toggleMute()" title="Suara">${VOL_ON_SVG}</button>
+                  <button class="ctrl-btn" id="muteBtn" type="button" onclick="toggleMute()" title="Audio">${VOL_ON_SVG}</button>
                   <span class="time-readout" id="timeReadout">0:00 / 0:00</span>
                 </div>
                 <div class="controls-right">
-                  <button class="ctrl-btn" id="speedBtn" type="button" onclick="cyclePlaybackSpeed(event)" title="Kecepatan putar"><span id="speedBtnLabel">${currentPlaybackRate}x</span></button>
+                  <button class="ctrl-btn" id="speedBtn" type="button" onclick="cyclePlaybackSpeed(event)" title="Playback speed"><span id="speedBtnLabel">${currentPlaybackRate}x</span></button>
                   <button class="ctrl-btn" type="button" onclick="togglePlayerFullscreen()" title="Fullscreen">${FULLSCREEN_SVG}</button>
                 </div>
               </div>
@@ -1685,6 +1838,7 @@
           vid.addEventListener('play', () => {
             syncPlayIcon();
             resetAutoHideTimer();
+            saveWatchHistory(currentAnimeId, currentEpisodeKey);
           });
           vid.addEventListener('pause', () => {
             syncPlayIcon();
@@ -1762,6 +1916,7 @@
       `;
 
       renderVideoPlayer(episodesMap[currentEpisodeKey] || '');
+      saveWatchHistory(currentAnimeId, currentEpisodeKey);
     }
 
     function selectEpisode(epKey) {
@@ -1777,7 +1932,10 @@
     async function loadAnimeMetadata(animeId) {
       currentAnimeTitle = animeId ? `Anime #${animeId}` : 'Anime';
       currentAnimePoster = '';
+      isAnimeLoaded = false;
       updatePlayerHeading();
+      syncStarUI();
+      syncCommentAuthVisibility();
       if (!animeId) return;
 
       try {
@@ -1800,15 +1958,29 @@
         });
         const json = await res.json();
         const media = json?.data?.Media;
-        if (!media) return;
+        if (!media) {
+          isAnimeLoaded = false;
+          syncStarUI();
+          syncCommentAuthVisibility();
+          return;
+        }
 
         currentAnimeTitle = media.title?.romaji || media.title?.english || `Anime #${media.id}`;
         currentAnimePoster = media.bannerImage || media.coverImage?.extraLarge || media.coverImage?.large || '';
+        isAnimeLoaded = true;
         updatePlayerHeading();
+        syncStarUI();
+        syncCommentAuthVisibility();
+        subscribeStarState();
+        saveWatchHistory(currentAnimeId, currentEpisodeKey);
         if (currentEpisodeKey && episodesMap[currentEpisodeKey]) {
           renderVideoPlayer(episodesMap[currentEpisodeKey]);
         }
-      } catch (e) {}
+      } catch (e) {
+        isAnimeLoaded = false;
+        syncStarUI();
+        syncCommentAuthVisibility();
+      }
     }
 
     async function loadEpisodes(animeId) {
@@ -1845,7 +2017,7 @@
     function formatCommentDate(ts) {
       if (!ts) return '';
       try {
-        return new Date(ts).toLocaleString('id-ID', {
+        return new Date(ts).toLocaleString('en-US', {
           day: '2-digit',
           month: 'short',
           hour: '2-digit',
@@ -1879,7 +2051,7 @@
       if (badgeEl) badgeEl.innerText = String(items.length);
 
       if (!items.length) {
-        listEl.innerHTML = '<div class="empty-state">Belum ada komentar.</div>';
+        listEl.innerHTML = nothingHTML();
         return;
       }
 
@@ -1925,17 +2097,17 @@
       if (errEl) errEl.innerText = '';
 
       if (!currentUser) {
-        if (errEl) errEl.innerText = 'Silakan login Google terlebih dahulu.';
+        if (errEl) errEl.innerText = 'Please sign in with Google first.';
         return;
       }
       if (!currentAnimeId) {
-        if (errEl) errEl.innerText = 'ID anime tidak ditemukan.';
+        if (errEl) errEl.innerText = 'Anime ID not found.';
         return;
       }
 
       const text = (inputEl?.value || '').trim();
       if (!text) {
-        if (errEl) errEl.innerText = 'Komentar tidak boleh kosong.';
+        if (errEl) errEl.innerText = 'Comment cannot be empty.';
         return;
       }
 
@@ -1950,7 +2122,7 @@
         });
         if (inputEl) inputEl.value = '';
       } catch (err) {
-        if (errEl) errEl.innerText = err.message || 'Gagal mengirim komentar.';
+        if (errEl) errEl.innerText = err.message || 'Failed to post comment.';
       } finally {
         if (btnEl) btnEl.disabled = false;
       }
@@ -2034,9 +2206,9 @@
               </div>
             </div>
           `;
-        }).join('') || '<div class="empty-state">Tidak ditemukan.</div>';
+        }).join('') || '<div class="empty-state">No results found.</div>';
       } catch (e) {
-        listEl.innerHTML = '<div class="empty-state">Gagal memuat hasil.</div>';
+        listEl.innerHTML = '<div class="empty-state">Failed to load results.</div>';
       }
     }
 
@@ -2048,20 +2220,16 @@
       await loadAnimeMetadata(currentAnimeId);
       await loadEpisodes(currentAnimeId);
       subscribeComments(currentAnimeId);
+      subscribeStarState();
     }
 
     auth.onAuthStateChanged((user) => {
       currentUser = user || null;
-      const authBox = document.getElementById('commentAuthBox');
-      const formBox = document.getElementById('commentFormBox');
-
+      syncCommentAuthVisibility();
       if (currentUser) {
-        if (authBox) authBox.style.display = 'none';
-        if (formBox) formBox.classList.add('active');
-      } else {
-        if (authBox) authBox.style.display = 'flex';
-        if (formBox) formBox.classList.remove('active');
+        saveWatchHistory(currentAnimeId, currentEpisodeKey);
       }
+      subscribeStarState();
     });
 
     document.addEventListener('fullscreenchange', () => {
