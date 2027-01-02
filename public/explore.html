@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore — mineplay</title>
+  <meta property="og:image" content="/img/icon.png">
+
+  <link rel="icon" type="image/png" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #131720;
+      --bg-footer: #181d28;
+      --bg-card: #1e2432;
+      --bg-card-hover: #272f40;
+      --bg-tab-inactive: #212836;
+      --bg-tab-hover: #2c3548;
+      --bg-dropdown-panel: #252d3d;
+      --skeleton-base: #212836;
+      --skeleton-shine: #2e384b;
+      --text-primary: #f8fafc;
+      --text-secondary: #e2e8f0;
+      --text-muted: #94a3b8;
+      --text-on-primary: #ffffff;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --active-gradient: linear-gradient(180deg, rgba(59, 130, 246, 0.28) 0%, #1d4ed8 100%);
+      --active-translucent: rgba(59, 130, 246, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --nav-height: 64px;
+      --filter-header-height: 112px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    html {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100vw;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      overflow-y: auto;
+      padding-top: calc(var(--nav-height) + var(--filter-header-height));
+      background: var(--bg-base);
+      color: var(--text-primary);
+      scrollbar-width: none;
+    }
+
+    body::-webkit-scrollbar,
+    .custom-dropdown-menu::-webkit-scrollbar {
+      display: none;
+    }
+
+    .smooth-img {
+      opacity: 0;
+      transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: opacity;
+    }
+
+    .smooth-img.loaded {
+      opacity: 1;
+    }
+
+    .skeleton {
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .explore-skeleton-card {
+      width: 100%;
+      aspect-ratio: 3 / 5.1;
+      border-radius: var(--radius-sm);
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .navbar {
+      background: var(--bg-base);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1520px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      padding: 0 24px;
+      gap: 16px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+      text-transform: lowercase;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-item {
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.704rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-item:hover {
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-item.active {
+      color: var(--text-on-primary);
+      background: var(--active-gradient);
+      font-weight: 600;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      justify-content: flex-end;
+    }
+
+    .nav-profile-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--active-gradient);
+      color: var(--text-on-primary);
+      font-size: 0.656rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-profile-bar:hover {
+      filter: brightness(1.08);
+    }
+
+    .sticky-filter-header {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      z-index: 95;
+      background: var(--bg-base);
+    }
+
+    .sticky-filter-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .explore-wrapper {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      background: var(--bg-base);
+      padding: 10px 0;
+    }
+
+    .custom-dropdown {
+      position: relative;
+      min-width: 0;
+    }
+
+    .custom-dropdown-trigger {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.656rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .custom-dropdown-trigger:hover,
+    .custom-dropdown.open .custom-dropdown-trigger {
+      background: var(--bg-card-hover);
+    }
+
+    .custom-dropdown-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .custom-dropdown-prefix {
+      color: var(--text-muted);
+      font-size: 0.592rem;
+      flex-shrink: 0;
+    }
+
+    .custom-dropdown-value {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .custom-dropdown-arrow {
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .custom-dropdown.open .custom-dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .custom-dropdown-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: var(--bg-dropdown-panel);
+      border-radius: var(--radius-sm);
+      z-index: 90;
+      overflow: hidden;
+    }
+
+    .custom-dropdown.open .custom-dropdown-panel {
+      display: block;
+    }
+
+    .custom-dropdown-menu {
+      max-height: 256px;
+      overflow-y: auto;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      scrollbar-width: none;
+    }
+
+    .custom-dropdown-option {
+      flex: 0 0 auto;
+      min-height: 36px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.656rem;
+      line-height: 1.25;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .custom-dropdown-option span {
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .custom-dropdown-option:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .custom-dropdown-option.active {
+      background: var(--active-gradient);
+      color: var(--text-on-primary);
+      font-weight: 600;
+    }
+
+    .multi-check-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .explore-search-row {
+      padding: 0 0 12px;
+      width: 100%;
+      background: var(--bg-base);
+    }
+
+    .explore-search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .explore-search-box input {
+      width: 100%;
+      padding: 10px 40px 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.672rem;
+      outline: none;
+      transition: background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .explore-search-box input::-webkit-search-cancel-button,
+    .explore-search-box input::-webkit-search-decoration,
+    .explore-search-box input::-webkit-search-results-button,
+    .explore-search-box input::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
+    .explore-search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .explore-search-box input:focus {
+      background: var(--bg-card-hover);
+    }
+
+    .explore-search-box button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .explore-search-box button:hover {
+      color: var(--text-primary);
+    }
+
+    .explore-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .explore-empty-state {
+      grid-column: 1 / -1;
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 36px 16px;
+    }
+
+    .anime-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      transition: background 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .anime-card:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .anime-cover-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background: var(--bg-card);
+      position: relative;
+    }
+
+    .anime-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-available-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      z-index: 3;
+      padding: 12px 6px 5px;
+      background: linear-gradient(to top, rgba(15, 23, 42, 0.78) 0%, rgba(15, 23, 42, 0.32) 60%, rgba(15, 23, 42, 0) 100%);
+      color: #ffffff;
+      font-size: 0.5rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .anime-info {
+      padding: 7px 8px 9px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .anime-genre {
+      font-size: 0.464rem;
+      line-height: 1.35;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .anime-title {
+      font-size: 0.576rem;
+      line-height: 1.35;
+      font-weight: 600;
+      margin: 2px 0 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .anime-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.496rem;
+      line-height: 1.3;
+      color: var(--text-secondary);
+      margin-top: auto;
+      gap: 4px;
+    }
+
+    .anime-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      color: var(--text-primary);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .anime-status-label {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: right;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 24px;
+    }
+
+    .page-tab {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-tab-inactive);
+      color: var(--text-secondary);
+      font-size: 0.64rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .page-tab:hover:not(:disabled) {
+      background: var(--bg-tab-hover);
+      color: var(--text-primary);
+    }
+
+    .page-tab.active {
+      background: var(--active-gradient);
+      color: var(--text-on-primary);
+      font-weight: 600;
+    }
+
+    .page-tab:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .page-jump-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 36px;
+      padding: 0 8px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-tab-inactive);
+      color: var(--text-secondary);
+      transition: background 0.2s;
+    }
+
+    .page-jump-wrap:focus-within {
+      background: var(--bg-tab-hover);
+      color: var(--text-primary);
+    }
+
+    .page-jump-icon {
+      flex-shrink: 0;
+      opacity: 0.75;
+    }
+
+    .page-jump-input {
+      width: 36px;
+      height: 28px;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.64rem;
+      font-weight: 600;
+      text-align: center;
+      outline: none;
+    }
+
+    .site-footer {
+      width: 100%;
+      background: transparent;
+      margin-top: 20px;
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 0.656rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 1024px) {
+      .explore-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 960px) {
+      .nav-links {
+        display: none;
+      }
+
+      .filter-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      :root {
+        --nav-height: 58px;
+      }
+
+      .nav-container {
+        padding: 0 14px;
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 0.92rem;
+      }
+
+      .nav-profile-bar {
+        padding: 6px 12px;
+        font-size: 0.6rem;
+      }
+
+      .sticky-filter-inner,
+      .explore-wrapper {
+        padding: 0 14px;
+      }
+
+      .filter-bar {
+        gap: 8px;
+        padding: 8px 0;
+      }
+
+      .explore-search-row {
+        padding: 0 0 10px;
+      }
+
+      .explore-search-box input {
+        padding: 9px 36px 9px 12px;
+        font-size: 0.624rem;
+      }
+
+      .custom-dropdown-trigger {
+        padding: 8px 10px;
+        font-size: 0.608rem;
+      }
+
+      .custom-dropdown-prefix {
+        font-size: 0.544rem;
+      }
+
+      .custom-dropdown-menu {
+        max-height: 224px;
+        padding: 6px;
+        gap: 4px;
+      }
+
+      .custom-dropdown-option {
+        min-height: 34px;
+        padding: 8px 10px;
+        font-size: 0.624rem;
+      }
+
+      .site-footer {
+        margin-top: 16px;
+        padding: 16px 14px;
+      }
+
+      .explore-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .video-available-overlay {
+        padding: 10px 4px 4px;
+        font-size: 0.46rem;
+      }
+
+      .anime-info {
+        padding: 7px 8px 9px;
+      }
+
+      .anime-genre {
+        font-size: 0.464rem;
+      }
+
+      .anime-title {
+        font-size: 0.592rem;
+        margin: 2px 0 4px;
+      }
+
+      .anime-meta-row {
+        font-size: 0.512rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="brand" role="button" onclick="navigateToHome()">mineplay</div>
+        <ul class="nav-links">
+          <li><div class="nav-item" role="button" onclick="navigateToHome()">Home</div></li>
+          <li><div class="nav-item active" role="button" onclick="resetAndLoadExplore()">Explore</div></li>
+        </ul>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-profile-bar" role="button" aria-label="Profile" onclick="navigateToDashboard()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>profile</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky-filter-header" id="stickyFilterHeader">
+    <div class="sticky-filter-inner">
+      <div class="filter-bar" id="filterBar">
+        <div class="custom-dropdown" data-filter="genre">
+          <div class="custom-dropdown-trigger" role="button" onclick="toggleDropdown(this)">
+            <div class="custom-dropdown-meta">
+              <span class="custom-dropdown-prefix">Genre:</span>
+              <span class="custom-dropdown-value" id="selectedGenreLabel">All</span>
+            </div>
+            <svg class="custom-dropdown-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+          <div class="custom-dropdown-panel">
+            <div class="custom-dropdown-menu" id="genreMenu"></div>
+          </div>
+        </div>
+
+        <div class="custom-dropdown" data-filter="format">
+          <div class="custom-dropdown-trigger" role="button" onclick="toggleDropdown(this)">
+            <div class="custom-dropdown-meta">
+              <span class="custom-dropdown-prefix">Format:</span>
+              <span class="custom-dropdown-value" id="selectedFormatLabel">All</span>
+            </div>
+            <svg class="custom-dropdown-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+          <div class="custom-dropdown-panel">
+            <div class="custom-dropdown-menu" id="formatMenu"></div>
+          </div>
+        </div>
+
+        <div class="custom-dropdown" data-filter="sort">
+          <div class="custom-dropdown-trigger" role="button" onclick="toggleDropdown(this)">
+            <div class="custom-dropdown-meta">
+              <span class="custom-dropdown-prefix">Sort:</span>
+              <span class="custom-dropdown-value" id="selectedSortLabel">Popular</span>
+            </div>
+            <svg class="custom-dropdown-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+          <div class="custom-dropdown-panel">
+            <div class="custom-dropdown-menu" id="sortMenu"></div>
+          </div>
+        </div>
+
+        <div class="custom-dropdown" data-filter="status">
+          <div class="custom-dropdown-trigger" role="button" onclick="toggleDropdown(this)">
+            <div class="custom-dropdown-meta">
+              <span class="custom-dropdown-prefix">Status:</span>
+              <span class="custom-dropdown-value" id="selectedStatusLabel">All</span>
+            </div>
+            <svg class="custom-dropdown-arrow" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </div>
+          <div class="custom-dropdown-panel">
+            <div class="custom-dropdown-menu" id="statusMenu"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="explore-search-row">
+        <div class="explore-search-box" id="exploreSearchBox">
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search anime sesuai filter aktif..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            oninput="handleSearchInput()"
+            onkeydown="if(event.key==='Enter') triggerFilteredSearch()"
+          >
+          <button onclick="triggerFilteredSearch()" aria-label="Cari">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="explore-wrapper">
+    <div class="explore-grid" id="exploreGrid"></div>
+
+    <div class="pagination-bar" id="paginationBar"></div>
+  </main>
+
+  <footer class="site-footer">
+    copyright 2k26 : support : <a href="mailto:mineplixhelp@gmail.com">mineplixhelp@gmail.com</a>
+  </footer>
+
+  <!-- Firebase Realtime Database (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCdZkTVOW_TrOiKtsYwojUI5GHHVh_ZMwk",
+      authDomain: "mineplix-3d91c.firebaseapp.com",
+      databaseURL: "https://mineplix-3d91c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mineplix-3d91c",
+      storageBucket: "mineplix-3d91c.firebasestorage.app",
+      messagingSenderId: "932702850146",
+      appId: "1:932702850146:web:0933bde133e94b4254953b",
+      measurementId: "G-VTMMJV3HY7"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const rtdb = firebase.database();
+
+    const ANILIST_API = 'https://graphql.anilist.co';
+    const EXPLORE_CACHE_KEY = 'mineplay_explore_state_v1';
+    const PER_PAGE = 24;
+    const MULTI_SELECT_TYPES = new Set(['genre', 'format']);
+    const BLOCKED_GENRES = new Set(['hentai', 'ecchi', 'erotica']);
+    const BLOCKED_TITLE_KEYWORDS = ['hentai', 'uncensored', 'censored', 'test', 'sample', 'placeholder'];
+    const FORMAT_LABELS = {
+      TV: 'TV',
+      TV_SHORT: 'TV Short',
+      MOVIE: 'Movie',
+      SPECIAL: 'Special',
+      OVA: 'OVA',
+      ONA: 'ONA',
+      MUSIC: 'Music'
+    };
+
+    const STAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>`;
+    const EDIT_PAGE_SVG = `<svg class="page-jump-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+
+    const CARD_FIELDS = `
+      id
+      title { romaji english }
+      genres
+      isAdult
+      status
+      seasonYear
+      startDate { year }
+      endDate { year }
+      averageScore
+      coverImage { large color }
+    `;
+
+    let currentPage = 1;
+    let lastPage = 1;
+    let searchDebounceTimer = null;
+    let listRenderToken = 0;
+    const availableAnimeIds = new Set();
+    let isFirebaseAnimeIndexReady = false;
+
+    const filtersState = {
+      genre: [],
+      format: [],
+      sort: 'POPULARITY_DESC',
+      status: ''
+    };
+
+    const FILTER_OPTIONS = {
+      genre: [],
+      format: [],
+      sort: [
+        { value: 'POPULARITY_DESC', label: 'Popular' },
+        { value: 'ID_DESC', label: 'Newest' },
+        { value: 'TITLE_ROMAJI', label: 'A - Z' },
+        { value: 'TITLE_ROMAJI_DESC', label: 'Z - A' },
+        { value: 'SCORE_DESC', label: 'Top Score' },
+        { value: 'TRENDING_DESC', label: 'Trending' }
+      ],
+      status: [
+        { value: '', label: 'All' },
+        { value: 'RELEASING', label: 'Ongoing' },
+        { value: 'FINISHED', label: 'End' },
+        { value: 'NOT_YET_RELEASED', label: 'Upcoming' }
+      ]
+    };
+
+    function scrollToFilterTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderEmptyMessage(message = 'Anime tidak tersedia') {
+      const grid = document.getElementById('exploreGrid');
+      if (!grid) return;
+      grid.innerHTML = `<div class="explore-empty-state">${message}</div>`;
+      document.getElementById('paginationBar').innerHTML = '';
+    }
+
+    function syncFilterTopOffset() {
+      const headerEl = document.getElementById('stickyFilterHeader');
+      if (!headerEl) return;
+      const h = Math.ceil(headerEl.getBoundingClientRect().height);
+      if (h > 0) {
+        document.documentElement.style.setProperty('--filter-header-height', `${h}px`);
+      }
+    }
+
+    function getActiveSearchQuery() {
+      const el = document.getElementById('searchInput');
+      return el ? el.value.trim() : '';
+    }
+
+    function saveExploreStateToCache() {
+      try {
+        const payload = {
+          filters: {
+            genre: [...(filtersState.genre || [])],
+            format: [...(filtersState.format || [])],
+            sort: filtersState.sort || 'POPULARITY_DESC',
+            status: filtersState.status || ''
+          },
+          search: getActiveSearchQuery(),
+          page: currentPage
+        };
+        sessionStorage.setItem(EXPLORE_CACHE_KEY, JSON.stringify(payload));
+      } catch {
+        // Abaikan jika storage penuh atau diblokir
+      }
+    }
+
+    function restoreExploreStateFromCache() {
+      try {
+        const raw = sessionStorage.getItem(EXPLORE_CACHE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return;
+
+        if (parsed.filters && typeof parsed.filters === 'object') {
+          filtersState.genre = Array.isArray(parsed.filters.genre)
+            ? parsed.filters.genre.filter(g => !BLOCKED_GENRES.has(String(g).toLowerCase()))
+            : [];
+          filtersState.format = Array.isArray(parsed.filters.format) ? [...parsed.filters.format] : [];
+          filtersState.sort = typeof parsed.filters.sort === 'string' && parsed.filters.sort
+            ? parsed.filters.sort
+            : 'POPULARITY_DESC';
+          filtersState.status = typeof parsed.filters.status === 'string' ? parsed.filters.status : '';
+        }
+
+        const searchEl = document.getElementById('searchInput');
+        if (searchEl && typeof parsed.search === 'string') {
+          searchEl.value = parsed.search;
+        }
+
+        if (Number.isInteger(parsed.page) && parsed.page >= 1) {
+          currentPage = parsed.page;
+        }
+      } catch {
+        // Abaikan jika cache rusak
+      }
+    }
+
+    function clearExploreStateCache() {
+      try {
+        sessionStorage.removeItem(EXPLORE_CACHE_KEY);
+      } catch {
+        // Abaikan
+      }
+    }
+
+    const openAnimeDetail = (id) => {
+      saveExploreStateToCache();
+      window.location.href = `/detail#${id}`;
+    };
+
+    const navigateToHome = () => {
+      saveExploreStateToCache();
+      window.location.href = '/';
+    };
+
+    const navigateToDashboard = () => {
+      saveExploreStateToCache();
+      window.location.href = '/dashboard';
+    };
+
+    const getTitle = (anime) => anime.title?.romaji || anime.title?.english || 'Untitled';
+    const getGenre = (anime) => (anime.genres || []).filter(g => !BLOCKED_GENRES.has(String(g).toLowerCase())).slice(0, 2).join(', ') || 'Anime';
+    const getColor = (anime) => anime.coverImage?.color || '#1e2432';
+    const formatRating = (score) => `${STAR_SVG} <span>${score ? (score / 10).toFixed(1) : 'N/A'}</span>`;
+
+    function isValidAnime(anime) {
+      if (!anime || !anime.id) return false;
+      if (anime.isAdult === true) return false;
+      if (anime.status === 'CANCELLED') return false;
+
+      const score = Number(anime.averageScore);
+      if (anime.status === 'FINISHED' && (!Number.isFinite(score) || score <= 0)) {
+        return false;
+      }
+
+      const genres = (anime.genres || []).map(g => String(g).toLowerCase());
+      if (genres.some(g => BLOCKED_GENRES.has(g))) return false;
+
+      const rawTitle = `${anime.title?.romaji || ''} ${anime.title?.english || ''}`.trim().toLowerCase();
+      if (!rawTitle || rawTitle === 'untitled' || rawTitle === 'tba' || rawTitle === 'n/a') return false;
+      if (BLOCKED_TITLE_KEYWORDS.some(word => rawTitle.includes(word))) return false;
+
+      const coverUrl = anime.coverImage?.extraLarge || anime.coverImage?.large || '';
+      if (!coverUrl) return false;
+
+      return true;
+    }
+
+    function filterValidAnimeList(list) {
+      if (!Array.isArray(list)) return [];
+      return list.filter(isValidAnime);
+    }
+
+    function hasEpisodeEntry(rawEntry) {
+      if (!rawEntry) return false;
+      if (Array.isArray(rawEntry)) {
+        return rawEntry.some(item => item != null && item !== false);
+      }
+      if (typeof rawEntry === 'object') {
+        return Object.values(rawEntry).some(item => item != null && item !== false);
+      }
+      return Boolean(rawEntry);
+    }
+
+    function syncAvailableAnimeIndex(rawAnimeRoot) {
+      availableAnimeIds.clear();
+      if (rawAnimeRoot && typeof rawAnimeRoot === 'object') {
+        Object.entries(rawAnimeRoot).forEach(([animeId, epData]) => {
+          if (hasEpisodeEntry(epData)) {
+            availableAnimeIds.add(String(animeId).trim());
+          }
+        });
+      }
+      isFirebaseAnimeIndexReady = true;
+      updateVideoBadgesOnDom();
+    }
+
+    function updateVideoBadgesOnDom() {
+      document.querySelectorAll('.anime-card[data-anime-id]').forEach(card => {
+        const animeId = String(card.getAttribute('data-anime-id') || '').trim();
+        const coverWrap = card.querySelector('.anime-cover-wrap');
+        if (!coverWrap || !animeId) return;
+
+        const existingOverlay = coverWrap.querySelector('.video-available-overlay');
+        const hasVideo = availableAnimeIds.has(animeId);
+
+        if (hasVideo && !existingOverlay) {
+          const overlay = document.createElement('div');
+          overlay.className = 'video-available-overlay';
+          overlay.textContent = 'Available';
+          coverWrap.appendChild(overlay);
+        } else if (!hasVideo && existingOverlay) {
+          existingOverlay.remove();
+        }
+      });
+    }
+
+    function subscribeRealtimeAnimeEpisodes() {
+      rtdb.ref('anime').on('value', (snap) => {
+        syncAvailableAnimeIndex(snap.val());
+      }, () => {
+        isFirebaseAnimeIndexReady = true;
+      });
+    }
+
+    function getStatusLabel(anime) {
+      const startYear = anime.startDate?.year || anime.seasonYear || '';
+      const endYear = anime.endDate?.year || startYear || '';
+      if (anime.status === 'RELEASING') {
+        return startYear ? `Ongoing ${startYear}` : 'Ongoing';
+      }
+      if (anime.status === 'NOT_YET_RELEASED') {
+        return startYear ? `Coming ${startYear}` : 'Coming';
+      }
+      return endYear ? `End ${endYear}` : 'End';
+    }
+
+    function getFilterLabel(type) {
+      const currentVal = filtersState[type];
+      if (MULTI_SELECT_TYPES.has(type)) {
+        if (!currentVal?.length) return 'All';
+        if (currentVal.length === 1) {
+          return FILTER_OPTIONS[type].find(o => o.value === currentVal[0])?.label || currentVal[0];
+        }
+        return `${currentVal.length} selected`;
+      }
+      return FILTER_OPTIONS[type].find(o => o.value === currentVal)?.label || FILTER_OPTIONS[type][0]?.label || 'All';
+    }
+
+    function formatEnumLabel(enumName) {
+      if (FORMAT_LABELS[enumName]) return FORMAT_LABELS[enumName];
+      return enumName
+        .split('_')
+        .map(part => part.charAt(0) + part.slice(1).toLowerCase())
+        .join(' ');
+    }
+
+    function renderDropdownMenus() {
+      Object.keys(FILTER_OPTIONS).forEach(type => {
+        const menuEl = document.getElementById(`${type}Menu`);
+        const currentVal = filtersState[type];
+        const isMulti = MULTI_SELECT_TYPES.has(type);
+
+        let optionsHtml = '';
+        if (isMulti) {
+          const isAllActive = !currentVal?.length;
+          optionsHtml += `
+            <div class="custom-dropdown-option ${isAllActive ? 'active' : ''}" role="button" onclick="selectDropdownOption('${type}', '__ALL__')">
+              <span>All</span>
+              ${isAllActive ? '<span class="multi-check-dot"></span>' : ''}
+            </div>
+          `;
+        }
+
+        optionsHtml += FILTER_OPTIONS[type].map(opt => {
+          const isSelected = isMulti
+            ? Array.isArray(currentVal) && currentVal.includes(opt.value)
+            : opt.value === currentVal;
+          const safeVal = opt.value.replace(/'/g, "\\'");
+          return `
+            <div class="custom-dropdown-option ${isSelected ? 'active' : ''}" role="button" onclick="selectDropdownOption('${type}', '${safeVal}')">
+              <span>${opt.label}</span>
+              ${isMulti && isSelected ? '<span class="multi-check-dot"></span>' : ''}
+            </div>
+          `;
+        }).join('');
+
+        menuEl.innerHTML = optionsHtml;
+        const labelId = `selected${type.charAt(0).toUpperCase() + type.slice(1)}Label`;
+        document.getElementById(labelId).innerText = getFilterLabel(type);
+      });
+    }
+
+    async function loadFilterOptionsFromGraphQL() {
+      try {
+        const data = await fetchAniList(`
+          query {
+            GenreCollection
+            formatType: __type(name: "MediaFormat") {
+              enumValues { name }
+            }
+          }
+        `);
+        const genres = (data.GenreCollection || [])
+          .filter(g => !BLOCKED_GENRES.has(String(g).toLowerCase()));
+        const formats = (data.formatType?.enumValues || [])
+          .map(e => e.name)
+          .filter(name => Boolean(FORMAT_LABELS[name]));
+
+        FILTER_OPTIONS.genre = genres.map(g => ({ value: g, label: g }));
+        FILTER_OPTIONS.format = formats.map(f => ({ value: f, label: formatEnumLabel(f) }));
+        renderDropdownMenus();
+      } catch {
+        FILTER_OPTIONS.genre = [];
+        FILTER_OPTIONS.format = [];
+      }
+    }
+
+    function toggleDropdown(triggerEl) {
+      const parent = triggerEl.closest('.custom-dropdown');
+      const isOpen = parent.classList.contains('open');
+      document.querySelectorAll('.custom-dropdown.open').forEach(d => d.classList.remove('open'));
+      if (!isOpen) parent.classList.add('open');
+    }
+
+    function selectDropdownOption(type, value) {
+      if (MULTI_SELECT_TYPES.has(type)) {
+        if (value === '__ALL__') {
+          filtersState[type] = [];
+        } else {
+          const arr = [...(filtersState[type] || [])];
+          const idx = arr.indexOf(value);
+          if (idx >= 0) arr.splice(idx, 1);
+          else arr.push(value);
+          filtersState[type] = arr;
+        }
+      } else {
+        filtersState[type] = value;
+        document.querySelectorAll('.custom-dropdown.open').forEach(d => d.classList.remove('open'));
+      }
+
+      renderDropdownMenus();
+      currentPage = 1;
+      saveExploreStateToCache();
+      scrollToFilterTop();
+      loadExploreList(1);
+    }
+
+    function resetAndLoadExplore() {
+      filtersState.genre = [];
+      filtersState.format = [];
+      filtersState.sort = 'POPULARITY_DESC';
+      filtersState.status = '';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      currentPage = 1;
+      clearExploreStateCache();
+      renderDropdownMenus();
+      scrollToFilterTop();
+      loadExploreList(1);
+    }
+
+    const gridSkeletonHTML = (count = PER_PAGE) => Array(count).fill(`
+      <div class="skeleton explore-skeleton-card"></div>
+    `).join('');
+
+    async function fetchAniList(query, variables = {}) {
+      const res = await fetch(ANILIST_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ query, variables })
+      });
+      if (!res.ok) throw new Error('Network error');
+      const json = await res.json();
+      if (!json?.data) throw new Error('Invalid data');
+      return json.data;
+    }
+
+    function createAnimeCard(anime) {
+      const hasVideo = isFirebaseAnimeIndexReady && availableAnimeIds.has(String(anime.id));
+      const overlayHtml = hasVideo
+        ? `<div class="video-available-overlay">Available</div>`
+        : '';
+
+      return `
+        <div class="anime-card" data-anime-id="${anime.id}" role="button" onclick="openAnimeDetail(${anime.id})">
+          <div class="anime-cover-wrap" style="background-color: ${getColor(anime)};">
+            ${overlayHtml}
+            <img class="anime-cover smooth-img" src="${anime.coverImage.large}" alt="${getTitle(anime)}" loading="lazy" onload="this.classList.add('loaded')">
+          </div>
+          <div class="anime-info">
+            <div class="anime-genre">${getGenre(anime)}</div>
+            <div class="anime-title">${getTitle(anime)}</div>
+            <div class="anime-meta-row">
+              <div class="anime-rating">${formatRating(anime.averageScore)}</div>
+              <span class="anime-status-label">${getStatusLabel(anime)}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPagination(page, totalPages) {
+      const bar = document.getElementById('paginationBar');
+      if (!totalPages || totalPages <= 1) {
+        bar.innerHTML = '';
+        return;
+      }
+
+      const prevPages = [];
+      for (let p = Math.max(1, page - 2); p < page; p++) prevPages.push(p);
+
+      const nextPages = [];
+      for (let p = page + 1; p <= Math.min(totalPages, page + 2); p++) nextPages.push(p);
+
+      let html = `<button class="page-tab" onclick="goToPage(${page - 1})" ${page <= 1 ? 'disabled' : ''}>Prev</button>`;
+      prevPages.forEach(p => { html += `<button class="page-tab" onclick="goToPage(${p})">${p}</button>`; });
+      html += `
+        <label class="page-jump-wrap" title="Ketik nomor halaman lalu tekan Enter">
+          ${EDIT_PAGE_SVG}
+          <input type="number" class="page-jump-input" id="pageJumpInput" min="1" max="${totalPages}" value="${page}" aria-label="Nomor halaman" onkeydown="if(event.key==='Enter') submitJumpPage()">
+        </label>
+      `;
+      nextPages.forEach(p => { html += `<button class="page-tab" onclick="goToPage(${p})">${p}</button>`; });
+      html += `<button class="page-tab" onclick="goToPage(${page + 1})" ${page >= totalPages ? 'disabled' : ''}>Next</button>`;
+      bar.innerHTML = html;
+    }
+
+    function submitJumpPage() {
+      const input = document.getElementById('pageJumpInput');
+      if (!input) return;
+      const target = parseInt(input.value, 10);
+      if (!Number.isNaN(target) && target >= 1 && target <= lastPage) goToPage(target);
+      else input.value = currentPage;
+    }
+
+    function goToPage(page) {
+      if (page < 1 || page > lastPage || page === currentPage) return;
+      currentPage = page;
+      saveExploreStateToCache();
+      scrollToFilterTop();
+      loadExploreList(page);
+    }
+
+    async function loadExploreList(page = 1) {
+      const token = ++listRenderToken;
+      const grid = document.getElementById('exploreGrid');
+      grid.innerHTML = gridSkeletonHTML(PER_PAGE);
+
+      const searchQuery = getActiveSearchQuery();
+      const args = [
+        'type: ANIME',
+        `sort: ${filtersState.sort || 'POPULARITY_DESC'}`,
+        'isAdult: false',
+        'status_not: CANCELLED',
+        'genre_not_in: ["Hentai"]'
+      ];
+      if (searchQuery) {
+        args.push(`search: ${JSON.stringify(searchQuery)}`);
+      }
+      if (filtersState.genre?.length) {
+        args.push(`genre_in: [${filtersState.genre.map(g => `"${g}"`).join(', ')}]`);
+      }
+      if (filtersState.format?.length) {
+        args.push(`format_in: [${filtersState.format.join(', ')}]`);
+      }
+      if (filtersState.status) {
+        args.push(`status: ${filtersState.status}`);
+      }
+      if (filtersState.status === 'FINISHED') {
+        args.push('averageScore_greater: 0');
+      }
+
+      try {
+        const data = await fetchAniList(`
+          query ($page: Int, $perPage: Int) {
+            Page(page: $page, perPage: $perPage) {
+              pageInfo { currentPage lastPage }
+              media(${args.join(', ')}) { ${CARD_FIELDS} }
+            }
+          }
+        `, { page, perPage: PER_PAGE });
+
+        if (token !== listRenderToken) return;
+
+        const list = filterValidAnimeList(data.Page?.media || []).slice(0, PER_PAGE);
+        currentPage = data.Page?.pageInfo?.currentPage || page;
+        lastPage = Math.min(data.Page?.pageInfo?.lastPage || 1, 100);
+        saveExploreStateToCache();
+
+        if (!list.length) {
+          renderEmptyMessage(searchQuery ? `Tidak ada anime untuk "${searchQuery}"` : 'Anime tidak tersedia');
+          return;
+        }
+
+        grid.innerHTML = list.map(createAnimeCard).join('');
+        updateVideoBadgesOnDom();
+        renderPagination(currentPage, lastPage);
+      } catch {
+        if (token !== listRenderToken) return;
+        renderEmptyMessage('Anime tidak tersedia');
+      }
+    }
+
+    function handleSearchInput() {
+      saveExploreStateToCache();
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        currentPage = 1;
+        saveExploreStateToCache();
+        scrollToFilterTop();
+        loadExploreList(1);
+      }, 280);
+    }
+
+    function triggerFilteredSearch() {
+      clearTimeout(searchDebounceTimer);
+      currentPage = 1;
+      saveExploreStateToCache();
+      scrollToFilterTop();
+      loadExploreList(1);
+    }
+
+    window.addEventListener('resize', syncFilterTopOffset);
+    window.addEventListener('DOMContentLoaded', syncFilterTopOffset);
+    window.addEventListener('pagehide', saveExploreStateToCache);
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.custom-dropdown')) {
+        document.querySelectorAll('.custom-dropdown.open').forEach(d => d.classList.remove('open'));
+      }
+    });
+
+    restoreExploreStateFromCache();
+    syncFilterTopOffset();
+    subscribeRealtimeAnimeEpisodes();
+    renderDropdownMenus();
+    loadFilterOptionsFromGraphQL();
+    loadExploreList(currentPage);
+  </script>
+</body>
+</html>
