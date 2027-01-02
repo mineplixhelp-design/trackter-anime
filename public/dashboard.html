@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,6 +27,8 @@
       --primary-lime: #a3e635;
       --active-purple: linear-gradient(135deg, #7c5cff 0%, #5b38f0 100%);
       --active-lime: linear-gradient(135deg, #a3e635 0%, #84cc16 100%);
+      --lime-translucent: rgba(163, 230, 53, 0.16);
+      --lime-border: rgba(163, 230, 53, 0.28);
       --active-translucent: rgba(124, 92, 255, 0.22);
       --danger: #ef4444;
       --danger-translucent: rgba(239, 68, 68, 0.16);
@@ -147,11 +149,11 @@
     }
 
     @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .fade-enter { animation: fadeSlideIn 0.25s ease both; }
+    .fade-enter { animation: fadeSlideIn 0.2s ease both; }
 
     .navbar {
       background-color: var(--bg-base);
@@ -410,9 +412,35 @@
     .member-handle-sub { font-size: 0.66rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .member-stats-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .member-stat-tile { padding: 8px 4px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; min-width: 0; }
-    .member-stat-value { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
-    .member-stat-label { font-size: 0.58rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+    .member-stat-tile {
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--lime-translucent);
+      border: 1px solid var(--lime-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .member-stat-value {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-lime);
+      line-height: 1.2;
+    }
+
+    .member-stat-label {
+      font-size: 0.58rem;
+      color: #d9f99d;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
 
     .member-back-btn {
       width: 100%;
@@ -438,15 +466,17 @@
     .member-count-pill {
       padding: 3px 10px;
       border-radius: var(--radius-pill);
-      background: var(--active-translucent);
-      color: #ddd6fe;
+      background: var(--lime-translucent);
+      border: 1px solid var(--lime-border);
+      color: var(--primary-lime);
       font-size: 0.62rem;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .member-count-pill.star-pill {
-      background: var(--star-translucent);
-      color: #ddd6fe;
+      background: var(--lime-translucent);
+      border-color: var(--lime-border);
+      color: var(--primary-lime);
     }
 
     .member-scroll-list {
@@ -456,6 +486,7 @@
       max-height: 360px;
       overflow-y: auto;
       scrollbar-width: none;
+      overflow-anchor: none;
     }
 
     .member-media-row {
@@ -497,23 +528,26 @@
     .member-tag-badge {
       padding: 2px 8px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-secondary);
+      background: var(--lime-translucent);
+      border: 1px solid var(--lime-border);
+      color: var(--primary-lime);
       font-size: 0.6rem;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .member-tag-badge.star {
-      background: var(--star-translucent);
-      color: #ddd6fe;
+      background: var(--lime-translucent);
+      border: 1px solid var(--lime-border);
+      color: var(--primary-lime);
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
 
     .member-tag-badge.ep {
-      background: var(--active-translucent);
-      color: #ddd6fe;
+      background: var(--lime-translucent);
+      border: 1px solid var(--lime-border);
+      color: var(--primary-lime);
     }
 
     .member-comment-item {
@@ -531,7 +565,18 @@
     .member-comment-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .member-comment-anime-row { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
     .member-comment-anime { font-size: 0.72rem; font-weight: 500; color: #c4b5fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .member-comment-ep { padding: 2px 8px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); font-size: 0.6rem; font-weight: 500; flex-shrink: 0; }
+
+    .member-comment-ep {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: var(--lime-translucent);
+      border: 1px solid var(--lime-border);
+      color: var(--primary-lime);
+      font-size: 0.6rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
     .member-comment-time { font-size: 0.6rem; color: var(--text-muted); flex-shrink: 0; }
     .member-comment-body { font-size: 0.72rem; line-height: 1.55; color: var(--text-primary); white-space: pre-line; word-break: break-word; }
 
@@ -740,7 +785,7 @@
               <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
               <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
             </svg>
-            <span>Lanjutkan dengan Google</span>
+            <span>Continue with Google</span>
           </button>
 
           <div class="auth-status" id="authStatus"></div>
@@ -753,7 +798,7 @@
                 <div class="member-profile-head">
                   <img class="member-profile-avatar" id="memberAvatarImg" src="" alt="" onerror="this.classList.remove('visible')">
                   <div style="min-width:0; flex:1;">
-                    <div class="member-username-value" id="memberUsernameText">Pengguna</div>
+                    <div class="member-username-value" id="memberUsernameText">User</div>
                     <div class="member-handle-sub" id="memberHandleText">@user</div>
                   </div>
                 </div>
@@ -761,15 +806,15 @@
                 <div class="member-stats-strip">
                   <div class="member-stat-tile">
                     <span class="member-stat-value" id="memberStatHistory">0</span>
-                    <span class="member-stat-label">Riwayat</span>
+                    <span class="member-stat-label">History</span>
                   </div>
                   <div class="member-stat-tile">
                     <span class="member-stat-value" id="memberStatStars">0</span>
-                    <span class="member-stat-label">Bintang</span>
+                    <span class="member-stat-label">Stars</span>
                   </div>
                   <div class="member-stat-tile">
                     <span class="member-stat-value" id="memberStatComments">0</span>
-                    <span class="member-stat-label">Komentar</span>
+                    <span class="member-stat-label">Comments</span>
                   </div>
                 </div>
 
@@ -777,17 +822,17 @@
                   <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="15 18 9 12 15 6"/>
                   </svg>
-                  <span>Kembali</span>
+                  <span>Back</span>
                 </button>
               </div>
 
               <div class="member-section-card fade-enter">
                 <div class="member-section-header">
-                  <h2 class="member-section-title"><span>Bintang Anime</span></h2>
-                  <span class="member-count-pill star-pill" id="memberStarsBadge">0 Bintang</span>
+                  <h2 class="member-section-title"><span>Starred Anime</span></h2>
+                  <span class="member-count-pill star-pill" id="memberStarsBadge">0 Stars</span>
                 </div>
                 <div class="member-scroll-list" id="memberStarsList">
-                  <div class="member-empty-box">Memuat bintang...</div>
+                  <div class="member-empty-box">Loading stars...</div>
                 </div>
               </div>
             </div>
@@ -795,21 +840,21 @@
             <div class="member-main-col">
               <div class="member-section-card fade-enter">
                 <div class="member-section-header">
-                  <h2 class="member-section-title"><span>Riwayat Watching</span></h2>
-                  <span class="member-count-pill" id="memberHistoryBadge">0 Riwayat</span>
+                  <h2 class="member-section-title"><span>Watch History</span></h2>
+                  <span class="member-count-pill" id="memberHistoryBadge">0 History</span>
                 </div>
                 <div class="member-scroll-list" id="memberHistoryList">
-                  <div class="member-empty-box">Memuat riwayat...</div>
+                  <div class="member-empty-box">Loading history...</div>
                 </div>
               </div>
 
               <div class="member-section-card fade-enter">
                 <div class="member-section-header">
-                  <h2 class="member-section-title"><span>Daftar Komentar</span></h2>
-                  <span class="member-count-pill" id="memberCommentsBadge">0 Komentar</span>
+                  <h2 class="member-section-title"><span>Comments</span></h2>
+                  <span class="member-count-pill" id="memberCommentsBadge">0 Comments</span>
                 </div>
                 <div class="member-scroll-list" id="memberCommentsList">
-                  <div class="member-empty-box">Memuat komentar...</div>
+                  <div class="member-empty-box">Loading comments...</div>
                 </div>
               </div>
             </div>
@@ -823,16 +868,16 @@
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Input Episode Anime</h2>
-              <p class="panel-subtitle">Tambah satu atau beberapa episode sekaligus (+ Episode)</p>
+              <h2 class="panel-title">Add Anime Episodes</h2>
+              <p class="panel-subtitle">Add one or multiple episodes at once (+ Episode)</p>
             </div>
             <button class="btn btn-secondary" type="button" onclick="addEpisodeRow()">+ Episode</button>
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="animeIdInput">ID Anime</label>
-            <input class="input-control" type="number" id="animeIdInput" min="1" placeholder="Contoh: 21" oninput="handleAnimeIdChange()">
-            <span class="field-hint">Preview info anime &amp; daftar episode tersimpan akan muncul otomatis.</span>
+            <label class="field-label" for="animeIdInput">Anime ID</label>
+            <input class="input-control" type="number" id="animeIdInput" min="1" placeholder="Example: 21" oninput="handleAnimeIdChange()">
+            <span class="field-hint">Anime info preview &amp; saved episodes will appear automatically.</span>
           </div>
 
           <div class="anime-preview-banner" id="animePreviewBanner">
@@ -844,7 +889,7 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label">Nomor Episode &amp; Link Video</label>
+            <label class="field-label">Episode Number &amp; Video Link</label>
             <div class="episodes-queue" id="episodesQueue"></div>
           </div>
 
@@ -859,21 +904,21 @@
               <button class="btn btn-secondary" type="button" onclick="addEpisodeRow()">+ Episode</button>
               <button class="btn btn-secondary" type="button" onclick="resetFormRows()">Reset</button>
             </div>
-            <button class="btn btn-primary" id="saveEpisodesBtn" type="button" onclick="saveEpisodesToFirebase()">Simpan</button>
+            <button class="btn btn-primary" id="saveEpisodesBtn" type="button" onclick="saveEpisodesToFirebase()">Save</button>
           </div>
         </div>
 
         <div class="panel-card">
           <div class="panel-header">
             <div>
-              <h2 class="panel-title">Episode Tersimpan</h2>
-              <p class="panel-subtitle" id="existingEpisodesSubtitle">Masukkan ID Anime untuk melihat episode</p>
+              <h2 class="panel-title">Saved Episodes</h2>
+              <p class="panel-subtitle" id="existingEpisodesSubtitle">Enter an Anime ID to view episodes</p>
             </div>
             <button class="btn btn-secondary" type="button" onclick="refreshExistingEpisodes()">Refresh</button>
           </div>
 
           <div class="existing-list" id="existingEpisodesList">
-            <div class="empty-state">Belum ada ID Anime yang dipilih.</div>
+            <div class="empty-state">No Anime ID selected yet.</div>
           </div>
         </div>
       </div>
@@ -917,10 +962,12 @@
     let memberListeners = [];
     let memberRenderTimer = null;
     let memberMetaToken = 0;
+    let lastRenderedSignature = '';
     let adminEmailsSet = new Set();
     let adminCheckToken = 0;
     let preloaderDismissed = false;
     const animeMetaCache = new Map();
+    const loadedImgSrcs = new Set();
 
     const memberSnapshot = {
       userNode: null,
@@ -954,18 +1001,19 @@
       memberSnapshot.userNode = null;
       memberSnapshot.riwayatNode = null;
       memberSnapshot.komentarNode = null;
+      lastRenderedSignature = '';
     }
 
     function resetMemberDashboardUI() {
       const mapText = {
-        memberUsernameText: 'Pengguna',
+        memberUsernameText: 'User',
         memberHandleText: '@user',
         memberStatHistory: '0',
         memberStatStars: '0',
         memberStatComments: '0',
-        memberHistoryBadge: '0 Riwayat',
-        memberStarsBadge: '0 Bintang',
-        memberCommentsBadge: '0 Komentar'
+        memberHistoryBadge: '0 History',
+        memberStarsBadge: '0 Stars',
+        memberCommentsBadge: '0 Comments'
       };
       Object.entries(mapText).forEach(([id, txt]) => {
         const el = document.getElementById(id);
@@ -984,6 +1032,7 @@
     function clearProfileCache() {
       memberMetaToken++;
       animeMetaCache.clear();
+      loadedImgSrcs.clear();
       detachMemberDataListener();
       resetMemberDashboardUI();
     }
@@ -1015,6 +1064,7 @@
 
     function handleMediaLoaded(imgEl) {
       if (!imgEl) return;
+      if (imgEl.currentSrc || imgEl.src) loadedImgSrcs.add(imgEl.currentSrc || imgEl.src);
       imgEl.classList.add('loaded');
     }
 
@@ -1051,7 +1101,7 @@
     async function signInWithGoogle() {
       const btn = document.getElementById('googleSignInBtn');
       btn.disabled = true;
-      setAuthStatus('Membuka login Google...', false);
+      setAuthStatus('Opening Google sign-in...', false);
 
       try {
         await auth.signInWithPopup(googleProvider);
@@ -1059,9 +1109,9 @@
       } catch (err) {
         if (err?.code === 'auth/popup-blocked') {
           try { await auth.signInWithRedirect(googleProvider); return; }
-          catch (redirectErr) { setAuthStatus(redirectErr.message || 'Gagal login dengan Google.'); }
+          catch (redirectErr) { setAuthStatus(redirectErr.message || 'Failed to sign in with Google.'); }
         } else if (err?.code !== 'auth/popup-closed-by-user') {
-          setAuthStatus(err?.message || 'Gagal login dengan Google.');
+          setAuthStatus(err?.message || 'Failed to sign in with Google.');
         } else {
           setAuthStatus('');
         }
@@ -1089,7 +1139,7 @@
       const num = typeof ts === 'number' ? ts : Date.parse(String(ts));
       if (!num || Number.isNaN(num)) return String(ts);
       try {
-        return new Date(num).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+        return new Date(num).toLocaleString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
       } catch { return ''; }
     }
 
@@ -1244,7 +1294,30 @@
       `).join('');
     }
 
-    function paintMemberLists(user, commentsList, historyList, starsList) {
+    function renderImgTag(cover, altText, className) {
+      if (!cover) return '';
+      const alreadyLoaded = loadedImgSrcs.has(cover);
+      return `<img class="${className} smooth-img${alreadyLoaded ? ' loaded' : ''}" src="${escapeHtmlAttr(cover)}" alt="${escapeHtmlAttr(altText)}" loading="lazy" onload="handleMediaLoaded(this)">`;
+    }
+
+    function computeDashboardSignature(commentsList, historyList, starsList) {
+      const metaSnap = Array.from(animeMetaCache.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(([id, m]) => `${id}:${m.title}:${m.cover}:${m.score}`)
+        .join('|');
+      return JSON.stringify({
+        c: commentsList.map(x => `${x.id}|${x.animeId}|${x.animeTitle}|${x.episode}|${x.text}|${x.timestamp}`),
+        h: historyList.map(x => `${x.animeId}|${x.title}|${x.poster}|${x.episode}|${x.watchedAt}`),
+        s: starsList.map(x => `${x.animeId}|${x.title}|${x.poster}|${x.updatedAt}`),
+        m: metaSnap
+      });
+    }
+
+    function paintMemberLists(user, commentsList, historyList, starsList, forcePaint = false) {
+      const sig = computeDashboardSignature(commentsList, historyList, starsList);
+      if (!forcePaint && sig === lastRenderedSignature) return;
+      lastRenderedSignature = sig;
+
       const historyListEl = document.getElementById('memberHistoryList');
       const starsListEl = document.getElementById('memberStarsList');
       const commentsListEl = document.getElementById('memberCommentsList');
@@ -1252,35 +1325,38 @@
       document.getElementById('memberStatComments').innerText = String(commentsList.length);
       document.getElementById('memberStatStars').innerText = String(starsList.length);
       document.getElementById('memberStatHistory').innerText = String(historyList.length);
-      document.getElementById('memberCommentsBadge').innerText = `${commentsList.length} Komentar`;
-      document.getElementById('memberStarsBadge').innerText = `${starsList.length} Bintang`;
-      document.getElementById('memberHistoryBadge').innerText = `${historyList.length} Riwayat`;
+      document.getElementById('memberCommentsBadge').innerText = `${commentsList.length} ${commentsList.length === 1 ? 'Comment' : 'Comments'}`;
+      document.getElementById('memberStarsBadge').innerText = `${starsList.length} ${starsList.length === 1 ? 'Star' : 'Stars'}`;
+      document.getElementById('memberHistoryBadge').innerText = `${historyList.length} History`;
 
       if (starsListEl) {
+        const prevScroll = starsListEl.scrollTop;
         starsListEl.innerHTML = !starsList.length
-          ? `<div class="member-empty-box">Belum ada anime yang dibintangi.</div>`
+          ? `<div class="member-empty-box">No starred anime yet.</div>`
           : starsList.map(item => {
               const cached = animeMetaCache.get(parseInt(item.animeId, 10)) || null;
               const title = item.title || cached?.title || `Anime #${item.animeId}`;
               const cover = item.poster || cached?.cover || '';
-              const score = cached?.score ? `<span>${STAR_SVG} ${cached.score}</span>` : '';
+              const score = cached?.score ? `<span class="member-tag-badge">${STAR_SVG} ${cached.score}</span>` : '';
               return `
-                <div class="member-media-row fade-enter" role="button" onclick="openAnimeDetail('${escapeJsSingle(item.animeId)}')">
+                <div class="member-media-row" role="button" onclick="openAnimeDetail('${escapeJsSingle(item.animeId)}')">
                   <div class="member-media-thumb-wrap" style="background-color:${escapeHtmlAttr(cached?.color || '#16161d')}">
-                    ${cover ? `<img class="member-media-thumb smooth-img" src="${escapeHtmlAttr(cover)}" alt="${escapeHtmlAttr(title)}" loading="lazy" onload="handleMediaLoaded(this)">` : '★'}
+                    ${cover ? renderImgTag(cover, title, 'member-media-thumb') : '★'}
                   </div>
                   <div class="member-media-body">
                     <div class="member-media-top"><span class="member-media-title">${escapeHtmlAttr(title)}</span></div>
-                    <div class="member-media-sub"><span class="member-tag-badge star">${STAR_SVG} Bintang</span>${score}</div>
+                    <div class="member-media-sub"><span class="member-tag-badge star">${STAR_SVG} Starred</span>${score}</div>
                   </div>
                 </div>
               `;
             }).join('');
+        starsListEl.scrollTop = prevScroll;
       }
 
       if (historyListEl) {
+        const prevScroll = historyListEl.scrollTop;
         historyListEl.innerHTML = !historyList.length
-          ? `<div class="member-empty-box">Belum ada riwayat watching.</div>`
+          ? `<div class="member-empty-box">No watch history yet.</div>`
           : historyList.map(item => {
               const cached = animeMetaCache.get(parseInt(item.animeId, 10)) || null;
               const title = item.title || cached?.title || `Anime #${item.animeId}`;
@@ -1288,32 +1364,34 @@
               const timeStr = formatCommentTime(item.watchedAt);
               const epBadge = item.episode ? `<span class="member-tag-badge ep">Ep ${escapeHtmlAttr(item.episode)}</span>` : '';
               return `
-                <div class="member-media-row fade-enter" role="button" onclick="openAnimeStreamTarget('${escapeJsSingle(item.animeId)}', '${escapeJsSingle(item.episode)}')">
+                <div class="member-media-row" role="button" onclick="openAnimeStreamTarget('${escapeJsSingle(item.animeId)}', '${escapeJsSingle(item.episode)}')">
                   <div class="member-media-thumb-wrap" style="background-color:${escapeHtmlAttr(cached?.color || '#16161d')}">
-                    ${cover ? `<img class="member-media-thumb smooth-img" src="${escapeHtmlAttr(cover)}" alt="${escapeHtmlAttr(title)}" loading="lazy" onload="handleMediaLoaded(this)">` : '▶'}
+                    ${cover ? renderImgTag(cover, title, 'member-media-thumb') : '▶'}
                   </div>
                   <div class="member-media-body">
                     <div class="member-media-top">
                       <span class="member-media-title">${escapeHtmlAttr(title)}</span>
                       ${timeStr ? `<span class="member-media-time">${escapeHtmlAttr(timeStr)}</span>` : ''}
                     </div>
-                    <div class="member-media-sub">${epBadge}<span>Lanjutkan menonton</span></div>
+                    <div class="member-media-sub">${epBadge}<span class="member-tag-badge">Continue watching</span></div>
                   </div>
                 </div>
               `;
             }).join('');
+        historyListEl.scrollTop = prevScroll;
       }
 
       if (commentsListEl) {
+        const prevScroll = commentsListEl.scrollTop;
         commentsListEl.innerHTML = !commentsList.length
-          ? `<div class="member-empty-box">Belum ada komentar yang tercatat di akun ini.</div>`
+          ? `<div class="member-empty-box">No comments recorded on this account yet.</div>`
           : commentsList.map(item => {
               const cached = animeMetaCache.get(parseInt(item.animeId, 10)) || null;
               const animeLabel = item.animeTitle || cached?.title || (item.animeId ? `Anime #${item.animeId}` : 'Anime');
-              const epBadge = item.episode ? `<span class="member-comment-ep">Ep ${escapeHtmlAttr(item.episode)}</span>` : '';
+              const epBadge = item.episode ? `<span class="member-comment-ep">Ep ${escapeHtmlAttr(item.episode)}</span>` : `<span class="member-comment-ep">Comment</span>`;
               const timeStr = formatCommentTime(item.timestamp);
               return `
-                <div class="member-comment-item fade-enter" role="button" onclick="openAnimeStreamTarget('${escapeJsSingle(item.animeId)}', '${escapeJsSingle(item.episode)}')">
+                <div class="member-comment-item" role="button" onclick="openAnimeStreamTarget('${escapeJsSingle(item.animeId)}', '${escapeJsSingle(item.episode)}')">
                   <div class="member-comment-top">
                     <div class="member-comment-anime-row">
                       <span class="member-comment-anime">${escapeHtmlAttr(animeLabel)}</span>
@@ -1325,6 +1403,7 @@
                 </div>
               `;
             }).join('');
+        commentsListEl.scrollTop = prevScroll;
       }
     }
 
@@ -1372,7 +1451,7 @@
       memberRenderTimer = setTimeout(() => {
         memberRenderTimer = null;
         flushMemberDashboardRender(user);
-      }, 60);
+      }, 120);
     }
 
     function bindMemberRef(path, fieldName, user) {
@@ -1392,13 +1471,27 @@
       const activeUser = user || auth.currentUser;
       if (!activeUser) return;
 
+      const userKey = sanitizeUsernameKey(activeUser.email);
+      const expectedPaths = [
+        ...(userKey ? [`users/${userKey}`, `riwayat/${userKey}`] : []),
+        'komentar'
+      ];
+      const currentPaths = memberListeners.map(l => l.ref.toString().split('.firebasedatabase.app/')[1] || '');
+      const alreadyBound =
+        memberListeners.length === expectedPaths.length &&
+        expectedPaths.every(p => currentPaths.some(cp => cp.endsWith(p)));
+
+      if (alreadyBound) {
+        scheduleMemberDashboardRender(activeUser);
+        return;
+      }
+
       detachMemberDataListener();
       ['memberHistoryList', 'memberStarsList', 'memberCommentsList'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = memberSkeletonHTML(2);
       });
 
-      const userKey = sanitizeUsernameKey(activeUser.email);
       if (userKey) {
         bindMemberRef(`users/${userKey}`, 'userNode', activeUser);
         bindMemberRef(`riwayat/${userKey}`, 'riwayatNode', activeUser);
@@ -1426,9 +1519,9 @@
       div.className = 'episode-row-card';
       div.dataset.rowId = String(id);
       div.innerHTML = `
-        <input class="input-control ep-number-input" type="text" placeholder="No. Ep (cth: 1)" value="${escapeHtmlAttr(defaultEp)}" oninput="updatePathPreview()">
-        <input class="input-control ep-link-input" type="url" placeholder="https://... (Link Video)" value="${escapeHtmlAttr(defaultLink)}" oninput="updatePathPreview()">
-        <button class="btn btn-ghost-danger" type="button" title="Hapus baris episode" onclick="removeEpisodeRow(${id})">Hapus</button>
+        <input class="input-control ep-number-input" type="text" placeholder="Ep No. (e.g. 1)" value="${escapeHtmlAttr(defaultEp)}" oninput="updatePathPreview()">
+        <input class="input-control ep-link-input" type="url" placeholder="https://... (Video Link)" value="${escapeHtmlAttr(defaultLink)}" oninput="updatePathPreview()">
+        <button class="btn btn-ghost-danger" type="button" title="Remove episode row" onclick="removeEpisodeRow(${id})">Remove</button>
       `;
       return div;
     }
@@ -1536,14 +1629,14 @@
       if (!listEl || !subEl) return;
 
       if (!animeId) {
-        subEl.innerText = 'Masukkan ID Anime untuk melihat episode';
-        listEl.innerHTML = '<div class="empty-state">Belum ada ID Anime yang dipilih.</div>';
+        subEl.innerText = 'Enter an Anime ID to view episodes';
+        listEl.innerHTML = '<div class="empty-state">No Anime ID selected yet.</div>';
         return;
       }
 
       subEl.innerText = `anime/${animeId}`;
       if (!rawData || typeof rawData !== 'object') {
-        listEl.innerHTML = '<div class="empty-state">Belum ada episode tersimpan.</div>';
+        listEl.innerHTML = '<div class="empty-state">No saved episodes yet.</div>';
         return;
       }
 
@@ -1557,7 +1650,7 @@
         });
 
       if (!entries.length) {
-        listEl.innerHTML = '<div class="empty-state">Belum ada episode tersimpan.</div>';
+        listEl.innerHTML = '<div class="empty-state">No saved episodes yet.</div>';
         return;
       }
 
@@ -1567,9 +1660,9 @@
           <div class="existing-item">
             <div class="existing-item-info">
               <div class="existing-ep-tag">Ep ${escapeHtmlAttr(epKey)}</div>
-              <div class="existing-ep-url" title="${escapeHtmlAttr(videoUrl)}">${escapeHtmlAttr(videoUrl || '(tersimpan)')}</div>
+              <div class="existing-ep-url" title="${escapeHtmlAttr(videoUrl)}">${escapeHtmlAttr(videoUrl || '(saved)')}</div>
             </div>
-            <button class="btn btn-ghost-danger" type="button" onclick="deleteEpisodeEntry('${escapeJsSingle(animeId)}', '${escapeJsSingle(epKey)}')">Hapus</button>
+            <button class="btn btn-ghost-danger" type="button" onclick="deleteEpisodeEntry('${escapeJsSingle(animeId)}', '${escapeJsSingle(epKey)}')">Remove</button>
           </div>
         `;
       }).join('');
@@ -1589,17 +1682,17 @@
 
     function refreshExistingEpisodes() {
       const animeId = sanitizeSegmentKey((document.getElementById('animeIdInput')?.value || '').trim());
-      if (!animeId) { showToast('Masukkan ID Anime terlebih dahulu.', 'error'); return; }
+      if (!animeId) { showToast('Please enter an Anime ID first.', 'error'); return; }
       subscribeExistingEpisodes(animeId, true);
     }
 
     async function deleteEpisodeEntry(animeId, epKey) {
-      if (!auth.currentUser) { showToast('Silakan login Google terlebih dahulu.', 'error'); return; }
+      if (!auth.currentUser) { showToast('Please sign in with Google first.', 'error'); return; }
       try {
         await rtdb.ref(`anime/${animeId}/${epKey}`).remove();
-        showToast(`Episode ${epKey} dihapus.`, 'success');
+        showToast(`Episode ${epKey} removed.`, 'success');
       } catch (err) {
-        showToast(err.message || 'Gagal menghapus episode.', 'error');
+        showToast(err.message || 'Failed to remove episode.', 'error');
       }
     }
 
@@ -1616,12 +1709,12 @@
     async function saveEpisodesToFirebase() {
       hideToast();
       const user = auth.currentUser;
-      if (!user) { showToast('Silakan login Google terlebih dahulu.', 'error'); return; }
-      if (!(await checkAdminFromDatabase(user.email))) { showToast('Akun ini bukan admin.', 'error'); return; }
+      if (!user) { showToast('Please sign in with Google first.', 'error'); return; }
+      if (!(await checkAdminFromDatabase(user.email))) { showToast('This account is not an admin.', 'error'); return; }
 
       const animeId = sanitizeSegmentKey((document.getElementById('animeIdInput')?.value || '').trim());
       if (!animeId) {
-        showToast('ID Anime wajib diisi.', 'error');
+        showToast('Anime ID is required.', 'error');
         document.getElementById('animeIdInput')?.focus();
         return;
       }
@@ -1629,8 +1722,8 @@
       const validEntries = [];
       for (const item of getCollectedEpisodeEntries()) {
         if (!item.epKey && !item.rawLink) continue;
-        if (!item.epKey) { showToast('Nomor Episode tidak boleh kosong.', 'error'); return; }
-        if (!item.rawLink) { showToast(`Link video untuk Episode ${item.epKey} wajib diisi.`, 'error'); return; }
+        if (!item.epKey) { showToast('Episode number cannot be empty.', 'error'); return; }
+        if (!item.rawLink) { showToast(`Video link for Episode ${item.epKey} is required.`, 'error'); return; }
         validEntries.push({
           epKey: item.epKey,
           videoLink: item.rawLink,
@@ -1638,11 +1731,11 @@
         });
       }
 
-      if (!validEntries.length) { showToast('Tambahkan minimal satu episode beserta link videonya.', 'error'); return; }
+      if (!validEntries.length) { showToast('Add at least one episode with its video link.', 'error'); return; }
 
       const saveBtn = document.getElementById('saveEpisodesBtn');
       saveBtn.disabled = true;
-      saveBtn.innerText = 'Menyimpan...';
+      saveBtn.innerText = 'Saving...';
 
       try {
         const updates = {};
@@ -1650,12 +1743,12 @@
           updates[`anime/${animeId}/${entry.epKey}/${entry.encodedLinkKey}`] = entry.videoLink;
         });
         await rtdb.ref().update(updates);
-        showToast(`Berhasil menyimpan ${validEntries.length} episode ke anime/${animeId}.`, 'success');
+        showToast(`Saved ${validEntries.length} ${validEntries.length === 1 ? 'episode' : 'episodes'} to anime/${animeId}.`, 'success');
       } catch (err) {
-        showToast(err.message || 'Gagal menyimpan episode ke Firebase.', 'error');
+        showToast(err.message || 'Failed to save episodes to Firebase.', 'error');
       } finally {
         saveBtn.disabled = false;
-        saveBtn.innerText = 'Simpan';
+        saveBtn.innerText = 'Save';
       }
     }
 
@@ -1731,7 +1824,6 @@
       if (activeUser) {
         applyAuthenticatedUserState(activeUser);
       } else if (event.persisted) {
-        // Paksa Auth SDK mengecek ulang sesi saat kembali dari bfcache
         auth.updateCurrentUser(null).catch(() => {});
       }
       hideInitialPreloader();
