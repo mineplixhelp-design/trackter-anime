@@ -24,6 +24,10 @@ app.get('/login', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'api.html'));
 });
 
+app.get('/stream', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'stream.html'));
+});
+
 app.use((req, res) => {
     res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
 });
