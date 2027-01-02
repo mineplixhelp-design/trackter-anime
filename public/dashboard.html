@@ -24,8 +24,8 @@
       --danger-translucent: rgba(239, 68, 68, 0.16);
       --success: #22c55e;
       --success-translucent: rgba(34, 197, 94, 0.16);
-      --star-color: #facc15;
-      --star-translucent: rgba(250, 204, 21, 0.16);
+      --star-color: #8b5cf6;
+      --star-translucent: rgba(139, 92, 246, 0.2);
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 20px;
@@ -70,6 +70,58 @@
     .search-floating-list::-webkit-scrollbar,
     .member-scroll-list::-webkit-scrollbar {
       display: none;
+    }
+
+    /* Full-screen Purple Preloader */
+    .initial-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .initial-preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-ring-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preloader-spinner {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.24);
+      border-top-color: #ffffff;
+      animation: preloaderSpin 0.85s linear infinite;
+    }
+
+    .preloader-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    @keyframes preloaderSpin {
+      to { transform: rotate(360deg); }
     }
 
     .smooth-img {
@@ -507,7 +559,7 @@
 
     .auth-card {
       width: 100%;
-      max-width: 360px;
+      max-width: 340px;
       background: transparent;
       border-radius: 0;
       padding: 16px 0;
@@ -527,25 +579,27 @@
     }
 
     .auth-title {
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-size: 1.05rem;
+      font-weight: 400;
       color: var(--text-primary);
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
     }
 
     .google-btn {
-      width: 100%;
-      padding: 11px 16px;
+      width: fit-content;
+      max-width: 100%;
+      align-self: center;
+      padding: 10px 18px;
       border-radius: var(--radius-pill);
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: #ffffff;
       color: #09090b;
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       cursor: pointer;
       transition: background 0.2s, transform 0.12s;
     }
@@ -634,16 +688,16 @@
     }
 
     .member-username-label {
-      font-size: 0.62rem;
-      font-weight: 600;
+      font-size: 0.6rem;
+      font-weight: 400;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
     }
 
     .member-username-value {
-      font-size: 1.05rem;
-      font-weight: 700;
+      font-size: 0.96rem;
+      font-weight: 400;
       color: var(--text-primary);
       letter-spacing: -0.015em;
       word-break: break-word;
@@ -661,12 +715,13 @@
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 8px;
+      background: transparent;
     }
 
     .member-stat-tile {
-      background: rgba(255, 255, 255, 0.04);
+      background: transparent;
       border-radius: var(--radius-sm);
-      padding: 10px 8px;
+      padding: 8px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -676,14 +731,15 @@
     }
 
     .member-stat-value {
-      font-size: 0.94rem;
-      font-weight: 700;
+      font-size: 0.88rem;
+      font-weight: 400;
       color: var(--text-primary);
       line-height: 1.2;
     }
 
     .member-stat-label {
-      font-size: 0.6rem;
+      font-size: 0.58rem;
+      font-weight: 400;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -736,8 +792,8 @@
     }
 
     .member-section-title {
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 400;
       color: var(--text-primary);
       display: inline-flex;
       align-items: center;
@@ -749,13 +805,13 @@
       border-radius: var(--radius-pill);
       background: var(--active-translucent);
       color: #e9d5ff;
-      font-size: 0.64rem;
-      font-weight: 600;
+      font-size: 0.62rem;
+      font-weight: 400;
     }
 
     .member-count-pill.star-pill {
       background: var(--star-translucent);
-      color: #fef08a;
+      color: #ddd6fe;
     }
 
     .member-scroll-list {
@@ -826,8 +882,8 @@
     }
 
     .member-media-title {
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.74rem;
+      font-weight: 500;
       color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
@@ -855,12 +911,12 @@
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-secondary);
       font-size: 0.6rem;
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .member-tag-badge.star {
       background: var(--star-translucent);
-      color: #fde047;
+      color: #ddd6fe;
       display: inline-flex;
       align-items: center;
       gap: 4px;
@@ -907,8 +963,8 @@
     }
 
     .member-comment-anime {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-size: 0.72rem;
+      font-weight: 500;
       color: #e9d5ff;
       white-space: nowrap;
       overflow: hidden;
@@ -921,7 +977,7 @@
       background: rgba(255, 255, 255, 0.08);
       color: var(--text-secondary);
       font-size: 0.6rem;
-      font-weight: 600;
+      font-weight: 500;
       flex-shrink: 0;
     }
 
@@ -932,7 +988,7 @@
     }
 
     .member-comment-body {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       line-height: 1.55;
       color: var(--text-primary);
       white-space: pre-line;
@@ -999,13 +1055,13 @@
     }
 
     .panel-title {
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.78rem;
+      font-weight: 400;
       color: var(--text-primary);
     }
 
     .panel-subtitle {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--text-muted);
       word-break: break-word;
     }
@@ -1019,8 +1075,8 @@
     }
 
     .field-label {
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 0.7rem;
+      font-weight: 400;
       color: var(--text-secondary);
     }
 
@@ -1085,8 +1141,8 @@
     }
 
     .anime-preview-title {
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.74rem;
+      font-weight: 500;
       color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
@@ -1219,7 +1275,7 @@
 
     .existing-ep-tag {
       font-size: 0.72rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-primary);
     }
 
@@ -1298,6 +1354,14 @@
       .page-container {
         padding: 14px;
       }
+      .auth-card {
+        max-width: 260px;
+      }
+      .google-btn {
+        padding: 9px 14px;
+        font-size: 0.68rem;
+        gap: 7px;
+      }
       .panel-card,
       .member-user-card,
       .member-section-card {
@@ -1324,6 +1388,14 @@
   </style>
 </head>
 <body>
+
+  <!-- Initial Full-Screen Purple Preloader -->
+  <div class="initial-preloader" id="initialPreloader" aria-hidden="true">
+    <div class="preloader-ring-wrap">
+      <div class="preloader-spinner"></div>
+      <img class="preloader-icon" src="/img/icon.png" alt="mineplay">
+    </div>
+  </div>
 
   <header class="navbar">
     <div class="nav-container">
@@ -1372,7 +1444,7 @@
           <h1 class="auth-title">login mineplay</h1>
 
           <button class="google-btn" id="googleSignInBtn" onclick="signInWithGoogle()">
-            <svg width="18" height="18" viewBox="0 0 48 48">
+            <svg width="16" height="16" viewBox="0 0 48 48">
               <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
               <path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
               <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
@@ -1577,7 +1649,17 @@
     let adminEmailsSet = new Set();
     let adminCheckToken = 0;
     let searchDebounceTimer = null;
+    let preloaderDismissed = false;
     const animeMetaCache = new Map();
+
+    function hideInitialPreloader() {
+      if (preloaderDismissed) return;
+      preloaderDismissed = true;
+      const el = document.getElementById('initialPreloader');
+      if (el) el.classList.add('hidden');
+    }
+
+    setTimeout(hideInitialPreloader, 1200);
 
     function navigateToHome() {
       window.location.href = '/';
@@ -2638,6 +2720,7 @@
         workspace.classList.remove('active');
         userChip.classList.remove('visible');
         signOutBtn.style.display = 'none';
+        hideInitialPreloader();
         return;
       }
 
@@ -2664,6 +2747,7 @@
         if (!document.querySelector('#episodesQueue .episode-row-card')) {
           resetFormRows();
         }
+        hideInitialPreloader();
       } else {
         detachDbListener();
         authGate.classList.add('active');
@@ -2685,9 +2769,13 @@
         }
 
         subscribeMemberDashboardData(user);
+        hideInitialPreloader();
       }
     });
 
+    window.addEventListener('load', () => {
+      setTimeout(hideInitialPreloader, 350);
+    });
     window.addEventListener('resize', updateSearchPanelPosition);
     window.addEventListener('scroll', updateSearchPanelPosition);
     document.addEventListener('click', (e) => {
