@@ -268,11 +268,13 @@
       left: 0;
       width: 280px;
       max-height: 410px;
-      background: rgba(24, 24, 30, 0.92);
+      background: rgba(24, 24, 30, 0.96);
+      border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: var(--radius-md);
       z-index: 120;
       overflow: hidden;
       flex-direction: column;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
     }
 
     .search-floating-panel.open {
@@ -899,16 +901,17 @@
     .episodes-count-pill {
       padding: 4px 10px;
       border-radius: var(--radius-pill);
-      background: rgba(139, 92, 246, 0.16);
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid rgba(139, 92, 246, 0.35);
       color: var(--text-primary);
       font-size: 0.576rem;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .episode-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-      gap: 7px;
+      gap: 8px;
       width: 100%;
     }
 
@@ -918,18 +921,18 @@
       justify-content: center;
       padding: 9px 10px;
       border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-secondary);
+      background: var(--bg-card);
+      color: var(--text-primary);
       font-size: 0.624rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.18s, color 0.18s;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
       white-space: nowrap;
     }
 
     .episode-tile:hover {
-      background: var(--active-translucent);
-      color: var(--text-primary);
+      background: var(--bg-card-hover);
+      color: #ffffff;
     }
 
     .transparent-scroll-section {
@@ -1443,6 +1446,7 @@
 
     function openAnimeDetail(id) {
       if (!id) return;
+      closeSearchResults();
       if (getAnimeIdFromHash() === id) {
         loadAnimeDetail(id);
         return;
@@ -2425,6 +2429,12 @@
     }
 
     function closeSearchResults() {
+      clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = null;
+      const inputEl = document.getElementById('searchInput');
+      if (inputEl) {
+        inputEl.value = '';
+      }
       document.getElementById('searchFloatingPanel').classList.remove('open');
       document.getElementById('searchFloatingList').innerHTML = '';
     }
@@ -2433,7 +2443,8 @@
       const q = document.getElementById('searchInput').value.trim();
       clearTimeout(searchDebounceTimer);
       if (!q) {
-        closeSearchResults();
+        document.getElementById('searchFloatingPanel').classList.remove('open');
+        document.getElementById('searchFloatingList').innerHTML = '';
         return;
       }
       searchDebounceTimer = setTimeout(() => {
@@ -2510,7 +2521,7 @@
       const panel = document.getElementById('searchFloatingPanel');
       const searchBox = document.getElementById('navSearchBox');
       if (panel && panel.classList.contains('open') && !panel.contains(e.target) && searchBox && !searchBox.contains(e.target)) {
-        closeSearchResults();
+        document.getElementById('searchFloatingPanel').classList.remove('open');
       }
       if (!e.target.closest('.lang-dropdown')) {
         document.querySelectorAll('.lang-dropdown.open').forEach(d => d.classList.remove('open'));
