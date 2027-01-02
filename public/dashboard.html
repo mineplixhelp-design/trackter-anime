@@ -38,6 +38,8 @@
       margin: 0;
       padding: 0;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-user-select: none;
+      user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -53,6 +55,8 @@
       background-color: var(--bg-base);
       color: var(--text-primary);
       line-height: 1.5;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     body {
@@ -64,6 +68,8 @@
       background-color: var(--bg-base);
       color: var(--text-primary);
       scrollbar-width: none;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     body::-webkit-scrollbar,
@@ -117,7 +123,7 @@
       object-fit: cover;
       position: relative;
       z-index: 1;
-      background: rgba(255, 255, 255, 0.14);
+      background: transparent;
     }
 
     @keyframes preloaderSpin {
@@ -685,14 +691,6 @@
 
     .member-profile-avatar.visible {
       display: block;
-    }
-
-    .member-username-label {
-      font-size: 0.6rem;
-      font-weight: 400;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
     }
 
     .member-username-value {
@@ -1465,7 +1463,6 @@
                 <div class="member-profile-head">
                   <img class="member-profile-avatar" id="memberAvatarImg" src="" alt="" onerror="this.classList.remove('visible')">
                   <div style="min-width:0; flex:1;">
-                    <div class="member-username-label">Member Profile</div>
                     <div class="member-username-value" id="memberUsernameText">Pengguna</div>
                     <div class="member-handle-sub" id="memberHandleText">@user</div>
                   </div>
@@ -1652,6 +1649,57 @@
     let preloaderDismissed = false;
     const animeMetaCache = new Map();
 
+    function clearProfileCache() {
+      memberDataLoadToken++;
+      animeMetaCache.clear();
+      detachMemberDataListener();
+
+      const usernameEl = document.getElementById('memberUsernameText');
+      const handleEl = document.getElementById('memberHandleText');
+      const avatarEl = document.getElementById('memberAvatarImg');
+      const statHistoryEl = document.getElementById('memberStatHistory');
+      const statStarsEl = document.getElementById('memberStatStars');
+      const statCommentsEl = document.getElementById('memberStatComments');
+      const historyBadgeEl = document.getElementById('memberHistoryBadge');
+      const starsBadgeEl = document.getElementById('memberStarsBadge');
+      const commentsBadgeEl = document.getElementById('memberCommentsBadge');
+      const historyListEl = document.getElementById('memberHistoryList');
+      const starsListEl = document.getElementById('memberStarsList');
+      const commentsListEl = document.getElementById('memberCommentsList');
+
+      if (usernameEl) usernameEl.innerText = 'Pengguna';
+      if (handleEl) handleEl.innerText = '@user';
+      if (avatarEl) {
+        avatarEl.src = '';
+        avatarEl.classList.remove('visible');
+      }
+      if (statHistoryEl) statHistoryEl.innerText = '0';
+      if (statStarsEl) statStarsEl.innerText = '0';
+      if (statCommentsEl) statCommentsEl.innerText = '0';
+      if (historyBadgeEl) historyBadgeEl.innerText = '0 Riwayat';
+      if (starsBadgeEl) starsBadgeEl.innerText = '0 Bintang';
+      if (commentsBadgeEl) commentsBadgeEl.innerText = '0 Komentar';
+      if (historyListEl) historyListEl.innerHTML = '';
+      if (starsListEl) starsListEl.innerHTML = '';
+      if (commentsListEl) commentsListEl.innerHTML = '';
+
+      try {
+        Object.keys(sessionStorage).forEach((key) => {
+          if (/profile|member|mineplay_profile/i.test(key)) {
+            sessionStorage.removeItem(key);
+          }
+        });
+      } catch (e) {}
+
+      try {
+        Object.keys(localStorage).forEach((key) => {
+          if (/profile|member|mineplay_profile/i.test(key)) {
+            localStorage.removeItem(key);
+          }
+        });
+      } catch (e) {}
+    }
+
     function hideInitialPreloader() {
       if (preloaderDismissed) return;
       preloaderDismissed = true;
@@ -1684,11 +1732,8 @@
     }
 
     function goBackPreviousPage() {
-      if (window.history.length > 1 && document.referrer) {
-        window.history.back();
-      } else {
-        navigateToHome();
-      }
+      clearProfileCache();
+      window.history.back();
     }
 
     function handleMediaLoaded(imgEl) {
@@ -1895,7 +1940,7 @@
 
     async function signOutGoogle() {
       detachDbListener();
-      detachMemberDataListener();
+      clearProfileCache();
       await auth.signOut();
     }
 
@@ -2712,7 +2757,7 @@
 
       if (!user) {
         detachDbListener();
-        detachMemberDataListener();
+        clearProfileCache();
         authGate.classList.add('active');
         authGate.classList.remove('profile-mode');
         loginFormBox.style.display = 'flex';
@@ -2738,7 +2783,7 @@
       signOutBtn.style.display = 'inline-flex';
 
       if (isAdmin) {
-        detachMemberDataListener();
+        clearProfileCache();
         authGate.classList.remove('active');
         authGate.classList.remove('profile-mode');
         workspace.classList.add('active');
@@ -2773,6 +2818,7 @@
       }
     });
 
+    window.addEventListener('pagehide', clearProfileCache);
     window.addEventListener('load', () => {
       setTimeout(hideInitialPreloader, 350);
     });
