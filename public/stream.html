@@ -410,15 +410,15 @@
       position: absolute;
       top: 50%;
       z-index: 6;
-      padding: 8px 14px;
+      padding: 15px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.78);
-      color: #09090b;
+      background: rgba(9, 9, 11, 0.58);
+      color: #ffffff;
       font-size: 0.72rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       pointer-events: none;
       opacity: 0;
       transform: translateY(-50%) scale(0.9);
@@ -454,10 +454,11 @@
     .top-overlay-btn {
       width: 34px;
       height: 34px;
+      padding: 0;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.72);
-      color: #09090b;
+      background: rgba(9, 9, 11, 0.58);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -467,7 +468,7 @@
     }
 
     .top-overlay-btn:hover:not(:disabled) {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(9, 9, 11, 0.78);
     }
 
     .top-overlay-btn:disabled {
@@ -490,8 +491,8 @@
     }
 
     .video-player-box.locked .lock-top-left-btn {
-      background: rgba(255, 255, 255, 0.88);
-      color: #09090b;
+      background: rgba(9, 9, 11, 0.78);
+      color: #ffffff;
       opacity: 1;
       pointer-events: auto;
     }
@@ -526,10 +527,11 @@
       transform: translate(-50%, -50%);
       width: 56px;
       height: 56px;
+      padding: 15px;
       border-radius: 50%;
       border: none;
-      background: rgba(255, 255, 255, 0.72);
-      color: #09090b;
+      background: rgba(9, 9, 11, 0.58);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -539,7 +541,7 @@
     }
 
     .center-play-btn:hover {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(9, 9, 11, 0.78);
       transform: translate(-50%, -50%) scale(1.06);
     }
 
@@ -552,8 +554,8 @@
       left: 0;
       right: 0;
       bottom: 0;
-      padding: 24px 14px 10px;
-      background: linear-gradient(180deg, rgba(9, 9, 11, 0) 0%, rgba(9, 9, 11, 0.9) 100%);
+      padding: 12px 14px 10px;
+      background: transparent;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -579,7 +581,7 @@
       width: 100%;
       height: 4px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.25);
       transition: height 0.14s ease;
     }
 
@@ -632,15 +634,15 @@
     }
 
     .ctrl-btn {
-      background: none;
+      background: rgba(9, 9, 11, 0.58);
       border: none;
-      color: var(--text-primary);
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 4px;
-      padding: 4px;
-      border-radius: 8px;
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
       font-size: 0.64rem;
       font-weight: 600;
@@ -648,64 +650,17 @@
     }
 
     .ctrl-btn:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(9, 9, 11, 0.78);
     }
 
     .time-readout {
       font-size: 0.608rem;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    .speed-menu-wrap {
-      position: relative;
-    }
-
-    .speed-popover {
-      position: absolute;
-      bottom: calc(100% + 8px);
-      right: 0;
-      background: #1b1b22;
-      border-radius: var(--radius-sm);
-      padding: 5px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-      min-width: 64px;
-      z-index: 10;
-      opacity: 0;
-      transform: translateY(6px) scale(0.96);
-      pointer-events: none;
-      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .speed-popover.open {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .speed-option {
-      background: none;
-      border: none;
-      color: var(--text-secondary);
-      font-size: 0.608rem;
       font-weight: 600;
-      padding: 5px 8px;
-      border-radius: 6px;
-      text-align: left;
-      cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease;
-    }
-
-    .speed-option:hover {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-primary);
-    }
-
-    .speed-option.active {
-      background: var(--primary);
       color: #ffffff;
+      background: rgba(9, 9, 11, 0.58);
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
     }
 
     .player-title-box {
@@ -876,12 +831,6 @@
       padding: 6px 8px 6px 14px;
       border-radius: var(--radius-pill);
       background: var(--bg-input);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: border-color 0.18s ease;
-    }
-
-    .comment-bar-box:focus-within {
-      border-color: var(--primary);
     }
 
     .comment-bar-input {
@@ -1117,8 +1066,8 @@
             <input type="text" class="comment-bar-input" id="commentInput" maxlength="600" placeholder="Tulis komentar..." onkeydown="if(event.key==='Enter') postComment()">
             <button class="submit-comment-btn" id="submitCommentBtn" type="button" onclick="postComment()" title="Kirim komentar">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="22" y1="2" x2="11" y2="13"/>
-                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
               </svg>
             </button>
           </div>
@@ -1159,7 +1108,7 @@
     googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     const ANILIST_API = 'https://graphql.anilist.co';
-    const SPEED_RATES = [0.5, 0.75, 1, 1.25, 1.5, 2];
+    const SPEED_CYCLE = [1, 1.5, 2, 0.25, 0.5];
     const AUTO_HIDE_MS = 3200;
     const DOUBLE_TAP_DELAY_MS = 280;
     const HOLD_TRIGGER_MS = 420;
@@ -1170,7 +1119,7 @@
     const PAUSE_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>`;
     const VOL_ON_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
     const VOL_OFF_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`;
-    const FULLSCREEN_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`;
+    const FULLSCREEN_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>`;
     const LOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
     const UNLOCK_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>`;
     const PREV_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>`;
@@ -1342,17 +1291,13 @@
       }
       isOverlayVisible = Boolean(visible);
       const box = document.getElementById('videoPlayerBox');
-      const pop = document.getElementById('speedPopover');
       if (box) {
         box.classList.toggle('overlay-hidden', !isOverlayVisible);
-      }
-      if (!isOverlayVisible && pop) {
-        pop.classList.remove('open');
       }
       clearTimeout(autoHideTimer);
       if (isOverlayVisible) {
         autoHideTimer = setTimeout(() => {
-          if (!isDraggingProgress && !isPlayerLocked && !pop?.classList.contains('open')) {
+          if (!isDraggingProgress && !isPlayerLocked) {
             setOverlayVisibility(false);
           }
         }, AUTO_HIDE_MS);
@@ -1517,32 +1462,36 @@
       resetAutoHideTimer();
     }
 
-    function toggleSpeedPopover(e) {
+    function cyclePlaybackSpeed(e) {
       if (e) e.stopPropagation();
       if (isPlayerLocked) return;
       if (!isOverlayVisible) {
         setOverlayVisibility(true);
         return;
       }
-      const pop = document.getElementById('speedPopover');
-      if (pop) pop.classList.toggle('open');
+      const idx = SPEED_CYCLE.indexOf(currentPlaybackRate);
+      currentPlaybackRate = SPEED_CYCLE[(idx + 1) % SPEED_CYCLE.length];
+      const vid = document.getElementById('customVideoEl');
+      const label = document.getElementById('speedBtnLabel');
+      if (vid) vid.playbackRate = currentPlaybackRate;
+      if (label) label.innerText = `${currentPlaybackRate}x`;
       resetAutoHideTimer();
     }
 
-    function setPlaybackSpeed(rate) {
-      currentPlaybackRate = rate;
-      const vid = document.getElementById('customVideoEl');
-      const label = document.getElementById('speedBtnLabel');
-      const pop = document.getElementById('speedPopover');
-      if (vid) vid.playbackRate = rate;
-      if (label) label.innerText = `${rate}x`;
-      if (pop) {
-        pop.classList.remove('open');
-        pop.querySelectorAll('.speed-option').forEach(el => {
-          el.classList.toggle('active', parseFloat(el.dataset.speed) === rate);
-        });
-      }
-      resetAutoHideTimer();
+    async function lockLandscapeOrientation() {
+      try {
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          await screen.orientation.lock('landscape');
+        }
+      } catch (e) {}
+    }
+
+    function unlockOrientation() {
+      try {
+        if (screen.orientation && typeof screen.orientation.unlock === 'function') {
+          screen.orientation.unlock();
+        }
+      } catch (e) {}
     }
 
     async function togglePlayerFullscreen() {
@@ -1555,9 +1504,15 @@
       if (!box) return;
       try {
         if (!document.fullscreenElement) {
-          await box.requestFullscreen();
+          if (typeof box.requestFullscreen === 'function') {
+            await box.requestFullscreen();
+          }
+          await lockLandscapeOrientation();
         } else {
-          await document.exitFullscreen();
+          if (typeof document.exitFullscreen === 'function') {
+            await document.exitFullscreen();
+          }
+          unlockOrientation();
         }
       } catch (e) {}
       resetAutoHideTimer();
@@ -1588,9 +1543,6 @@
         const curIdx = sortedKeys.indexOf(currentEpisodeKey);
         const hasPrev = curIdx > 0;
         const hasNext = curIdx >= 0 && curIdx < sortedKeys.length - 1;
-        const speedOptionsHtml = SPEED_RATES.map(r => `
-          <button class="speed-option ${r === currentPlaybackRate ? 'active' : ''}" data-speed="${r}" type="button" onclick="setPlaybackSpeed(${r})">${r}x</button>
-        `).join('');
 
         box.innerHTML = `
           <video id="customVideoEl" playsinline preload="metadata" poster="${escapeAttr(currentAnimePoster)}" src="${escapeAttr(cleanUrl)}"></video>
@@ -1620,10 +1572,7 @@
                   <span class="time-readout" id="timeReadout">0:00 / 0:00</span>
                 </div>
                 <div class="controls-right">
-                  <div class="speed-menu-wrap">
-                    <button class="ctrl-btn" id="speedBtn" type="button" onclick="toggleSpeedPopover(event)"><span id="speedBtnLabel">${currentPlaybackRate}x</span></button>
-                    <div class="speed-popover" id="speedPopover">${speedOptionsHtml}</div>
-                  </div>
+                  <button class="ctrl-btn" id="speedBtn" type="button" onclick="cyclePlaybackSpeed(event)" title="Kecepatan putar"><span id="speedBtnLabel">${currentPlaybackRate}x</span></button>
                   <button class="ctrl-btn" type="button" onclick="togglePlayerFullscreen()" title="Fullscreen">${FULLSCREEN_SVG}</button>
                 </div>
               </div>
@@ -2017,6 +1966,11 @@
       }
     });
 
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement) {
+        unlockOrientation();
+      }
+    });
     window.addEventListener('hashchange', initStreamPage);
     window.addEventListener('resize', updateSearchPanelPosition);
     window.addEventListener('scroll', updateSearchPanelPosition);
@@ -2030,11 +1984,6 @@
       const searchBox = document.getElementById('navSearchBox');
       if (panel && panel.classList.contains('open') && !panel.contains(e.target) && searchBox && !searchBox.contains(e.target)) {
         closeSearchResults();
-      }
-      const pop = document.getElementById('speedPopover');
-      const speedBtn = document.getElementById('speedBtn');
-      if (pop && pop.classList.contains('open') && !pop.contains(e.target) && speedBtn && !speedBtn.contains(e.target)) {
-        pop.classList.remove('open');
       }
     });
 
