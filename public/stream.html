@@ -860,7 +860,7 @@
     .comment-form-box {
       display: none;
       flex-direction: column;
-      gap: 10px;
+      gap: 6px;
       margin-bottom: 14px;
     }
 
@@ -868,76 +868,55 @@
       display: flex;
     }
 
-    .comment-user-row {
+    .comment-bar-box {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 8px;
-      font-size: 0.656rem;
-      color: var(--text-secondary);
-    }
-
-    .comment-username-badge {
-      font-weight: 700;
-      color: #d8b4fe;
-    }
-
-    .comment-logout-link {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      font-size: 0.624rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .comment-logout-link:hover {
-      color: var(--text-primary);
-    }
-
-    .comment-textarea {
       width: 100%;
-      min-height: 76px;
-      resize: vertical;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 6px 8px 6px 14px;
+      border-radius: var(--radius-pill);
       background: var(--bg-input);
-      color: var(--text-primary);
-      font-size: 0.72rem;
-      outline: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.18s ease;
     }
 
-    .comment-textarea:focus {
+    .comment-bar-box:focus-within {
       border-color: var(--primary);
     }
 
-    .comment-submit-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .comment-bar-input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      font-size: 0.72rem;
+      outline: none;
+      padding: 4px 0;
     }
 
-    .comment-error-msg {
-      font-size: 0.64rem;
-      color: #fca5a5;
+    .comment-bar-input::placeholder {
+      color: var(--text-muted);
     }
 
     .submit-comment-btn {
-      padding: 8px 16px;
-      border-radius: var(--radius-pill);
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 50%;
       border: none;
       background: var(--primary);
       color: #ffffff;
-      font-size: 0.672rem;
-      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
     }
 
     .submit-comment-btn:hover:not(:disabled) {
       background: var(--primary-hover);
+      transform: scale(1.04);
     }
 
     .submit-comment-btn:disabled {
@@ -945,22 +924,33 @@
       cursor: not-allowed;
     }
 
+    .comment-error-msg {
+      font-size: 0.64rem;
+      color: #fca5a5;
+      min-height: 14px;
+      padding-left: 4px;
+    }
+
     .comments-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
       max-height: 360px;
       overflow-y: auto;
       scrollbar-width: none;
     }
 
     .comment-item {
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.035);
+      background: transparent;
+      border-radius: 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 11px 2px;
       display: flex;
       flex-direction: column;
       gap: 4px;
+    }
+
+    .comment-item:last-child {
+      border-bottom: none;
     }
 
     .comment-item-top {
@@ -979,6 +969,7 @@
     .comment-time {
       font-size: 0.56rem;
       color: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .comment-body {
@@ -1122,15 +1113,16 @@
         </div>
 
         <div class="comment-form-box" id="commentFormBox">
-          <div class="comment-user-row">
-            <span>Username: <span class="comment-username-badge" id="activeCommentUsername">-</span></span>
-            <button class="comment-logout-link" type="button" onclick="signOutGoogle()">Logout</button>
+          <div class="comment-bar-box">
+            <input type="text" class="comment-bar-input" id="commentInput" maxlength="600" placeholder="Tulis komentar..." onkeydown="if(event.key==='Enter') postComment()">
+            <button class="submit-comment-btn" id="submitCommentBtn" type="button" onclick="postComment()" title="Kirim komentar">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+            </button>
           </div>
-          <textarea class="comment-textarea" id="commentInput" maxlength="600" placeholder="Tulis komentar kamu..."></textarea>
-          <div class="comment-submit-row">
-            <span class="comment-error-msg" id="commentErrorMsg"></span>
-            <button class="submit-comment-btn" id="submitCommentBtn" type="button" onclick="postComment()">Kirim</button>
-          </div>
+          <span class="comment-error-msg" id="commentErrorMsg"></span>
         </div>
 
         <div class="comments-list" id="commentsList">
@@ -1879,10 +1871,6 @@
       }
     }
 
-    async function signOutGoogle() {
-      await auth.signOut();
-    }
-
     async function postComment() {
       const errEl = document.getElementById('commentErrorMsg');
       const inputEl = document.getElementById('commentInput');
@@ -2019,12 +2007,10 @@
       currentUser = user || null;
       const authBox = document.getElementById('commentAuthBox');
       const formBox = document.getElementById('commentFormBox');
-      const userBadge = document.getElementById('activeCommentUsername');
 
       if (currentUser) {
         if (authBox) authBox.style.display = 'none';
         if (formBox) formBox.classList.add('active');
-        if (userBadge) userBadge.innerText = getEmailPrefix(currentUser.email);
       } else {
         if (authBox) authBox.style.display = 'flex';
         if (formBox) formBox.classList.remove('active');
