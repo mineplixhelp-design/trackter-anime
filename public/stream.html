@@ -18,6 +18,9 @@
       --primary: #8b5cf6;
       --primary-hover: #7c3aed;
       --active-translucent: rgba(139, 92, 246, 0.24);
+      --glass-bg: rgba(9, 9, 11, 0.45);
+      --glass-bg-hover: rgba(9, 9, 11, 0.68);
+      --glass-blur: blur(10px);
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-pill: 999px;
@@ -175,6 +178,17 @@
       font-size: 0.672rem;
       outline: none;
       transition: background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .nav-search input::-webkit-search-cancel-button,
+    .nav-search input::-webkit-search-decoration,
+    .nav-search input::-webkit-search-results-button,
+    .nav-search input::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
     }
 
     .nav-search input::placeholder {
@@ -432,7 +446,9 @@
       z-index: 6;
       padding: 15px;
       border-radius: var(--radius-pill);
-      background: rgba(9, 9, 11, 0.58);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       color: #ffffff;
       font-size: 0.72rem;
       font-weight: 700;
@@ -477,7 +493,9 @@
       padding: 0;
       border-radius: 50%;
       border: none;
-      background: rgba(9, 9, 11, 0.58);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -488,7 +506,7 @@
     }
 
     .top-overlay-btn:hover:not(:disabled) {
-      background: rgba(9, 9, 11, 0.78);
+      background: var(--glass-bg-hover);
     }
 
     .top-overlay-btn:disabled {
@@ -511,7 +529,7 @@
     }
 
     .video-player-box.locked .lock-top-left-btn {
-      background: rgba(9, 9, 11, 0.78);
+      background: var(--glass-bg-hover);
       color: #ffffff;
       opacity: 1;
       pointer-events: auto;
@@ -550,7 +568,9 @@
       padding: 15px;
       border-radius: 50%;
       border: none;
-      background: rgba(9, 9, 11, 0.58);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
@@ -561,7 +581,7 @@
     }
 
     .center-play-btn:hover {
-      background: rgba(9, 9, 11, 0.78);
+      background: var(--glass-bg-hover);
       transform: translate(-50%, -50%) scale(1.06);
     }
 
@@ -601,13 +621,29 @@
       width: 100%;
       height: 5px;
       border-radius: var(--radius-pill);
-      background: rgba(9, 9, 11, 0.58);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      overflow: visible;
       transition: height 0.14s ease;
     }
 
     .progress-track-wrap:hover .progress-rail,
     .progress-track-wrap.dragging .progress-rail {
       height: 7px;
+    }
+
+    .progress-buffer {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.72);
+      pointer-events: none;
+      transition: width 0.16s ease;
+      z-index: 1;
     }
 
     .progress-fill {
@@ -619,6 +655,7 @@
       border-radius: var(--radius-pill);
       background: var(--primary);
       pointer-events: none;
+      z-index: 2;
     }
 
     .progress-thumb {
@@ -632,6 +669,7 @@
       transform: translate(-50%, -50%) scale(0.85);
       transition: transform 0.14s ease;
       pointer-events: none;
+      z-index: 3;
     }
 
     .progress-track-wrap:hover .progress-thumb,
@@ -654,7 +692,9 @@
     }
 
     .ctrl-btn {
-      background: rgba(9, 9, 11, 0.58);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       border: none;
       color: #ffffff;
       display: inline-flex;
@@ -670,14 +710,16 @@
     }
 
     .ctrl-btn:hover {
-      background: rgba(9, 9, 11, 0.78);
+      background: var(--glass-bg-hover);
     }
 
     .time-readout {
       font-size: 0.608rem;
       font-weight: 600;
       color: #ffffff;
-      background: rgba(9, 9, 11, 0.58);
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       padding: 6px 10px;
       border-radius: var(--radius-pill);
       white-space: nowrap;
@@ -1022,7 +1064,7 @@
 
       <div class="nav-right">
         <div class="nav-search" id="navSearchBox">
-          <input type="text" id="searchInput" placeholder="Search anime..." oninput="handleSearchInput()" onfocus="updateSearchPanelPosition()" onkeydown="if(event.key==='Enter') searchAnime()">
+          <input type="search" id="searchInput" placeholder="Search anime..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleSearchInput()" onfocus="updateSearchPanelPosition()" onkeydown="if(event.key==='Enter') searchAnime()">
           <button onclick="searchAnime()" title="Cari">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/>
@@ -1432,9 +1474,34 @@
       btn.innerHTML = vid.paused ? PLAY_SVG : PAUSE_SVG;
     }
 
+    function syncBufferUI(vid, bufferEl) {
+      if (!vid || !bufferEl) return;
+      const dur = Number.isFinite(vid.duration) && vid.duration > 0 ? vid.duration : 0;
+      if (dur <= 0 || !vid.buffered || vid.buffered.length === 0) {
+        bufferEl.style.width = '0%';
+        return;
+      }
+      const cur = Number.isFinite(vid.currentTime) ? vid.currentTime : 0;
+      let endSec = 0;
+      for (let i = 0; i < vid.buffered.length; i++) {
+        const start = vid.buffered.start(i);
+        const end = vid.buffered.end(i);
+        if (cur >= start && cur <= end) {
+          endSec = end;
+          break;
+        }
+        if (end > endSec) {
+          endSec = end;
+        }
+      }
+      const bufPct = Math.max(0, Math.min(100, (endSec / dur) * 100));
+      bufferEl.style.width = `${bufPct}%`;
+    }
+
     function syncProgressUI() {
       const vid = document.getElementById('customVideoEl');
       const fill = document.getElementById('progressFill');
+      const bufferEl = document.getElementById('progressBuffer');
       const thumb = document.getElementById('progressThumb');
       const timeLabel = document.getElementById('timeReadout');
       if (!vid || !fill || !thumb || !timeLabel) return;
@@ -1446,6 +1513,7 @@
       fill.style.width = `${pct}%`;
       thumb.style.left = `${pct}%`;
       timeLabel.innerText = `${formatTime(cur)} / ${formatTime(dur)}`;
+      syncBufferUI(vid, bufferEl);
     }
 
     function seekByClientX(clientX) {
@@ -1590,6 +1658,7 @@
             <div class="custom-controls-bar" id="customControlsBar">
               <div class="progress-track-wrap" id="progressTrackWrap">
                 <div class="progress-rail">
+                  <div class="progress-buffer" id="progressBuffer"></div>
                   <div class="progress-fill" id="progressFill"></div>
                   <div class="progress-thumb" id="progressThumb"></div>
                 </div>
@@ -1622,6 +1691,7 @@
             setOverlayVisibility(true);
           });
           vid.addEventListener('timeupdate', syncProgressUI);
+          vid.addEventListener('progress', syncProgressUI);
           vid.addEventListener('loadedmetadata', syncProgressUI);
         }
 
