@@ -467,7 +467,7 @@
       overflow-x: hidden;
     }
 
-    /* Auth Gate & Member Profile Dashboard */
+    /* Auth Gate & Member Dashboard */
     .auth-gate {
       min-height: calc(100dvh - var(--nav-height) - 90px);
       display: none;
@@ -490,15 +490,15 @@
 
     .auth-card {
       width: 100%;
-      max-width: 420px;
-      background: var(--bg-card);
-      border-radius: var(--radius-md);
-      padding: 24px 20px;
+      max-width: 360px;
+      background: transparent;
+      border-radius: 0;
+      padding: 16px 0;
       display: flex;
       flex-direction: column;
       gap: 14px;
       text-align: center;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: none;
     }
 
     .auth-gate.profile-mode .auth-card {
@@ -509,22 +509,11 @@
       box-shadow: none;
     }
 
-    .auth-icon-wrap {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--active-translucent);
-      color: #d8b4fe;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin: 0 auto;
-    }
-
     .auth-title {
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--text-primary);
+      letter-spacing: -0.02em;
     }
 
     .google-btn {
@@ -560,7 +549,7 @@
       word-break: break-word;
     }
 
-    /* Expressive Modern Member Profile Dashboard */
+    /* Member Dashboard Content */
     .profile-view {
       display: none;
       flex-direction: column;
@@ -575,99 +564,37 @@
 
     .member-dashboard-grid {
       display: grid;
-      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
       gap: 16px;
       align-items: start;
       width: 100%;
       min-width: 0;
     }
 
-    .member-identity-card {
-      position: relative;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.28), transparent 52%),
-        linear-gradient(160deg, #252530 0%, #1b1b22 100%);
+    .member-user-card {
+      background: var(--bg-card);
       border-radius: var(--radius-lg);
       padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .member-badge-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .member-role-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 11px;
-      border-radius: var(--radius-pill);
-      background: var(--active-translucent);
-      color: #e9d5ff;
-      font-size: 0.62rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-    }
-
-    .profile-header-box {
-      display: flex;
-      align-items: center;
       gap: 14px;
       min-width: 0;
     }
 
-    .profile-avatar-ring {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      padding: 2px;
-      background: linear-gradient(135deg, var(--primary), #38bdf8);
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .member-username-label {
+      font-size: 0.62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
     }
 
-    .profile-avatar-lg {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      object-fit: cover;
-      background: var(--bg-tab-inactive);
-      display: block;
-    }
-
-    .profile-identity-meta {
-      min-width: 0;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .profile-name {
-      font-size: 1rem;
+    .member-username-value {
+      font-size: 1.05rem;
       font-weight: 700;
       color: var(--text-primary);
       letter-spacing: -0.015em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .profile-email-text {
-      font-size: 0.7rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      word-break: break-word;
     }
 
     .member-stats-strip {
@@ -677,8 +604,7 @@
     }
 
     .member-stat-tile {
-      background: rgba(9, 9, 11, 0.36);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border-radius: var(--radius-sm);
       padding: 10px 12px;
       display: flex;
@@ -702,18 +628,13 @@
       text-overflow: ellipsis;
     }
 
-    .profile-actions-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .profile-bar-btn {
+    .member-back-btn {
       width: 100%;
       padding: 10px 14px;
       border-radius: var(--radius-pill);
       border: none;
+      background: var(--primary);
+      color: #ffffff;
       font-size: 0.74rem;
       font-weight: 600;
       display: inline-flex;
@@ -721,30 +642,15 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s, transform 0.12s;
+      transition: background 0.2s, transform 0.12s;
     }
 
-    .profile-bar-btn:active {
-      transform: scale(0.98);
-    }
-
-    .profile-bar-back {
-      background: var(--primary);
-      color: #ffffff;
-    }
-
-    .profile-bar-back:hover {
+    .member-back-btn:hover {
       background: var(--primary-hover);
     }
 
-    .profile-bar-logout {
-      background: var(--danger-translucent);
-      color: #fca5a5;
-    }
-
-    .profile-bar-logout:hover {
-      background: rgba(239, 68, 68, 0.28);
-      color: #ffffff;
+    .member-back-btn:active {
+      transform: scale(0.98);
     }
 
     /* Member Comments Panel */
@@ -755,7 +661,6 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
       min-width: 0;
     }
 
@@ -797,19 +702,17 @@
 
     .member-comment-item {
       background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: var(--radius-md);
       padding: 13px 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       cursor: pointer;
-      transition: background 0.2s, border-color 0.2s;
+      transition: background 0.2s;
     }
 
     .member-comment-item:hover {
       background: var(--bg-card-hover);
-      border-color: rgba(139, 92, 246, 0.35);
     }
 
     .member-comment-top {
@@ -1198,13 +1101,13 @@
       .nav-container {
         height: var(--nav-height);
         padding: 0 14px;
-        gap: 10px;
+        gap: 8px;
       }
       .brand {
         font-size: 0.92rem;
       }
       .nav-search {
-        max-width: 195px;
+        max-width: 155px;
       }
       .search-floating-panel {
         top: 56px;
@@ -1214,14 +1117,14 @@
         display: none;
       }
       .btn {
-        padding: 7px 12px;
-        font-size: 0.7rem;
+        padding: 7px 11px;
+        font-size: 0.68rem;
       }
       .page-container {
         padding: 14px;
       }
       .panel-card,
-      .member-identity-card,
+      .member-user-card,
       .member-comments-card {
         padding: 15px 13px;
         gap: 12px;
@@ -1286,17 +1189,11 @@
   </div>
 
   <main class="page-container">
-    <!-- Auth Gate & Member Profile Dashboard -->
+    <!-- Auth Gate & Member Dashboard -->
     <section class="auth-gate active" id="authGate">
       <div class="auth-card">
         <!-- Login Form -->
         <div id="loginFormBox" style="display:flex; flex-direction:column; gap:14px;">
-          <div class="auth-icon-wrap">
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-            </svg>
-          </div>
           <h1 class="auth-title">login mineplay</h1>
 
           <button class="google-btn" id="googleSignInBtn" onclick="signInWithGoogle()">
@@ -1312,63 +1209,38 @@
           <div class="auth-status" id="authStatus"></div>
         </div>
 
-        <!-- Member Profile Dashboard -->
+        <!-- Member Dashboard -->
         <div class="profile-view" id="nonAdminProfileBox">
           <div class="member-dashboard-grid">
-            <div class="member-identity-card">
-              <div class="member-badge-row">
-                <span class="member-role-pill">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-                    <circle cx="12" cy="7" r="4"/>
-                  </svg>
-                  <span>Member Dashboard</span>
-                </span>
-              </div>
-
-              <div class="profile-header-box">
-                <div class="profile-avatar-ring">
-                  <img class="profile-avatar-lg" id="profileAvatarLg" src="" alt="Profile" onerror="this.style.display='none'">
-                </div>
-                <div class="profile-identity-meta">
-                  <div class="profile-name" id="profileDisplayName">Pengguna</div>
-                  <div class="profile-email-text" id="profileEmailText"></div>
-                </div>
+            <div class="member-user-card">
+              <div>
+                <div class="member-username-label">Username</div>
+                <div class="member-username-value" id="memberUsernameText">Pengguna</div>
               </div>
 
               <div class="member-stats-strip">
                 <div class="member-stat-tile">
                   <span class="member-stat-value" id="memberStatComments">0</span>
-                  <span class="member-stat-label">Total Komentar</span>
+                  <span class="member-stat-label">Komentar</span>
                 </div>
                 <div class="member-stat-tile">
                   <span class="member-stat-value" id="memberStatAnime">0</span>
-                  <span class="member-stat-label">Anime Dikomentari</span>
+                  <span class="member-stat-label">Anime</span>
                 </div>
               </div>
 
-              <div class="profile-actions-bar">
-                <button class="profile-bar-btn profile-bar-back" type="button" onclick="goBackPreviousPage()">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"/>
-                  </svg>
-                  <span>Kembali</span>
-                </button>
-                <button class="profile-bar-btn profile-bar-logout" type="button" onclick="signOutGoogle()">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                    <polyline points="16 17 21 12 16 7"/>
-                    <line x1="21" y1="12" x2="9" y2="12"/>
-                  </svg>
-                  <span>Logout</span>
-                </button>
-              </div>
+              <button class="member-back-btn" type="button" onclick="goBackPreviousPage()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+                <span>Kembali</span>
+              </button>
             </div>
 
             <div class="member-comments-card">
               <div class="member-comments-header">
                 <h2 class="member-comments-title">
-                  <span>Komentar Saya</span>
+                  <span>Daftar Komentar</span>
                 </h2>
                 <span class="member-count-pill" id="memberCommentsBadge">0 Komentar</span>
               </div>
@@ -1555,7 +1427,7 @@
       if (!panel || !searchBox) return;
       const rect = searchBox.getBoundingClientRect();
       const vw = window.innerWidth;
-      const width = Math.min(Math.max(rect.width, 220), vw - 24);
+      const width = Math.min(Math.max(rect.width, 200), vw - 24);
       let left = rect.left;
       if (left + width > vw - 12) {
         left = vw - width - 12;
@@ -2331,9 +2203,7 @@
       const userAvatar = document.getElementById('userAvatar');
       const userEmail = document.getElementById('userEmail');
       const signOutBtn = document.getElementById('signOutBtn');
-      const profileAvatarLg = document.getElementById('profileAvatarLg');
-      const profileDisplayName = document.getElementById('profileDisplayName');
-      const profileEmailText = document.getElementById('profileEmailText');
+      const memberUsernameText = document.getElementById('memberUsernameText');
 
       if (!user) {
         detachDbListener();
@@ -2351,20 +2221,21 @@
       const isAdmin = await checkAdminFromDatabase(user.email);
       if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
 
+      if (user.photoURL) {
+        userAvatar.style.display = 'block';
+        userAvatar.src = user.photoURL;
+      } else {
+        userAvatar.style.display = 'none';
+      }
+      userEmail.innerText = user.displayName || user.email || 'User';
+      userChip.classList.add('visible');
+      signOutBtn.style.display = 'inline-flex';
+
       if (isAdmin) {
         detachMemberCommentsListener();
         authGate.classList.remove('active');
         authGate.classList.remove('profile-mode');
         workspace.classList.add('active');
-        userChip.classList.add('visible');
-        if (user.photoURL) {
-          userAvatar.style.display = 'block';
-          userAvatar.src = user.photoURL;
-        } else {
-          userAvatar.style.display = 'none';
-        }
-        userEmail.innerText = user.email || user.displayName || 'User';
-        signOutBtn.style.display = 'inline-flex';
         setAuthStatus('');
 
         if (!document.querySelector('#episodesQueue .episode-row-card')) {
@@ -2377,17 +2248,9 @@
         loginFormBox.style.display = 'none';
         nonAdminProfileBox.classList.add('active');
         workspace.classList.remove('active');
-        userChip.classList.remove('visible');
-        signOutBtn.style.display = 'none';
 
-        if (user.photoURL) {
-          profileAvatarLg.style.display = 'block';
-          profileAvatarLg.src = user.photoURL;
-        } else {
-          profileAvatarLg.style.display = 'none';
-        }
-        profileDisplayName.innerText = user.displayName || 'Akun Google';
-        profileEmailText.innerText = user.email || '';
+        const emailPrefix = (user.email || '').split('@')[0] || 'Pengguna';
+        memberUsernameText.innerText = user.displayName || emailPrefix;
 
         subscribeMemberComments(user);
       }
