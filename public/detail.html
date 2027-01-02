@@ -19,6 +19,7 @@
       --text-secondary: #e4e4e7;
       --text-muted: #b4b4bd;
       --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
       --active-translucent: rgba(139, 92, 246, 0.24);
       --radius-sm: 10px;
       --radius-md: 14px;
@@ -497,6 +498,38 @@
       word-break: break-word;
       flex: 1;
       min-width: 0;
+    }
+
+    .detail-header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .star-detail-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-tab-inactive);
+      color: var(--text-primary);
+      font-size: 0.624rem;
+      font-weight: 500;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    .star-detail-btn:hover {
+      background: var(--active-translucent);
+      color: #ffffff;
+    }
+
+    .star-detail-btn.starred {
+      background: var(--primary);
+      color: #fafafa;
     }
 
     .title-floating-tooltip {
@@ -1039,6 +1072,10 @@
       color: var(--text-muted);
     }
 
+    .floating-dashboard-bar {
+      display: none;
+    }
+
     .site-footer {
       width: 100%;
       background-color: transparent;
@@ -1067,6 +1104,37 @@
     @media (max-width: 960px) {
       .nav-links {
         display: none;
+      }
+
+      .floating-dashboard-bar {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 110;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 11px 16px;
+        border-radius: var(--radius-pill);
+        background: var(--primary);
+        color: #ffffff;
+        font-size: 0.672rem;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: none;
+        transition: background 0.2s;
+      }
+
+      .floating-dashboard-bar:hover {
+        background: var(--primary-hover);
+      }
+
+      .floating-dashboard-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        flex-shrink: 0;
       }
 
       .synopsis-trailer-row {
@@ -1148,6 +1216,7 @@
         scrollbar-width: none;
         padding-bottom: 2px;
       }
+      .star-detail-btn,
       .share-btn {
         padding: 6px 10px;
         font-size: 0.56rem;
@@ -1249,12 +1318,23 @@
 
   <main class="detail-container" id="detailContainer"></main>
 
+  <div class="floating-dashboard-bar" id="floatingDashboardBar" role="button" aria-label="Profile" onclick="navigateToDashboard()">
+    <span class="floating-dashboard-icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+    </span>
+    <span>profile</span>
+  </div>
+
   <footer class="site-footer">
     copyright 2k26 : support : <a href="mailto:mineplixhelp@gmail.com">mineplixhelp@gmail.com</a>
   </footer>
 
-  <!-- Firebase Realtime Database (Compat) -->
+  <!-- Firebase Auth & Realtime Database (Compat) -->
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 
   <script>
@@ -1270,7 +1350,10 @@
     };
 
     firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
     const rtdb = firebase.database();
+    const googleProvider = new firebase.auth.GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
 
     const ANILIST_API = 'https://graphql.anilist.co';
     const MAX_TRANSLATE_CHARS = 450;
@@ -1297,14 +1380,21 @@
     let isTranslatingSynopsis = false;
     let activeTooltipTargetEl = null;
     let episodeCheckToken = 0;
+    let starRef = null;
+    let isStarredForAnime = false;
+    let currentUser = null;
     const translationCache = new Map();
 
     const STAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>`;
+    const STAR_OUTLINE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    const STAR_FILLED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
     const SHARE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`;
     const NOTHING_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
     const POINTER_HINT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`;
 
     const getColor = (anime) => (anime && anime.coverImage && anime.coverImage.color) || '#09090b';
+    const getEmailPrefix = (email) => String(email || '').trim().toLowerCase().split('@')[0] || 'user';
+    const sanitizeUsernameKey = (email) => getEmailPrefix(email).replace(/[.#$[\]]/g, '_');
 
     function handleMediaLoaded(imgEl) {
       if (!imgEl) return;
@@ -1368,12 +1458,83 @@
       window.location.href = '/explore';
     }
 
+    function navigateToDashboard() {
+      window.location.href = '/dashboard';
+    }
+
     function openEpisodeStream(animeId, epNumber) {
       const resolvedAnimeId = animeId || (currentMediaData && currentMediaData.id) || getAnimeIdFromHash();
       if (!resolvedAnimeId) return;
       const cleanEp = String(epNumber ?? '').trim();
       if (!cleanEp) return;
       window.location.href = `/stream#${encodeURIComponent(resolvedAnimeId)}=eps${encodeURIComponent(cleanEp)}`;
+    }
+
+    function syncStarDetailUI() {
+      const btn = document.getElementById('starDetailBtn');
+      const label = document.getElementById('starDetailLabel');
+      if (!btn || !label) return;
+      btn.classList.toggle('starred', Boolean(isStarredForAnime));
+      btn.innerHTML = `${isStarredForAnime ? STAR_FILLED_SVG : STAR_OUTLINE_SVG}<span id="starDetailLabel">${isStarredForAnime ? 'Starred' : 'Star'}</span>`;
+    }
+
+    function subscribeStarForAnime(animeId) {
+      if (starRef) {
+        starRef.off();
+        starRef = null;
+      }
+      isStarredForAnime = false;
+      syncStarDetailUI();
+
+      if (!currentUser || !animeId) return;
+      const usernameKey = sanitizeUsernameKey(currentUser.email);
+      starRef = rtdb.ref(`users/${usernameKey}/bintang/${animeId}`);
+      starRef.on('value', (snap) => {
+        const val = snap.val();
+        isStarredForAnime = Boolean(val && (val === true || String(val.bintang || '') === String(animeId)));
+        syncStarDetailUI();
+      });
+    }
+
+    async function toggleStarAnimeDetail() {
+      const animeId = currentMediaData?.id || getAnimeIdFromHash();
+      if (!animeId) return;
+
+      if (!currentUser) {
+        try {
+          await auth.signInWithPopup(googleProvider);
+        } catch (err) {
+          if (err && err.code === 'auth/popup-blocked') {
+            await auth.signInWithRedirect(googleProvider);
+          }
+        }
+        return;
+      }
+
+      const usernameKey = sanitizeUsernameKey(currentUser.email);
+      const animeTitle = currentMediaData?.title?.romaji || currentMediaData?.title?.english || `Anime #${animeId}`;
+      const animePoster = currentMediaData?.coverImage?.extraLarge || currentMediaData?.coverImage?.large || '';
+      const nextStarred = !isStarredForAnime;
+
+      try {
+        if (nextStarred) {
+          await rtdb.ref(`users/${usernameKey}/bintang/${animeId}`).set({
+            bintang: String(animeId),
+            title: animeTitle,
+            poster: animePoster,
+            updatedAt: Date.now()
+          });
+          await rtdb.ref(`bintang/${usernameKey}/${animeId}`).set({
+            bintang: String(animeId),
+            title: animeTitle,
+            poster: animePoster,
+            updatedAt: Date.now()
+          });
+        } else {
+          await rtdb.ref(`users/${usernameKey}/bintang/${animeId}`).remove();
+          await rtdb.ref(`bintang/${usernameKey}/${animeId}`).remove();
+        }
+      } catch (e) {}
     }
 
     function positionFloatingTitleTooltip() {
@@ -2102,9 +2263,15 @@
           <div class="detail-main-info">
             <div class="detail-title-row">
               <h1 class="detail-title" id="detailMainTitle" role="button" onclick="toggleMobileTitleTooltip(event, this, '${safeTitle}')">${mainTitle}</h1>
-              <div class="share-btn" id="shareBtn" role="button" onclick="shareAnimeLink('${safeTitle}')" title="Share link">
-                ${SHARE_SVG}
-                <span id="shareBtnLabel">Share</span>
+              <div class="detail-header-actions">
+                <div class="star-detail-btn" id="starDetailBtn" role="button" onclick="toggleStarAnimeDetail()" title="Star anime">
+                  ${STAR_OUTLINE_SVG}
+                  <span id="starDetailLabel">Star</span>
+                </div>
+                <div class="share-btn" id="shareBtn" role="button" onclick="shareAnimeLink('${safeTitle}')" title="Share link">
+                  ${SHARE_SVG}
+                  <span id="shareBtnLabel">Share</span>
+                </div>
               </div>
             </div>
             ${altTitle ? `<div class="detail-subtitle" id="detailAltTitle" role="button" onclick="toggleMobileTitleTooltip(event, this, '${safeAltTitle}')">${altTitle}</div>` : ''}
@@ -2158,6 +2325,8 @@
 
       renderLangDropdown();
       updateSynopsisDom();
+      syncStarDetailUI();
+      subscribeStarForAnime(anime.id);
       runBackgroundTranslation(stripHtml(anime.description), selectedSynopsisLang);
       loadEpisodesFromFirebase(anime.id);
     }
@@ -2310,6 +2479,14 @@
         listEl.innerHTML = searchListSkeletonHTML(5);
       }
     }
+
+    auth.onAuthStateChanged((user) => {
+      currentUser = user || null;
+      const activeId = currentMediaData?.id || getAnimeIdFromHash();
+      if (activeId) {
+        subscribeStarForAnime(activeId);
+      }
+    });
 
     window.addEventListener('hashchange', () => {
       loadAnimeDetail(getAnimeIdFromHash());
