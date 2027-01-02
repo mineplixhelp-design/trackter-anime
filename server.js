@@ -20,8 +20,8 @@ app.get('/stream', (req, res) => {
     res.sendFile(path.join(__dirname, 'public', 'stream.html'));
 });
 
-app.get('/login', (req, res) => {
-    res.sendFile(path.join(__dirname, 'public', 'api.html'));
+app.get('/dashboard', (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'dashboard.html'));
 });
 
 app.get('/stream', (req, res) => {
