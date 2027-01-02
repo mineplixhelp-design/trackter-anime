@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>login mineplay</title>
+  <meta property="og:image" content="/img/icon.png">
+  <link rel="icon" type="image/png" href="/img/icon.png">
+  <meta name="theme-color" content="#6d4aff">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #09090b;
+      --bg-surface: #121218;
+      --bg-card: #16161d;
+      --bg-card-hover: #1f1f29;
+      --bg-input: #1b1b24;
+      --bg-tab-inactive: #17171f;
+      --bg-tab-hover: #23232f;
+      --text-primary: #f8fafc;
+      --text-secondary: #d4d4dc;
+      --text-muted: #9494a3;
+      --primary: #6d4aff;
+      --primary-hover: #5b38f0;
+      --active-purple: linear-gradient(135deg, #7c5cff 0%, #5b38f0 100%);
+      --active-translucent: rgba(124, 92, 255, 0.22);
+      --danger: #ef4444;
+      --danger-translucent: rgba(239, 68, 68, 0.16);
+      --success: #22c55e;
+      --success-translucent: rgba(34, 197, 94, 0.16);
+      --star-color: #a78bfa;
+      --star-translucent: rgba(124, 92, 255, 0.2);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --nav-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input { user-select: text; }
+
+    html, body {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+      scrollbar-width: none;
+    }
+
+    body {
+      min-height: 100dvh;
+      padding-top: var(--nav-height);
+    }
+
+    body::-webkit-scrollbar,
+    .member-scroll-list::-webkit-scrollbar,
+    .existing-list::-webkit-scrollbar,
+    .path-preview-box::-webkit-scrollbar {
+      display: none;
+    }
+
+    .initial-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--active-purple);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .initial-preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-ring-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .preloader-spinner {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.24);
+      border-top-color: #ffffff;
+      animation: preloaderSpin 0.85s linear infinite;
+    }
+
+    .preloader-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      object-fit: cover;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes preloaderSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    .smooth-img {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      will-change: opacity;
+    }
+
+    .smooth-img.loaded { opacity: 1; }
+
+    .skeleton {
+      background: linear-gradient(90deg, #16161d 25%, #252532 50%, #16161d 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-enter { animation: fadeSlideIn 0.25s ease both; }
+
+    .navbar {
+      background-color: var(--bg-base);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1520px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .nav-left { display: flex; align-items: center; gap: 24px; flex-shrink: 0; min-width: 0; }
+    .brand { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; color: var(--text-primary); text-transform: lowercase; cursor: pointer; }
+    .nav-links { display: flex; gap: 8px; list-style: none; }
+
+    .nav-links .nav-item {
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.704rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s, color 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-links .nav-item:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.08); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      justify-content: flex-end;
+    }
+
+    .nav-explore-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--active-purple);
+      color: #ffffff;
+      font-size: 0.656rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: filter 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-explore-btn:hover { filter: brightness(1.08); }
+
+    .user-chip {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 5px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-card);
+      max-width: 210px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .user-chip.visible { display: inline-flex; }
+
+    .user-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-tab-inactive);
+      flex-shrink: 0;
+    }
+
+    .user-email {
+      font-size: 0.7rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, opacity 0.2s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--active-purple); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
+    .btn-secondary { background: var(--bg-tab-inactive); color: var(--text-primary); }
+    .btn-secondary:hover:not(:disabled) { background: var(--bg-tab-hover); }
+
+    .btn-ghost-danger {
+      background: var(--danger-translucent);
+      color: #fca5a5;
+      padding: 7px 11px;
+      font-size: 0.7rem;
+    }
+
+    .btn-ghost-danger:hover:not(:disabled) { background: rgba(239, 68, 68, 0.28); color: #ffffff; }
+
+    .page-container {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .auth-gate {
+      min-height: calc(100dvh - var(--nav-height) - 90px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    .auth-gate.active { display: flex; }
+
+    .auth-gate.profile-mode {
+      align-items: flex-start;
+      justify-content: flex-start;
+      min-height: auto;
+      padding: 4px 0 8px;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: center;
+    }
+
+    .auth-gate.profile-mode .auth-card {
+      max-width: 100%;
+      padding: 0;
+      text-align: left;
+    }
+
+    .auth-title {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .google-btn {
+      width: fit-content;
+      max-width: 100%;
+      align-self: center;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      color: #09090b;
+      font-size: 0.72rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .google-btn:hover:not(:disabled) { background: #f4f4f5; }
+    .google-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .auth-status { font-size: 0.72rem; color: #fca5a5; min-height: 18px; word-break: break-word; }
+
+    .profile-view, .admin-workspace {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .profile-view.active, .admin-workspace.active { display: flex; }
+
+    .member-dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .member-sidebar-col, .member-main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .member-user-card, .member-section-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .member-profile-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .member-profile-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: var(--bg-tab-inactive);
+      flex-shrink: 0;
+      display: none;
+    }
+
+    .member-profile-avatar.visible { display: block; }
+    .member-username-value { font-size: 0.96rem; font-weight: 500; color: var(--text-primary); word-break: break-word; }
+    .member-handle-sub { font-size: 0.66rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .member-stats-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .member-stat-tile { padding: 8px 4px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; min-width: 0; }
+    .member-stat-value { font-size: 0.88rem; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
+    .member-stat-label { font-size: 0.58rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+
+    .member-back-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--active-purple);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .member-back-btn:hover { filter: brightness(1.08); }
+
+    .member-section-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .member-section-title { font-size: 0.76rem; font-weight: 500; color: var(--text-primary); display: inline-flex; align-items: center; gap: 8px; }
+
+    .member-count-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--active-translucent);
+      color: #ddd6fe;
+      font-size: 0.62rem;
+      font-weight: 500;
+    }
+
+    .member-count-pill.star-pill {
+      background: var(--star-translucent);
+      color: #ddd6fe;
+    }
+
+    .member-scroll-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 360px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .member-media-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.035);
+      cursor: pointer;
+      transition: background 0.2s;
+      min-width: 0;
+    }
+
+    .member-media-row:hover { background: var(--bg-card-hover); }
+
+    .member-media-thumb-wrap {
+      width: 44px;
+      height: 60px;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg-input);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.62rem;
+      font-weight: 700;
+    }
+
+    .member-media-thumb { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .member-media-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .member-media-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .member-media-title { font-size: 0.74rem; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .member-media-time { font-size: 0.6rem; color: var(--text-muted); flex-shrink: 0; }
+    .member-media-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.64rem; color: var(--text-muted); }
+
+    .member-tag-badge {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 0.6rem;
+      font-weight: 500;
+    }
+
+    .member-tag-badge.star {
+      background: var(--star-translucent);
+      color: #ddd6fe;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .member-tag-badge.ep {
+      background: var(--active-translucent);
+      color: #ddd6fe;
+    }
+
+    .member-comment-item {
+      background: rgba(255, 255, 255, 0.035);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .member-comment-item:hover { background: var(--bg-card-hover); }
+    .member-comment-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .member-comment-anime-row { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+    .member-comment-anime { font-size: 0.72rem; font-weight: 500; color: #c4b5fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .member-comment-ep { padding: 2px 8px; border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.08); color: var(--text-secondary); font-size: 0.6rem; font-weight: 500; flex-shrink: 0; }
+    .member-comment-time { font-size: 0.6rem; color: var(--text-muted); flex-shrink: 0; }
+    .member-comment-body { font-size: 0.72rem; line-height: 1.55; color: var(--text-primary); white-space: pre-line; word-break: break-word; }
+
+    .member-empty-box, .empty-state {
+      padding: 24px 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .panel-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .panel-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .panel-header > div { min-width: 0; flex: 1 1 auto; }
+    .panel-title { font-size: 0.78rem; font-weight: 500; color: var(--text-primary); }
+    .panel-subtitle { font-size: 0.66rem; color: var(--text-muted); word-break: break-word; }
+
+    .field-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .field-label { font-size: 0.7rem; color: var(--text-secondary); }
+    .field-hint { font-size: 0.64rem; color: var(--text-muted); }
+
+    .input-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.76rem;
+      outline: none;
+      transition: background 0.2s;
+    }
+
+    .input-control:focus { background: #232330; }
+    .input-control::placeholder { color: #64748b; }
+
+    .anime-preview-banner {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .anime-preview-banner.visible { display: flex; }
+    .anime-preview-cover { width: 38px; height: 52px; border-radius: 7px; object-fit: cover; background: var(--bg-tab-inactive); flex-shrink: 0; }
+    .anime-preview-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .anime-preview-title { font-size: 0.74rem; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .anime-preview-sub { font-size: 0.64rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .episodes-queue { display: flex; flex-direction: column; gap: 8px; }
+
+    .episode-row-card {
+      display: grid;
+      grid-template-columns: 105px minmax(0, 1fr) auto;
+      gap: 8px;
+      align-items: center;
+      padding: 9px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .path-preview-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-surface);
+      font-size: 0.65rem;
+      line-height: 1.5;
+      color: #c4b5fd;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+      max-height: 120px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .toast-banner { display: none; padding: 10px 12px; border-radius: var(--radius-sm); font-size: 0.72rem; font-weight: 500; word-break: break-word; }
+    .toast-banner.visible { display: block; }
+    .toast-banner.success { background: var(--success-translucent); color: #86efac; }
+    .toast-banner.error { background: var(--danger-translucent); color: #fca5a5; }
+
+    .action-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .action-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .existing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 320px;
+      overflow-y: auto;
+      scrollbar-width: none;
+    }
+
+    .existing-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.035);
+      min-width: 0;
+    }
+
+    .existing-item-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 2px; }
+    .existing-ep-tag { font-size: 0.72rem; font-weight: 600; color: var(--text-primary); }
+    .existing-ep-url { font-size: 0.64rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .site-footer {
+      width: 100%;
+      margin-top: 20px;
+      padding: 18px 24px;
+      text-align: center;
+      font-size: 0.656rem;
+      color: var(--text-muted);
+    }
+
+    .site-footer a { color: var(--text-secondary); text-decoration: none; }
+
+    @media (max-width: 960px) {
+      .nav-links { display: none; }
+      .admin-grid, .member-dashboard-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      :root { --nav-height: 58px; }
+      .nav-container { padding: 0 14px; gap: 8px; }
+      .brand { font-size: 0.92rem; }
+      .nav-explore-btn { padding: 6px 12px; font-size: 0.6rem; }
+      .user-email { display: none; }
+      .btn { padding: 7px 11px; font-size: 0.68rem; }
+      .page-container { padding: 14px; }
+      .auth-card { max-width: 260px; }
+      .google-btn { padding: 9px 14px; font-size: 0.68rem; gap: 7px; }
+      .panel-card, .member-user-card, .member-section-card { padding: 15px 13px; gap: 12px; border-radius: var(--radius-md); }
+      .episode-row-card { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 8px; }
+      .episode-row-card .ep-number-input { grid-column: 1 / -1; }
+      .site-footer { padding: 16px 14px; margin-top: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="initial-preloader" id="initialPreloader" aria-hidden="true">
+    <div class="preloader-ring-wrap">
+      <div class="preloader-spinner"></div>
+      <img class="preloader-icon" src="/img/icon.png" alt="mineplay">
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="brand" role="button" onclick="navigateToHome()">mineplay</div>
+        <ul class="nav-links">
+          <li><div class="nav-item" role="button" onclick="navigateToHome()">Home</div></li>
+          <li><div class="nav-item" role="button" onclick="navigateToExplore()">Explore</div></li>
+        </ul>
+      </div>
+
+      <div class="nav-right">
+        <div class="nav-explore-btn" id="exploreBarBtn" role="button" onclick="navigateToExplore()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+          </svg>
+          <span>Explore</span>
+        </div>
+
+        <div class="user-chip" id="userChip">
+          <img class="user-avatar" id="userAvatar" src="" alt="User" onerror="this.style.display='none'">
+          <span class="user-email" id="userEmail"></span>
+        </div>
+        <button class="btn btn-secondary" id="signOutBtn" style="display:none;" onclick="signOutGoogle()">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-container">
+    <section class="auth-gate active" id="authGate">
+      <div class="auth-card">
+        <div id="loginFormBox" style="display:flex; flex-direction:column; gap:14px;">
+          <h1 class="auth-title">login mineplay</h1>
+
+          <button class="google-btn" id="googleSignInBtn" onclick="signInWithGoogle()">
+            <svg width="16" height="16" viewBox="0 0 48 48">
+              <path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303c-1.649 4.657-6.08 8-11.303 8-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-8.955 20-20c0-1.341-.138-2.65-.389-3.917z"/>
+              <path fill="#FF3D00" d="m6.306 14.691 6.571 4.819C14.655 15.108 18.961 12 24 12c3.059 0 5.842 1.154 7.961 3.039l5.657-5.657C34.046 6.053 29.268 4 24 4 16.318 4 9.656 8.337 6.306 14.691z"/>
+              <path fill="#4CAF50" d="M24 44c5.166 0 9.86-1.977 13.409-5.192l-6.19-5.238A11.91 11.91 0 0 1 24 36c-5.202 0-9.619-3.317-11.283-7.946l-6.522 5.025C9.505 39.556 16.227 44 24 44z"/>
+              <path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303a12.04 12.04 0 0 1-4.087 5.571l.003-.002 6.19 5.238C36.971 39.205 44 34 44 24c0-1.341-.138-2.65-.389-3.917z"/>
+            </svg>
+            <span>Lanjutkan dengan Google</span>
+          </button>
+
+          <div class="auth-status" id="authStatus"></div>
+        </div>
+
+        <div class="profile-view" id="nonAdminProfileBox">
+          <div class="member-dashboard-grid">
+            <div class="member-sidebar-col">
+              <div class="member-user-card fade-enter">
+                <div class="member-profile-head">
+                  <img class="member-profile-avatar" id="memberAvatarImg" src="" alt="" onerror="this.classList.remove('visible')">
+                  <div style="min-width:0; flex:1;">
+                    <div class="member-username-value" id="memberUsernameText">Pengguna</div>
+                    <div class="member-handle-sub" id="memberHandleText">@user</div>
+                  </div>
+                </div>
+
+                <div class="member-stats-strip">
+                  <div class="member-stat-tile">
+                    <span class="member-stat-value" id="memberStatHistory">0</span>
+                    <span class="member-stat-label">Riwayat</span>
+                  </div>
+                  <div class="member-stat-tile">
+                    <span class="member-stat-value" id="memberStatStars">0</span>
+                    <span class="member-stat-label">Bintang</span>
+                  </div>
+                  <div class="member-stat-tile">
+                    <span class="member-stat-value" id="memberStatComments">0</span>
+                    <span class="member-stat-label">Komentar</span>
+                  </div>
+                </div>
+
+                <button class="member-back-btn" type="button" onclick="goBackPreviousPage()">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"/>
+                  </svg>
+                  <span>Kembali</span>
+                </button>
+              </div>
+
+              <div class="member-section-card fade-enter">
+                <div class="member-section-header">
+                  <h2 class="member-section-title"><span>Bintang Anime</span></h2>
+                  <span class="member-count-pill star-pill" id="memberStarsBadge">0 Bintang</span>
+                </div>
+                <div class="member-scroll-list" id="memberStarsList">
+                  <div class="member-empty-box">Memuat bintang...</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="member-main-col">
+              <div class="member-section-card fade-enter">
+                <div class="member-section-header">
+                  <h2 class="member-section-title"><span>Riwayat Watching</span></h2>
+                  <span class="member-count-pill" id="memberHistoryBadge">0 Riwayat</span>
+                </div>
+                <div class="member-scroll-list" id="memberHistoryList">
+                  <div class="member-empty-box">Memuat riwayat...</div>
+                </div>
+              </div>
+
+              <div class="member-section-card fade-enter">
+                <div class="member-section-header">
+                  <h2 class="member-section-title"><span>Daftar Komentar</span></h2>
+                  <span class="member-count-pill" id="memberCommentsBadge">0 Komentar</span>
+                </div>
+                <div class="member-scroll-list" id="memberCommentsList">
+                  <div class="member-empty-box">Memuat komentar...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="admin-workspace" id="adminWorkspace">
+      <div class="admin-grid">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Input Episode Anime</h2>
+              <p class="panel-subtitle">Tambah satu atau beberapa episode sekaligus (+ Episode)</p>
+            </div>
+            <button class="btn btn-secondary" type="button" onclick="addEpisodeRow()">+ Episode</button>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="animeIdInput">ID Anime</label>
+            <input class="input-control" type="number" id="animeIdInput" min="1" placeholder="Contoh: 21" oninput="handleAnimeIdChange()">
+            <span class="field-hint">Preview info anime &amp; daftar episode tersimpan akan muncul otomatis.</span>
+          </div>
+
+          <div class="anime-preview-banner" id="animePreviewBanner">
+            <img class="anime-preview-cover" id="animePreviewCover" src="" alt="" onerror="this.style.display='none'">
+            <div class="anime-preview-meta">
+              <div class="anime-preview-title" id="animePreviewTitle"></div>
+              <div class="anime-preview-sub" id="animePreviewSub"></div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Nomor Episode &amp; Link Video</label>
+            <div class="episodes-queue" id="episodesQueue"></div>
+          </div>
+
+          <div class="path-preview-box" id="pathPreviewBox">
+            anime/{idanimelist}/{numberEpisodeList}/{vidiolink}
+          </div>
+
+          <div class="toast-banner" id="toastBanner"></div>
+
+          <div class="action-bar">
+            <div class="action-left">
+              <button class="btn btn-secondary" type="button" onclick="addEpisodeRow()">+ Episode</button>
+              <button class="btn btn-secondary" type="button" onclick="resetFormRows()">Reset</button>
+            </div>
+            <button class="btn btn-primary" id="saveEpisodesBtn" type="button" onclick="saveEpisodesToFirebase()">Simpan</button>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Episode Tersimpan</h2>
+              <p class="panel-subtitle" id="existingEpisodesSubtitle">Masukkan ID Anime untuk melihat episode</p>
+            </div>
+            <button class="btn btn-secondary" type="button" onclick="refreshExistingEpisodes()">Refresh</button>
+          </div>
+
+          <div class="existing-list" id="existingEpisodesList">
+            <div class="empty-state">Belum ada ID Anime yang dipilih.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    copyright 2k26 : support : <a href="mailto:mineplixhelp@gmail.com">mineplixhelp@gmail.com</a>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCdZkTVOW_TrOiKtsYwojUI5GHHVh_ZMwk",
+      authDomain: "mineplix-3d91c.firebaseapp.com",
+      databaseURL: "https://mineplix-3d91c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mineplix-3d91c",
+      storageBucket: "mineplix-3d91c.firebasestorage.app",
+      messagingSenderId: "932702850146",
+      appId: "1:932702850146:web:0933bde133e94b4254953b",
+      measurementId: "G-VTMMJV3HY7"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const rtdb = firebase.database();
+    const googleProvider = new firebase.auth.GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    const ANILIST_API = 'https://graphql.anilist.co';
+    const STAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>`;
+
+    let rowCounter = 0;
+    let animeLookupTimer = null;
+    let previewRequestToken = 0;
+    let currentDbListenerRef = null;
+    let activeSubscribedAnimeId = '';
+    let memberListeners = [];
+    let memberDataLoadToken = 0;
+    let adminEmailsSet = new Set();
+    let adminCheckToken = 0;
+    let preloaderDismissed = false;
+    const animeMetaCache = new Map();
+
+    const memberSnapshot = {
+      userNode: null,
+      riwayatNode: null,
+      commentsNode: null
+    };
+
+    const getEmailPrefix = (email) => String(email || '').trim().toLowerCase().split('@')[0] || 'user';
+    const sanitizeUsernameKey = (email) => getEmailPrefix(email).replace(/[.#$[\]]/g, '_');
+    const sanitizeSegmentKey = (rawValue) => String(rawValue || '').trim().replace(/[.#$/\[\]]/g, '_').replace(/\s+/g, '_');
+
+    const escapeHtmlAttr = (str) => String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    const escapeJsSingle = (str) => String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+    function detachMemberDataListener() {
+      if (memberListeners.length) {
+        memberListeners.forEach(({ ref, eventType, cb }) => {
+          try { ref.off(eventType, cb); } catch {}
+        });
+        memberListeners = [];
+      }
+      memberSnapshot.userNode = null;
+      memberSnapshot.riwayatNode = null;
+      memberSnapshot.commentsNode = null;
+    }
+
+    function clearProfileCache() {
+      memberDataLoadToken++;
+      animeMetaCache.clear();
+      detachMemberDataListener();
+
+      const mapText = {
+        memberUsernameText: 'Pengguna',
+        memberHandleText: '@user',
+        memberStatHistory: '0',
+        memberStatStars: '0',
+        memberStatComments: '0',
+        memberHistoryBadge: '0 Riwayat',
+        memberStarsBadge: '0 Bintang',
+        memberCommentsBadge: '0 Komentar'
+      };
+      Object.entries(mapText).forEach(([id, txt]) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = txt;
+      });
+
+      const avatarEl = document.getElementById('memberAvatarImg');
+      if (avatarEl) { avatarEl.src = ''; avatarEl.classList.remove('visible'); }
+
+      ['memberHistoryList', 'memberStarsList', 'memberCommentsList'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = '';
+      });
+    }
+
+    function hideInitialPreloader() {
+      if (preloaderDismissed) return;
+      preloaderDismissed = true;
+      document.getElementById('initialPreloader')?.classList.add('hidden');
+    }
+
+    setTimeout(hideInitialPreloader, 1200);
+
+    const navigateToHome = () => { window.location.href = '/'; };
+    const navigateToExplore = () => { window.location.href = '/explore'; };
+    const openAnimeDetail = (id) => { if (id) window.location.href = `/detail#${id}`; };
+
+    function openAnimeStreamTarget(animeId, episode) {
+      if (!animeId) return;
+      if (episode != null && String(episode).trim() !== '') {
+        window.location.href = `/stream#${encodeURIComponent(animeId)}=eps${encodeURIComponent(String(episode).trim())}`;
+      } else {
+        window.location.href = `/detail#${encodeURIComponent(animeId)}`;
+      }
+    }
+
+    function goBackPreviousPage() {
+      clearProfileCache();
+      window.history.back();
+    }
+
+    function handleMediaLoaded(imgEl) {
+      if (!imgEl) return;
+      imgEl.classList.add('loaded');
+    }
+
+    async function checkAdminFromDatabase(email) {
+      const token = ++adminCheckToken;
+      const cleanEmail = String(email || '').toLowerCase().trim();
+      if (!cleanEmail) return false;
+
+      try {
+        const snap = await rtdb.ref('account/data/adminEmails').once('value');
+        if (token !== adminCheckToken) return false;
+        const raw = snap.val();
+        const nextSet = new Set();
+        if (raw && typeof raw === 'object') {
+          Object.entries(raw).forEach(([key, val]) => {
+            if (typeof val === 'string' && val.trim()) nextSet.add(val.toLowerCase().trim());
+            else if (val === true && key) nextSet.add(String(key).toLowerCase().trim());
+          });
+        }
+        adminEmailsSet = nextSet;
+        return adminEmailsSet.has(cleanEmail);
+      } catch {
+        return false;
+      }
+    }
+
+    function setAuthStatus(msg, isError = true) {
+      const el = document.getElementById('authStatus');
+      if (!el) return;
+      el.innerText = msg || '';
+      el.style.color = isError ? '#fca5a5' : '#86efac';
+    }
+
+    async function signInWithGoogle() {
+      const btn = document.getElementById('googleSignInBtn');
+      btn.disabled = true;
+      setAuthStatus('Membuka login Google...', false);
+
+      try {
+        await auth.signInWithPopup(googleProvider);
+        setAuthStatus('');
+      } catch (err) {
+        if (err?.code === 'auth/popup-blocked') {
+          try { await auth.signInWithRedirect(googleProvider); return; }
+          catch (redirectErr) { setAuthStatus(redirectErr.message || 'Gagal login dengan Google.'); }
+        } else if (err?.code !== 'auth/popup-closed-by-user') {
+          setAuthStatus(err?.message || 'Gagal login dengan Google.');
+        } else {
+          setAuthStatus('');
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function signOutGoogle() {
+      detachDbListener();
+      clearProfileCache();
+      await auth.signOut();
+    }
+
+    function detachDbListener() {
+      if (currentDbListenerRef) {
+        currentDbListenerRef.off();
+        currentDbListenerRef = null;
+      }
+      activeSubscribedAnimeId = '';
+    }
+
+    function formatCommentTime(ts) {
+      if (!ts) return '';
+      const num = typeof ts === 'number' ? ts : Date.parse(String(ts));
+      if (!num || Number.isNaN(num)) return String(ts);
+      try {
+        return new Date(num).toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      } catch { return ''; }
+    }
+
+    function extractCommentText(obj) {
+      if (!obj || typeof obj !== 'object') return typeof obj === 'string' ? obj.trim() : '';
+      return String(obj.text ?? obj.comment ?? obj.message ?? obj.content ?? obj.body ?? '').trim();
+    }
+
+    function matchesUserComment(obj, user) {
+      if (!obj || typeof obj !== 'object' || !user) return false;
+      const uid = String(user.uid || '').trim();
+      const email = String(user.email || '').toLowerCase().trim();
+      const usernamePrefix = getEmailPrefix(email);
+      const objUid = String(obj.uid || obj.userId || obj.authorId || '').trim();
+      const objEmail = String(obj.email || obj.userEmail || obj.authorEmail || '').toLowerCase().trim();
+      const objUsername = String(obj.username || '').toLowerCase().trim();
+      return (uid && objUid === uid) || (email && objEmail === email) || (usernamePrefix && objUsername === usernamePrefix);
+    }
+
+    function collectCommentsFromAnyNode(rootVal, user) {
+      const found = [];
+      if (!rootVal || typeof rootVal !== 'object') return found;
+
+      function walk(node, pathSegments) {
+        if (!node || typeof node !== 'object') return;
+        const text = extractCommentText(node);
+        const hasCommentShape = Boolean(text) && ('text' in node || 'comment' in node || 'message' in node || 'content' in node || 'body' in node);
+        if (hasCommentShape && matchesUserComment(node, user)) {
+          const animeIdMatch = pathSegments.find(seg => /^\d+$/.test(String(seg)));
+          const epMatch = pathSegments.find(seg => /^ep(s)?[_-]?\d+/i.test(String(seg)));
+          const animeId = String(node.animeId || node.mediaId || animeIdMatch || '').trim();
+          const episode = String(node.episode ?? node.ep ?? (epMatch ? String(epMatch).replace(/^ep(s)?[_-]?/i, '') : '')).trim();
+          const timestamp = node.timestamp || node.createdAt || node.updatedAt || node.time || 0;
+          found.push({
+            id: pathSegments.join('/'),
+            animeId,
+            animeTitle: String(node.animeTitle || node.title || '').trim(),
+            episode,
+            text,
+            timestamp: typeof timestamp === 'number' ? timestamp : (Date.parse(String(timestamp)) || 0)
+          });
+          return;
+        }
+        Object.entries(node).forEach(([key, child]) => {
+          if (child && typeof child === 'object') walk(child, [...pathSegments, key]);
+        });
+      }
+
+      walk(rootVal, []);
+      return found;
+    }
+
+    function collectHistoryItems(user, userNode, riwayatNode) {
+      const map = new Map();
+      if (!user) return [];
+      const candidateSources = [riwayatNode, userNode?.riwayat].filter(Boolean);
+
+      candidateSources.forEach(src => {
+        if (!src || typeof src !== 'object') return;
+        Object.entries(src).forEach(([key, val]) => {
+          if (!val || typeof val !== 'object') return;
+          const animeId = String(val.animeId || key || '').trim();
+          if (!animeId) return;
+          const watchedAt = Number(val.watchedAt || val.updatedAt || val.timestamp || 0);
+          const existing = map.get(animeId);
+          if (!existing || watchedAt >= existing.watchedAt) {
+            map.set(animeId, {
+              animeId,
+              title: String(val.title || '').trim(),
+              poster: String(val.poster || '').trim(),
+              episode: String(val.episode || '').replace(/^eps/i, '').trim(),
+              watchedAt
+            });
+          }
+        });
+      });
+
+      return Array.from(map.values()).sort((a, b) => (b.watchedAt || 0) - (a.watchedAt || 0));
+    }
+
+    function collectStarredItems(user, userNode) {
+      const map = new Map();
+      if (!user || !userNode?.bintang || typeof userNode.bintang !== 'object') return [];
+
+      Object.entries(userNode.bintang).forEach(([key, val]) => {
+        if (!val) return;
+        if (typeof val === 'object') {
+          const animeId = String(val.bintang || val.animeId || key || '').trim();
+          if (!animeId) return;
+          const updatedAt = Number(val.updatedAt || val.timestamp || 0);
+          const existing = map.get(animeId);
+          if (!existing || updatedAt >= existing.updatedAt) {
+            map.set(animeId, {
+              animeId,
+              title: String(val.title || '').trim(),
+              poster: String(val.poster || '').trim(),
+              updatedAt
+            });
+          }
+        } else if (val === true || typeof val === 'string' || typeof val === 'number') {
+          const animeId = String(typeof val === 'boolean' ? key : (val || key)).trim();
+          if (animeId && !map.has(animeId)) map.set(animeId, { animeId, title: '', poster: '', updatedAt: 0 });
+        }
+      });
+
+      return Array.from(map.values()).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+    }
+
+    async function resolveAnimeMetaBatch(animeIds) {
+      const uniqueIds = Array.from(new Set(animeIds.map(id => parseInt(id, 10)).filter(n => !Number.isNaN(n) && n > 0)));
+      const missing = uniqueIds.filter(id => !animeMetaCache.has(id));
+      if (!missing.length) return;
+
+      try {
+        const res = await fetch(ANILIST_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            query: `query ($ids: [Int]) { Page(perPage: 50) { media(id_in: $ids, type: ANIME) { id title { romaji english } averageScore coverImage { large color } } } }`,
+            variables: { ids: missing }
+          })
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        (json?.data?.Page?.media || []).forEach(m => {
+          if (m?.id) {
+            animeMetaCache.set(m.id, {
+              title: m.title?.romaji || m.title?.english || `Anime #${m.id}`,
+              cover: m.coverImage?.large || '',
+              color: m.coverImage?.color || '#16161d',
+              score: m.averageScore ? (m.averageScore / 10).toFixed(1) : ''
+            });
+          }
+        });
+      } catch {}
+    }
+
+    function memberSkeletonHTML(count = 2) {
+      return Array(count).fill(`
+        <div class="member-media-row" style="pointer-events:none; cursor:default;">
+          <div class="member-media-thumb-wrap skeleton"></div>
+          <div class="member-media-body" style="gap:6px;">
+            <div class="skeleton" style="width: 72%; height: 12px;"></div>
+            <div class="skeleton" style="width: 45%; height: 10px;"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function renderMemberDashboardData(user) {
+      const token = ++memberDataLoadToken;
+      const historyListEl = document.getElementById('memberHistoryList');
+      const starsListEl = document.getElementById('memberStarsList');
+      const commentsListEl = document.getElementById('memberCommentsList');
+
+      const commentsMap = new Map();
+      const { userNode, riwayatNode, commentsNode } = memberSnapshot;
+
+      if (userNode?.comments && typeof userNode.comments === 'object') {
+        collectCommentsFromAnyNode(userNode.comments, user).forEach(c => commentsMap.set(c.id, c));
+      }
+      if (commentsNode && typeof commentsNode === 'object') {
+        collectCommentsFromAnyNode(commentsNode, user).forEach(c => commentsMap.set(c.id, c));
+      }
+
+      const commentsList = Array.from(commentsMap.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      const historyList = collectHistoryItems(user, userNode, riwayatNode);
+      const starsList = collectStarredItems(user, userNode);
+
+      document.getElementById('memberStatComments').innerText = String(commentsList.length);
+      document.getElementById('memberStatStars').innerText = String(starsList.length);
+      document.getElementById('memberStatHistory').innerText = String(historyList.length);
+      document.getElementById('memberCommentsBadge').innerText = `${commentsList.length} Komentar`;
+      document.getElementById('memberStarsBadge').innerText = `${starsList.length} Bintang`;
+      document.getElementById('memberHistoryBadge').innerText = `${historyList.length} Riwayat`;
+
+      await resolveAnimeMetaBatch([
+        ...commentsList.map(c => c.animeId),
+        ...historyList.map(h => h.animeId),
+        ...starsList.map(s => s.animeId)
+      ]);
+      if (token !== memberDataLoadToken) return;
+
+      if (starsListEl) {
+        starsListEl.innerHTML = !starsList.length
+          ? `<div class="member-empty-box">Belum ada anime yang dibintangi.</div>`
+          : starsList.map(item => {
+              const cached = animeMetaCache.get(parseInt(item.animeId, 10)) || null;
+              const title = item.title || cached?.title || `Anime #${item.animeId}`;
+              const cover = item.poster || cached?.cover || '';
+              const score = cached?.score ? `<span>${STAR_SVG} ${cached.score}</span>` : '';
+              return `
+                <div class="member-media-row fade-enter" role="button" onclick="openAnimeDetail('${escapeJsSingle(item.animeId)}')">
+                  <div class="member-media-thumb-wrap" style="background-color:${escapeHtmlAttr(cached?.color || '#16161d')}">
+                    ${cover ? `<img class="member-media-thumb smooth-img" src="${escapeHtmlAttr(cover)}" alt="${escapeHtmlAttr(title)}" loading="lazy" onload="handleMediaLoaded(this)">` : '★'}
+                  </div>
+                  <div class="member-media-body">
+                    <div class="member-media-top"><span class="member-media-title">${escapeHtmlAttr(title)}</span></div>
+                    <div class="member-media-sub"><span class="member-tag-badge star">${STAR_SVG} Bintang</span>${score}</div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+      }
+
+      if (historyListEl) {
+        historyListEl.innerHTML = !historyList.length
+          ? `<div class="member-empty-box">Belum ada riwayat watching.</div>`
+          : historyList.map(item => {
+              const cached = animeMetaCache.get(parseInt(item.animeId, 10)) || null;
+              const title = item.title || cached?.title || `Anime #${item.animeId}`;
+              const cover = item.poster || cached?.cover || '';
+              const timeStr = formatCommentTime(item.watchedAt);
+              const epBadge = item.episode ? `<span class="member-tag-badge ep">Ep ${escapeHtmlAttr(item.episode)}</span>` : '';
+              return `
+                <div class="member-media-row fade-enter" role="button" onclick="openAnimeStreamTarget('${escapeJsSingle(item.animeId)}', '${escapeJsSingle(item.episode)}')">
+                  <div class="member-media-thumb-wrap" style="background-color:${escapeHtmlAttr(cached?.color || '#16161d')}">
+                    ${cover ? `<img class="member-media-thumb smooth-img" src="${escapeHtmlAttr(cover)}" alt="${escapeHtmlAttr(title)}" loading="lazy" onload="handleMediaLoaded(this)">` : '▶'}
+                  </div>
+                  <div class="member-media-body">
+                    <div class="member-media-top">
+                      <span class="member-media-title">${escapeHtmlAttr(title)}</span>
+                      ${timeStr ? `<span class="member-media-time">${escapeHtmlAttr(timeStr)}</span>` : ''}
+                    </div>
+                    <div class="member-media-sub">${epBadge}<span>Lanjutkan menonton</span></div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+      }
+
+      if (commentsListEl) {
+        commentsListEl.innerHTML = !commentsList.length
+          ? `<div class="member-empty-box">Belum ada komentar yang tercatat di akun ini.</div>`
+          : commentsList.map(item => {
+              const cached = animeMetaCache.get(parseInt(item.animeId, 10)) || null;
+              const animeLabel = item.animeTitle || cached?.title || (item.animeId ? `Anime #${item.animeId}` : 'Anime');
+              const epBadge = item.episode ? `<span class="member-comment-ep">Ep ${escapeHtmlAttr(item.episode)}</span>` : '';
+              const timeStr = formatCommentTime(item.timestamp);
+              return `
+                <div class="member-comment-item fade-enter" role="button" onclick="openAnimeStreamTarget('${escapeJsSingle(item.animeId)}', '${escapeJsSingle(item.episode)}')">
+                  <div class="member-comment-top">
+                    <div class="member-comment-anime-row">
+                      <span class="member-comment-anime">${escapeHtmlAttr(animeLabel)}</span>
+                      ${epBadge}
+                    </div>
+                    ${timeStr ? `<span class="member-comment-time">${escapeHtmlAttr(timeStr)}</span>` : ''}
+                  </div>
+                  <div class="member-comment-body">${escapeHtmlAttr(item.text)}</div>
+                </div>
+              `;
+            }).join('');
+      }
+    }
+
+    function bindMemberRef(path, fieldName, user) {
+      const ref = rtdb.ref(path);
+      const cb = (snap) => {
+        if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+        memberSnapshot[fieldName] = snap.val();
+        renderMemberDashboardData(user);
+      };
+      ref.on('value', cb);
+      memberListeners.push({ ref, eventType: 'value', cb });
+    }
+
+    function subscribeMemberDashboardData(user) {
+      detachMemberDataListener();
+      ['memberHistoryList', 'memberStarsList', 'memberCommentsList'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = memberSkeletonHTML(2);
+      });
+
+      const userKey = sanitizeUsernameKey(user.email);
+      if (userKey) {
+        bindMemberRef(`users/${userKey}`, 'userNode', user);
+        bindMemberRef(`riwayat/${userKey}`, 'riwayatNode', user);
+      }
+      if (user.uid) {
+        bindMemberRef(`userComments/${user.uid}`, 'commentsNode', user);
+      }
+    }
+
+    function showToast(message, type = 'success') {
+      const toast = document.getElementById('toastBanner');
+      if (!toast) return;
+      toast.className = `toast-banner visible ${type}`;
+      toast.innerText = message;
+    }
+
+    function hideToast() {
+      const toast = document.getElementById('toastBanner');
+      if (!toast) return;
+      toast.className = 'toast-banner';
+      toast.innerText = '';
+    }
+
+    function createEpisodeRowElement(defaultEp = '', defaultLink = '') {
+      const id = ++rowCounter;
+      const div = document.createElement('div');
+      div.className = 'episode-row-card';
+      div.dataset.rowId = String(id);
+      div.innerHTML = `
+        <input class="input-control ep-number-input" type="text" placeholder="No. Ep (cth: 1)" value="${escapeHtmlAttr(defaultEp)}" oninput="updatePathPreview()">
+        <input class="input-control ep-link-input" type="url" placeholder="https://... (Link Video)" value="${escapeHtmlAttr(defaultLink)}" oninput="updatePathPreview()">
+        <button class="btn btn-ghost-danger" type="button" title="Hapus baris episode" onclick="removeEpisodeRow(${id})">Hapus</button>
+      `;
+      return div;
+    }
+
+    function addEpisodeRow(epVal = '', linkVal = '') {
+      const queue = document.getElementById('episodesQueue');
+      if (!queue) return;
+      const suggestedEp = epVal !== '' ? epVal : String(queue.querySelectorAll('.episode-row-card').length + 1);
+      queue.appendChild(createEpisodeRowElement(suggestedEp, linkVal));
+      updatePathPreview();
+    }
+
+    function removeEpisodeRow(rowId) {
+      const queue = document.getElementById('episodesQueue');
+      if (!queue) return;
+      const rows = queue.querySelectorAll('.episode-row-card');
+      if (rows.length <= 1) {
+        rows[0].querySelector('.ep-number-input').value = '1';
+        rows[0].querySelector('.ep-link-input').value = '';
+        updatePathPreview();
+        return;
+      }
+      queue.querySelector(`.episode-row-card[data-row-id="${rowId}"]`)?.remove();
+      updatePathPreview();
+    }
+
+    function resetFormRows() {
+      const queue = document.getElementById('episodesQueue');
+      if (!queue) return;
+      queue.innerHTML = '';
+      queue.appendChild(createEpisodeRowElement('1', ''));
+      hideToast();
+      updatePathPreview();
+    }
+
+    function getCollectedEpisodeEntries() {
+      return Array.from(document.querySelectorAll('#episodesQueue .episode-row-card')).map(row => {
+        const rawEp = (row.querySelector('.ep-number-input')?.value || '').trim();
+        const rawLink = (row.querySelector('.ep-link-input')?.value || '').trim();
+        return { rawEp, epKey: sanitizeSegmentKey(rawEp), rawLink };
+      });
+    }
+
+    function updatePathPreview() {
+      const previewEl = document.getElementById('pathPreviewBox');
+      if (!previewEl) return;
+      const animeId = sanitizeSegmentKey((document.getElementById('animeIdInput')?.value || '').trim()) || '{idanimelist}';
+      const entries = getCollectedEpisodeEntries().filter(e => e.epKey || e.rawLink);
+      previewEl.innerText = !entries.length
+        ? `anime/${animeId}/{numberEpisodeList}/{vidiolink}`
+        : entries.map(e => `anime/${animeId}/${e.epKey || '{numberEpisodeList}'}/${e.rawLink ? encodeURIComponent(e.rawLink) : '{vidiolink}'}`).join('\n');
+    }
+
+    async function fetchAniListPreview(animeId) {
+      const token = ++previewRequestToken;
+      const banner = document.getElementById('animePreviewBanner');
+      const coverEl = document.getElementById('animePreviewCover');
+      const titleEl = document.getElementById('animePreviewTitle');
+      const subEl = document.getElementById('animePreviewSub');
+      const parsedId = parseInt(animeId, 10);
+
+      if (!parsedId || parsedId <= 0) {
+        banner?.classList.remove('visible');
+        return;
+      }
+
+      try {
+        const res = await fetch(ANILIST_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            query: `query ($id: Int) { Media(id: $id, type: ANIME) { id title { romaji english } format episodes coverImage { large } } }`,
+            variables: { id: parsedId }
+          })
+        });
+        if (!res.ok || token !== previewRequestToken) return;
+        const media = (await res.json())?.data?.Media;
+        if (token !== previewRequestToken || !media) { banner?.classList.remove('visible'); return; }
+
+        const coverUrl = media.coverImage?.large || '';
+        if (coverUrl) { coverEl.style.display = 'block'; coverEl.src = coverUrl; } else { coverEl.style.display = 'none'; }
+        titleEl.innerText = media.title?.romaji || media.title?.english || `Anime #${media.id}`;
+        subEl.innerText = `ID: ${media.id} • ${media.format || 'ANIME'} • Total Ep: ${media.episodes || '?'}`;
+        banner.classList.add('visible');
+      } catch {
+        if (token === previewRequestToken) banner?.classList.remove('visible');
+      }
+    }
+
+    function extractVideoLinkFromNode(val) {
+      if (typeof val === 'string') return val;
+      if (val && typeof val === 'object') {
+        const firstKey = Object.keys(val)[0];
+        if (firstKey) {
+          if (typeof val[firstKey] === 'string') return val[firstKey];
+          try { return decodeURIComponent(firstKey); } catch { return firstKey; }
+        }
+      }
+      return '';
+    }
+
+    function renderExistingEpisodes(animeId, rawData) {
+      const listEl = document.getElementById('existingEpisodesList');
+      const subEl = document.getElementById('existingEpisodesSubtitle');
+      if (!listEl || !subEl) return;
+
+      if (!animeId) {
+        subEl.innerText = 'Masukkan ID Anime untuk melihat episode';
+        listEl.innerHTML = '<div class="empty-state">Belum ada ID Anime yang dipilih.</div>';
+        return;
+      }
+
+      subEl.innerText = `anime/${animeId}`;
+      if (!rawData || typeof rawData !== 'object') {
+        listEl.innerHTML = '<div class="empty-state">Belum ada episode tersimpan.</div>';
+        return;
+      }
+
+      const entries = Object.entries(rawData)
+        .filter(([k, v]) => k !== 'meta' && v != null && v !== false)
+        .sort((a, b) => {
+          const numA = parseFloat(String(a[0]).replace(/[^\d.]/g, ''));
+          const numB = parseFloat(String(b[0]).replace(/[^\d.]/g, ''));
+          if (!Number.isNaN(numA) && !Number.isNaN(numB) && numA !== numB) return numA - numB;
+          return String(a[0]).localeCompare(String(b[0]));
+        });
+
+      if (!entries.length) {
+        listEl.innerHTML = '<div class="empty-state">Belum ada episode tersimpan.</div>';
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([epKey, val]) => {
+        const videoUrl = extractVideoLinkFromNode(val);
+        return `
+          <div class="existing-item">
+            <div class="existing-item-info">
+              <div class="existing-ep-tag">Ep ${escapeHtmlAttr(epKey)}</div>
+              <div class="existing-ep-url" title="${escapeHtmlAttr(videoUrl)}">${escapeHtmlAttr(videoUrl || '(tersimpan)')}</div>
+            </div>
+            <button class="btn btn-ghost-danger" type="button" onclick="deleteEpisodeEntry('${escapeJsSingle(animeId)}', '${escapeJsSingle(epKey)}')">Hapus</button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function subscribeExistingEpisodes(animeId, force = false) {
+      const parsedId = sanitizeSegmentKey(animeId);
+      if (!parsedId) { detachDbListener(); renderExistingEpisodes('', null); return; }
+      if (!force && activeSubscribedAnimeId === parsedId && currentDbListenerRef) return;
+
+      detachDbListener();
+      activeSubscribedAnimeId = parsedId;
+      const ref = rtdb.ref(`anime/${parsedId}`);
+      currentDbListenerRef = ref;
+      ref.on('value', (snap) => renderExistingEpisodes(parsedId, snap.val()), () => renderExistingEpisodes(parsedId, null));
+    }
+
+    function refreshExistingEpisodes() {
+      const animeId = sanitizeSegmentKey((document.getElementById('animeIdInput')?.value || '').trim());
+      if (!animeId) { showToast('Masukkan ID Anime terlebih dahulu.', 'error'); return; }
+      subscribeExistingEpisodes(animeId, true);
+    }
+
+    async function deleteEpisodeEntry(animeId, epKey) {
+      if (!auth.currentUser) { showToast('Silakan login Google terlebih dahulu.', 'error'); return; }
+      try {
+        await rtdb.ref(`anime/${animeId}/${epKey}`).remove();
+        showToast(`Episode ${epKey} dihapus.`, 'success');
+      } catch (err) {
+        showToast(err.message || 'Gagal menghapus episode.', 'error');
+      }
+    }
+
+    function handleAnimeIdChange() {
+      const raw = (document.getElementById('animeIdInput')?.value || '').trim();
+      updatePathPreview();
+      clearTimeout(animeLookupTimer);
+      animeLookupTimer = setTimeout(() => {
+        fetchAniListPreview(raw);
+        subscribeExistingEpisodes(raw);
+      }, 280);
+    }
+
+    async function saveEpisodesToFirebase() {
+      hideToast();
+      const user = auth.currentUser;
+      if (!user) { showToast('Silakan login Google terlebih dahulu.', 'error'); return; }
+      if (!(await checkAdminFromDatabase(user.email))) { showToast('Akun ini bukan admin.', 'error'); return; }
+
+      const animeId = sanitizeSegmentKey((document.getElementById('animeIdInput')?.value || '').trim());
+      if (!animeId) {
+        showToast('ID Anime wajib diisi.', 'error');
+        document.getElementById('animeIdInput')?.focus();
+        return;
+      }
+
+      const validEntries = [];
+      for (const item of getCollectedEpisodeEntries()) {
+        if (!item.epKey && !item.rawLink) continue;
+        if (!item.epKey) { showToast('Nomor Episode tidak boleh kosong.', 'error'); return; }
+        if (!item.rawLink) { showToast(`Link video untuk Episode ${item.epKey} wajib diisi.`, 'error'); return; }
+        validEntries.push({
+          epKey: item.epKey,
+          videoLink: item.rawLink,
+          encodedLinkKey: encodeURIComponent(item.rawLink).replace(/[.#$/\[\]]/g, '_')
+        });
+      }
+
+      if (!validEntries.length) { showToast('Tambahkan minimal satu episode beserta link videonya.', 'error'); return; }
+
+      const saveBtn = document.getElementById('saveEpisodesBtn');
+      saveBtn.disabled = true;
+      saveBtn.innerText = 'Menyimpan...';
+
+      try {
+        const updates = {};
+        validEntries.forEach(entry => {
+          updates[`anime/${animeId}/${entry.epKey}/${entry.encodedLinkKey}`] = entry.videoLink;
+        });
+        await rtdb.ref().update(updates);
+        showToast(`Berhasil menyimpan ${validEntries.length} episode ke anime/${animeId}.`, 'success');
+      } catch (err) {
+        showToast(err.message || 'Gagal menyimpan episode ke Firebase.', 'error');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.innerText = 'Simpan';
+      }
+    }
+
+    auth.onAuthStateChanged(async (user) => {
+      const authGate = document.getElementById('authGate');
+      const loginFormBox = document.getElementById('loginFormBox');
+      const nonAdminProfileBox = document.getElementById('nonAdminProfileBox');
+      const workspace = document.getElementById('adminWorkspace');
+      const userChip = document.getElementById('userChip');
+      const userAvatar = document.getElementById('userAvatar');
+      const userEmail = document.getElementById('userEmail');
+      const signOutBtn = document.getElementById('signOutBtn');
+
+      if (!user) {
+        detachDbListener();
+        clearProfileCache();
+        authGate.classList.add('active');
+        authGate.classList.remove('profile-mode');
+        loginFormBox.style.display = 'flex';
+        nonAdminProfileBox.classList.remove('active');
+        workspace.classList.remove('active');
+        userChip.classList.remove('visible');
+        signOutBtn.style.display = 'none';
+        hideInitialPreloader();
+        return;
+      }
+
+      const isAdmin = await checkAdminFromDatabase(user.email);
+      if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+
+      if (user.photoURL) { userAvatar.style.display = 'block'; userAvatar.src = user.photoURL; }
+      else { userAvatar.style.display = 'none'; }
+      userEmail.innerText = user.displayName || user.email || 'User';
+      userChip.classList.add('visible');
+      signOutBtn.style.display = 'inline-flex';
+
+      if (isAdmin) {
+        clearProfileCache();
+        authGate.classList.remove('active', 'profile-mode');
+        workspace.classList.add('active');
+        setAuthStatus('');
+        if (!document.querySelector('#episodesQueue .episode-row-card')) resetFormRows();
+        hideInitialPreloader();
+      } else {
+        detachDbListener();
+        authGate.classList.add('active', 'profile-mode');
+        loginFormBox.style.display = 'none';
+        nonAdminProfileBox.classList.add('active');
+        workspace.classList.remove('active');
+
+        const emailPrefix = getEmailPrefix(user.email);
+        document.getElementById('memberUsernameText').innerText = user.displayName || emailPrefix;
+        document.getElementById('memberHandleText').innerText = `@${emailPrefix}`;
+        const memberAvatarImg = document.getElementById('memberAvatarImg');
+        if (user.photoURL) { memberAvatarImg.src = user.photoURL; memberAvatarImg.classList.add('visible'); }
+        else { memberAvatarImg.classList.remove('visible'); }
+
+        subscribeMemberDashboardData(user);
+        hideInitialPreloader();
+      }
+    });
+
+    window.addEventListener('pagehide', () => { detachDbListener(); clearProfileCache(); });
+    window.addEventListener('load', () => setTimeout(hideInitialPreloader, 350));
+
+    resetFormRows();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Anime — mineplay</title>
+  <meta name="theme-color" content="#6d4aff">
+  <link rel="icon" type="image/png" href="/img/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #09090b;
+      --bg-surface: #121218;
+      --bg-card: #16161d;
+      --bg-card-hover: #1f1f29;
+      --bg-tab: #17171f;
+      --bg-tab-hover: #23232f;
+      --bg-dropdown: #20202b;
+      --bg-modal-field: #242431;
+      --bg-modal-field-focus: #2d2d3d;
+      --text-primary: #f8fafc;
+      --text-secondary: #d4d4dc;
+      --text-muted: #9494a3;
+      --primary: #a3e635;
+      --active-lime: linear-gradient(135deg, #a3e635 0%, #84cc16 100%);
+      --active-purple: linear-gradient(135deg, #7c5cff 0%, #5b38f0 100%);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+      --nav-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input, textarea { user-select: text; }
+
+    html, body {
+      max-width: 100vw;
+      overflow-x: hidden;
+      background: var(--bg-base);
+      color: var(--text-primary);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+    }
+
+    body {
+      min-height: 100dvh;
+      padding-top: var(--nav-height);
+    }
+
+    *::-webkit-scrollbar { display: none; }
+
+    .smooth-img { opacity: 0; transition: opacity 0.35s ease; }
+    .smooth-img.loaded { opacity: 1; }
+
+    .skeleton {
+      background: linear-gradient(90deg, #16161d 25%, #252532 50%, #16161d 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s ease-in-out infinite;
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @keyframes blurShimmerText {
+      0%, 100% { filter: blur(2.2px); opacity: 0.55; }
+      50% { filter: blur(0.5px); opacity: 0.92; }
+    }
+
+    .detail-synopsis.is-translating { animation: blurShimmerText 1.35s ease-in-out infinite; }
+
+    .navbar {
+      background: var(--bg-base);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1520px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .nav-left { display: flex; align-items: center; gap: 24px; min-width: 0; }
+    .brand { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; text-transform: lowercase; cursor: pointer; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 8px; list-style: none; }
+
+    .nav-item {
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.704rem;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-item:hover { color: var(--text-primary); background: rgba(255, 255, 255, 0.08); }
+    .nav-right { display: flex; align-items: center; flex-shrink: 0; justify-content: flex-end; }
+
+    .nav-profile-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--active-purple);
+      color: #ffffff;
+      font-size: 0.656rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-profile-bar:hover { filter: brightness(1.08); }
+
+    .banner-wrapper { width: 100%; background: var(--bg-base); }
+    .banner-box { position: relative; width: 100%; height: 200px; background: var(--bg-base); overflow: hidden; }
+    .banner-img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; opacity: 0; transition: opacity 0.5s ease; }
+    .banner-img.loaded { opacity: 0.62; }
+
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(9, 9, 11, 0.16) 0%, rgba(9, 9, 11, 0.35) 48%, rgba(9, 9, 11, 0.9) 82%, var(--bg-base) 100%),
+        linear-gradient(90deg, var(--bg-base) 0%, rgba(9, 9, 11, 0) 14%, rgba(9, 9, 11, 0) 86%, var(--bg-base) 100%);
+    }
+
+    .banner-feedback-bar {
+      position: absolute;
+      top: 14px;
+      right: 24px;
+      z-index: 5;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      background: rgba(20, 20, 27, 0.88);
+      color: var(--text-primary);
+      font-size: 0.624rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .detail-container { max-width: 1520px; margin: 0 auto; padding: 0 24px; }
+    .detail-header-row { display: grid; grid-template-columns: 185px minmax(0, 1fr); gap: 24px; margin-top: -96px; position: relative; z-index: 4; align-items: start; }
+    .detail-cover-wrap { width: 185px; aspect-ratio: 3 / 4; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-card); flex-shrink: 0; }
+    .detail-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .detail-main-info { min-width: 0; padding-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .detail-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; min-width: 0; }
+
+    .detail-title {
+      font-size: 1.48rem;
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      word-break: break-word;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .detail-header-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .star-detail-btn, .share-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-tab);
+      color: var(--text-primary);
+      font-size: 0.624rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .star-detail-btn:hover, .share-btn:hover { background: var(--bg-tab-hover); }
+    .star-detail-btn.starred, .share-btn.copied { background: var(--active-lime); color: #09090b; font-weight: 600; }
+
+    .detail-subtitle { font-size: 0.672rem; color: var(--text-muted); margin-top: -4px; }
+    .genre-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .genre-pill { padding: 5px 11px; border-radius: var(--radius-pill); background: var(--bg-card); color: var(--text-secondary); font-size: 0.592rem; font-weight: 500; white-space: nowrap; }
+
+    .detail-content-stack { margin-top: 22px; display: flex; flex-direction: column; gap: 18px; }
+    .info-strip-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+    .info-strip-card { flex: 0 0 auto; min-width: 128px; background: var(--bg-card); border-radius: var(--radius-sm); padding: 10px 13px; display: flex; flex-direction: column; gap: 4px; }
+    .info-strip-label { font-size: 0.544rem; color: var(--text-muted); }
+    .info-strip-value { font-size: 0.656rem; font-weight: 600; color: var(--text-primary); display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+    .section-card { background: var(--bg-card); border-radius: var(--radius-md); padding: 18px 20px; }
+    .synopsis-trailer-row { display: flex; gap: 18px; align-items: stretch; }
+    .synopsis-trailer-row.no-trailer { display: block; }
+    .synopsis-container-card { flex: 1 1 auto; min-width: 0; }
+    .trailer-container-card { flex: 0 0 auto; display: flex; }
+
+    .synopsis-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
+    .synopsis-header .section-heading { margin-bottom: 0; }
+    .synopsis-controls { display: inline-flex; align-items: center; gap: 8px; }
+
+    .lang-dropdown { position: relative; min-width: 132px; }
+    .lang-dropdown-trigger, .toggle-text-btn {
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-tab);
+      color: var(--text-primary);
+      font-size: 0.592rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .lang-dropdown-trigger { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; }
+    .lang-dropdown-trigger:hover, .toggle-text-btn:hover { background: var(--bg-tab-hover); }
+    .lang-dropdown-arrow { transition: transform 0.2s; }
+    .lang-dropdown.open .lang-dropdown-arrow { transform: rotate(180deg); }
+
+    .lang-dropdown-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      min-width: 165px;
+      background: var(--bg-dropdown);
+      border-radius: var(--radius-sm);
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .lang-dropdown.open .lang-dropdown-panel { display: block; }
+    .lang-dropdown-menu { max-height: 220px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+    .lang-dropdown-option { padding: 7px 10px; border-radius: 7px; font-size: 0.608rem; color: var(--text-secondary); cursor: pointer; white-space: nowrap; }
+    .lang-dropdown-option:hover { background: rgba(255, 255, 255, 0.08); color: var(--text-primary); }
+    .lang-dropdown-option.active { background: var(--active-lime); color: #09090b; font-weight: 600; }
+
+    .detail-synopsis { font-size: 0.688rem; color: var(--text-secondary); line-height: 1.65; white-space: pre-line; }
+    .translate-status-note { margin-top: 8px; font-size: 0.56rem; color: var(--text-muted); }
+    .section-heading { font-size: 0.736rem; font-weight: 600; color: var(--text-primary); margin-bottom: 12px; }
+
+    .trailer-frame-wrap { position: relative; aspect-ratio: 16 / 10; min-height: 170px; border-radius: var(--radius-md); overflow: hidden; }
+    .trailer-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .episodes-modern-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .episodes-modern-title { font-size: 0.736rem; font-weight: 600; }
+    .episodes-count-pill { font-size: 0.576rem; font-weight: 600; color: var(--primary); }
+
+    .episode-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; }
+    .episode-tile { padding: 9px 10px; border-radius: var(--radius-sm); background: var(--bg-card); color: var(--text-primary); font-size: 0.624rem; font-weight: 600; text-align: center; cursor: pointer; transition: background 0.2s; }
+    .episode-tile:hover { background: var(--bg-card-hover); }
+
+    .horizontal-scroll-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; align-items: stretch; }
+    .rec-card { width: 118px; min-width: 118px; background: var(--bg-card); border-radius: var(--radius-sm); overflow: hidden; cursor: pointer; display: flex; flex-direction: column; flex-shrink: 0; transition: background 0.2s; }
+    .rec-card:hover { background: var(--bg-card-hover); }
+    .rec-cover-wrap { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; background: var(--bg-card); }
+    .rec-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .rec-info { padding: 6px 8px 8px; display: flex; flex-direction: column; flex: 1; min-width: 0; }
+    .rec-relation { font-size: 0.448rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+    .rec-title { font-size: 0.552rem; line-height: 1.35; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 4px; }
+    .rec-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: 0.48rem; color: var(--text-secondary); margin-top: auto; }
+    .rec-score { display: inline-flex; align-items: center; gap: 2px; color: var(--primary); font-weight: 600; }
+    .rec-status { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .empty-row-banner { width: 100%; min-height: 120px; padding: 20px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--text-muted); font-size: 0.624rem; }
+
+    .title-floating-tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: calc(100vw - 28px);
+      background: #ffffff;
+      color: var(--bg-base);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.608rem;
+      font-weight: 600;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .title-floating-tooltip.open { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+    .report-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 160;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .report-modal-backdrop.open { opacity: 1; pointer-events: auto; }
+    .report-modal-card { width: 100%; max-width: 420px; background: var(--bg-surface); border-radius: var(--radius-md); padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .report-modal-header { display: flex; align-items: center; justify-content: space-between; }
+    .report-modal-title { font-size: 0.8rem; font-weight: 600; }
+    .report-modal-close { font-size: 0.58rem; color: var(--text-primary); background: var(--bg-modal-field); padding: 4px 11px; border-radius: var(--radius-pill); cursor: pointer; transition: background 0.2s; }
+    .report-modal-close:hover { background: var(--bg-modal-field-focus); }
+
+    .feedback-dropdown { position: relative; }
+    .feedback-dropdown-trigger { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 10px 13px; border-radius: var(--radius-sm); background: var(--bg-modal-field); color: var(--text-primary); font-size: 0.64rem; font-weight: 500; cursor: pointer; transition: background 0.2s; }
+    .feedback-dropdown-trigger:hover, .feedback-dropdown.open .feedback-dropdown-trigger { background: var(--bg-modal-field-focus); }
+    .feedback-dropdown-panel { display: none; position: absolute; top: calc(100% + 6px); left: 0; right: 0; background: var(--bg-dropdown); border-radius: var(--radius-sm); z-index: 30; overflow: hidden; }
+    .feedback-dropdown.open .feedback-dropdown-panel { display: block; }
+    .feedback-dropdown-menu { max-height: 210px; overflow-y: auto; padding: 6px; display: flex; flex-direction: column; gap: 3px; }
+    .feedback-dropdown-option { padding: 8px 11px; border-radius: 7px; font-size: 0.625rem; color: var(--text-secondary); cursor: pointer; }
+    .feedback-dropdown-option:hover { background: rgba(255, 255, 255, 0.08); color: var(--text-primary); }
+    .feedback-dropdown-option.active { background: var(--active-purple); color: #ffffff; font-weight: 600; }
+
+    .report-modal-meta { background: var(--bg-modal-field); border-radius: var(--radius-sm); padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; }
+    .report-modal-label { font-size: 0.54rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .report-modal-sub { font-size: 0.61rem; color: var(--text-primary); }
+    .report-textarea { width: 100%; min-height: 94px; padding: 11px 13px; border-radius: var(--radius-sm); background: var(--bg-modal-field); color: var(--text-primary); font-size: 0.66rem; resize: vertical; outline: none; transition: background 0.2s; }
+    .report-textarea::placeholder { color: var(--text-muted); }
+    .report-textarea:focus { background: var(--bg-modal-field-focus); }
+    .report-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .report-btn-cancel, .report-btn-send { padding: 8px 15px; border-radius: var(--radius-pill); font-size: 0.62rem; font-weight: 600; cursor: pointer; }
+    .report-btn-cancel { background: var(--bg-modal-field); color: var(--text-secondary); }
+    .report-btn-cancel:hover { background: var(--bg-modal-field-focus); color: var(--text-primary); }
+    .report-btn-send { background: var(--active-purple); color: #ffffff; }
+    .report-btn-send:hover { filter: brightness(1.08); }
+
+    .site-footer { margin-top: 22px; padding: 18px 24px; text-align: center; font-size: 0.656rem; color: var(--text-muted); }
+    .site-footer a { color: var(--text-secondary); text-decoration: none; }
+
+    @media (min-width: 961px) { .section-card .toggle-text-btn { display: none !important; } }
+
+    @media (max-width: 960px) {
+      .synopsis-trailer-row { flex-direction: column; gap: 16px; }
+      .trailer-frame-wrap { width: 100%; height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+    }
+
+    @media (max-width: 600px) {
+      :root { --nav-height: 58px; }
+      .nav-container { padding: 0 14px; gap: 10px; }
+      .nav-left { gap: 14px; }
+      .brand { font-size: 0.92rem; }
+      .nav-links { gap: 6px; }
+      .nav-item { font-size: 0.66rem; padding: 6px 12px; }
+      .nav-profile-bar { padding: 6px 12px; font-size: 0.6rem; }
+      .banner-box { height: 185px; }
+      .banner-feedback-bar { top: 10px; right: 14px; padding: 6px 10px; font-size: 0.56rem; }
+      .detail-container { padding: 0 14px; }
+      .detail-header-row { grid-template-columns: 108px minmax(0, 1fr); gap: 12px; margin-top: -70px; }
+      .detail-cover-wrap { width: 108px; }
+      .detail-main-info { padding-top: 16px; gap: 7px; }
+      .detail-title { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; word-break: normal; cursor: pointer; }
+      .detail-subtitle { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+      .genre-pills { flex-wrap: nowrap; overflow-x: auto; }
+      .star-detail-btn, .share-btn { padding: 6px 10px; font-size: 0.56rem; }
+      .rec-card { width: 104px; min-width: 104px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="brand" role="button" onclick="navigateToHome()">mineplay</div>
+        <ul class="nav-links">
+          <li><div class="nav-item" role="button" onclick="navigateToHome()">Home</div></li>
+          <li><div class="nav-item" role="button" onclick="navigateToExplore()">Explore</div></li>
+        </ul>
+      </div>
+      <div class="nav-right">
+        <div class="nav-profile-bar" role="button" onclick="navigateToDashboard()">
+          <span>profile</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="report-modal-backdrop" id="reportModalBackdrop" onclick="handleReportBackdropClick(event)">
+    <div class="report-modal-card" role="dialog" aria-modal="true">
+      <div class="report-modal-header">
+        <div class="report-modal-title">Feedback</div>
+        <div class="report-modal-close" role="button" onclick="closeReportModal()">Tutup</div>
+      </div>
+      <div class="feedback-dropdown" id="feedbackCategoryDropdown">
+        <div class="feedback-dropdown-trigger" role="button" onclick="toggleFeedbackDropdown(event)">
+          <span id="selectedFeedbackCategoryLabel">Report bug</span>
+          <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="feedback-dropdown-panel"><div class="feedback-dropdown-menu" id="feedbackCategoryMenu"></div></div>
+      </div>
+      <div class="report-modal-meta">
+        <span class="report-modal-label">Tujuan &amp; Format</span>
+        <span class="report-modal-sub">mineplixhelp@gmail.com · format: report {msg}</span>
+      </div>
+      <textarea class="report-textarea" id="reportMessageInput" placeholder="Tuliskan pesan ({msg})..."></textarea>
+      <div class="report-modal-actions">
+        <div class="report-btn-cancel" role="button" onclick="closeReportModal()">Batal</div>
+        <div class="report-btn-send" role="button" onclick="submitEmailReport()">Kirim Email</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="title-floating-tooltip" id="mobileTitleTooltip" role="status">
+    <span id="mobileTitleTooltipIcon"></span>
+    <span id="mobileTitleTooltipText"></span>
+  </div>
+
+  <div class="banner-wrapper">
+    <div class="banner-box" id="bannerBox">
+      <img class="banner-img" id="bannerImg" src="" alt="" style="display:none;" onload="this.classList.add('loaded')">
+      <div class="banner-overlay"></div>
+      <div class="banner-feedback-bar" role="button" onclick="openReportModal()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+        <span>Feedback</span>
+      </div>
+    </div>
+  </div>
+
+  <main class="detail-container" id="detailContainer"></main>
+
+  <footer class="site-footer">
+    copyright 2k26 : support : <a href="mailto:mineplixhelp@gmail.com">mineplixhelp@gmail.com</a>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCdZkTVOW_TrOiKtsYwojUI5GHHVh_ZMwk",
+      authDomain: "mineplix-3d91c.firebaseapp.com",
+      databaseURL: "https://mineplix-3d91c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mineplix-3d91c",
+      storageBucket: "mineplix-3d91c.firebasestorage.app",
+      messagingSenderId: "932702850146",
+      appId: "1:932702850146:web:0933bde133e94b4254953b",
+      measurementId: "G-VTMMJV3HY7"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const rtdb = firebase.database();
+    const googleProvider = new firebase.auth.GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    const ANILIST_API = 'https://graphql.anilist.co';
+    const REPORT_EMAIL = 'mineplixhelp@gmail.com';
+    const MAX_TRANSLATE_CHARS = 450;
+    const SHORT_SYNOPSIS_CHARS = 240;
+
+    const LANGUAGE_OPTIONS = [
+      { code: 'orig', label: 'Original' },
+      { code: 'id', label: 'Indonesia' },
+      { code: 'en', label: 'English' },
+      { code: 'ja', label: '日本語 (Japanese)' },
+      { code: 'ko', label: '한국어 (Korean)' },
+      { code: 'es', label: 'Español' },
+      { code: 'fr', label: 'Français' },
+      { code: 'de', label: 'Deutsch' },
+      { code: 'zh-CN', label: '中文 (简体)' }
+    ];
+
+    const STAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>`;
+    const STAR_OUTLINE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    const STAR_FILLED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    const SHARE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`;
+    const NOTHING_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
+
+    let selectedFeedbackCategory = 'bug';
+    let currentMediaData = null;
+    let isSynopsisExpanded = false;
+    let selectedSynopsisLang = 'id';
+    let translationJobId = 0;
+    let translationNoteText = '';
+    let isTranslatingSynopsis = false;
+    let activeTooltipEl = null;
+    let episodeToken = 0;
+    let starRef = null;
+    let isStarred = false;
+    let currentUser = null;
+    const translationCache = new Map();
+
+    const getColor = (a) => a?.coverImage?.color || '#16161d';
+    const sanitizeKey = (email) => String(email || '').trim().toLowerCase().split('@')[0].replace(/[.#$[\]]/g, '_') || 'user';
+    const getAnimeId = () => { const n = parseInt((window.location.hash || '').replace(/^#/, ''), 10); return n > 0 ? n : null; };
+    const navigateToHome = () => { window.location.href = '/'; };
+    const navigateToExplore = () => { window.location.href = '/explore'; };
+    const navigateToDashboard = () => { window.location.href = '/dashboard'; };
+    const openAnimeDetail = (id) => { if (!id) return; if (getAnimeId() === id) loadAnimeDetail(id); else window.location.hash = `#${id}`; };
+    const openEpisodeStream = (animeId, ep) => { const id = animeId || currentMediaData?.id || getAnimeId(); if (id && ep != null) window.location.href = `/stream#${encodeURIComponent(id)}=eps${encodeURIComponent(String(ep).trim())}`; };
+
+    function getAnimeTitle() {
+      return (currentMediaData?.title?.romaji || currentMediaData?.title?.english || currentMediaData?.title?.native || '').trim() || (getAnimeId() ? `Anime #${getAnimeId()}` : 'Anime');
+    }
+
+    function getFeedbackOptions() {
+      return [
+        { code: 'bug', label: 'Report bug' },
+        { code: 'episode', label: `Penambahan Episode ${getAnimeTitle()}` },
+        { code: 'suggestion', label: 'Feedback saran' }
+      ];
+    }
+
+    function renderFeedbackDropdown() {
+      const menu = document.getElementById('feedbackCategoryMenu');
+      const label = document.getElementById('selectedFeedbackCategoryLabel');
+      const opts = getFeedbackOptions();
+      const active = opts.find(o => o.code === selectedFeedbackCategory) || opts[0];
+      selectedFeedbackCategory = active.code;
+      if (label) label.innerText = active.label;
+      if (menu) menu.innerHTML = opts.map(o => `<div class="feedback-dropdown-option ${o.code === selectedFeedbackCategory ? 'active' : ''}" role="button" onclick="selectFeedbackCategory('${o.code}')">${o.label}</div>`).join('');
+    }
+
+    function toggleFeedbackDropdown(e) { if (e) e.stopPropagation(); document.getElementById('feedbackCategoryDropdown')?.classList.toggle('open'); }
+    function closeFeedbackDropdown() { document.getElementById('feedbackCategoryDropdown')?.classList.remove('open'); }
+    function selectFeedbackCategory(code) { selectedFeedbackCategory = code; closeFeedbackDropdown(); renderFeedbackDropdown(); }
+    function openReportModal() { renderFeedbackDropdown(); closeFeedbackDropdown(); document.getElementById('reportModalBackdrop')?.classList.add('open'); }
+    function closeReportModal() { closeFeedbackDropdown(); document.getElementById('reportModalBackdrop')?.classList.remove('open'); }
+    function handleReportBackdropClick(e) { if (e?.target?.id === 'reportModalBackdrop') closeReportModal(); }
+
+    function submitEmailReport() {
+      const msg = document.getElementById('reportMessageInput')?.value.trim() || 'Tidak ada detail pesan';
+      const active = getFeedbackOptions().find(o => o.code === selectedFeedbackCategory) || getFeedbackOptions()[0];
+      window.location.href = `mailto:${encodeURIComponent(REPORT_EMAIL)}?subject=${encodeURIComponent(`${active.label} — mineplay`)}&body=${encodeURIComponent(`report ${msg}`)}`;
+      closeReportModal();
+    }
+
+    function syncStarUI() {
+      const btn = document.getElementById('starDetailBtn');
+      if (!btn) return;
+      btn.classList.toggle('starred', Boolean(isStarred));
+      btn.innerHTML = `${isStarred ? STAR_FILLED_SVG : STAR_OUTLINE_SVG}<span>${isStarred ? 'Starred' : 'Star'}</span>`;
+    }
+
+    function subscribeStar(animeId) {
+      if (starRef) { starRef.off(); starRef = null; }
+      isStarred = false;
+      syncStarUI();
+      if (!currentUser || !animeId) return;
+      const key = sanitizeKey(currentUser.email);
+      starRef = rtdb.ref(`users/${key}/bintang/${animeId}`);
+      starRef.on('value', (snap) => {
+        const val = snap.val();
+        isStarred = Boolean(val && (val === true || String(val.bintang || '') === String(animeId)));
+        syncStarUI();
+      });
+    }
+
+    async function toggleStar() {
+      const animeId = currentMediaData?.id || getAnimeId();
+      if (!animeId) return;
+      if (!currentUser) {
+        try { await auth.signInWithPopup(googleProvider); } catch (err) { if (err?.code === 'auth/popup-blocked') await auth.signInWithRedirect(googleProvider); }
+        return;
+      }
+      const key = sanitizeKey(currentUser.email);
+      const title = currentMediaData?.title?.romaji || currentMediaData?.title?.english || `Anime #${animeId}`;
+      const poster = currentMediaData?.coverImage?.extraLarge || currentMediaData?.coverImage?.large || '';
+      const paths = [`users/${key}/bintang/${animeId}`, `bintang/${key}/${animeId}`];
+      if (!isStarred) {
+        const payload = { bintang: String(animeId), title, poster, updatedAt: Date.now() };
+        await Promise.all(paths.map(p => rtdb.ref(p).set(payload)));
+      } else {
+        await Promise.all(paths.map(p => rtdb.ref(p).remove()));
+      }
+    }
+
+    function hideTooltip() { activeTooltipEl = null; document.getElementById('mobileTitleTooltip')?.classList.remove('open'); }
+    function positionTooltip() {
+      const bar = document.getElementById('mobileTitleTooltip');
+      if (!bar?.classList.contains('open') || !activeTooltipEl || !document.body.contains(activeTooltipEl)) return;
+      const rect = activeTooltipEl.getBoundingClientRect();
+      const w = Math.min(280, window.innerWidth - 28);
+      bar.style.width = `${w}px`;
+      bar.style.left = `${Math.max(14, Math.min(rect.left, window.innerWidth - w - 14))}px`;
+      bar.style.top = `${Math.max(70, rect.bottom + 6)}px`;
+    }
+
+    function toggleMobileTooltip(e, el, text) {
+      if (e) e.stopPropagation();
+      if (window.innerWidth > 600 || !text) return;
+      const bar = document.getElementById('mobileTitleTooltip');
+      const same = bar?.classList.contains('open') && activeTooltipEl === el;
+      if (same) return hideTooltip();
+      activeTooltipEl = el;
+      document.getElementById('mobileTitleTooltipText').innerText = text;
+      bar.classList.add('open');
+      positionTooltip();
+    }
+
+    function getStatusYear(a) {
+      const s = a.startDate?.year || a.seasonYear || '';
+      const e = a.endDate?.year || s || '';
+      if (a.status === 'RELEASING') return s ? `Ongoing ${s}` : 'Ongoing';
+      if (a.status === 'NOT_YET_RELEASED') return s ? `Coming ${s}` : 'Coming';
+      return e ? `End ${e}` : 'End';
+    }
+
+    const formatRelation = (r) => r ? r.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, c => c.toUpperCase()) : 'Related';
+    const formatRating = (s) => `${STAR_SVG} <span>${s ? (s / 10).toFixed(1) : 'N/A'}</span>`;
+    const formatSeason = (season, year) => [season ? season[0] + season.slice(1).toLowerCase() : '', year].filter(Boolean).join(' ') || 'Unknown';
+    const formatDate = (d) => (!d || (!d.year && !d.month && !d.day)) ? 'Unknown' : [d.day, d.month, d.year].filter(Boolean).join('/');
+
+    function stripHtml(text) {
+      if (!text) return 'Sinopsis belum tersedia.';
+      const div = document.createElement('div');
+      div.innerHTML = text.replace(/<br\s*\/?>/gi, '\n');
+      return (div.textContent || div.innerText || '').trim() || 'Sinopsis belum tersedia.';
+    }
+
+    async function shareLink(title) {
+      const url = window.location.href;
+      const btn = document.getElementById('shareBtn');
+      const label = document.getElementById('shareBtnLabel');
+      try { if (navigator.share) { await navigator.share({ title, url }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+      try { await navigator.clipboard?.writeText(url); } catch {}
+      if (btn && label) {
+        btn.classList.add('copied');
+        label.innerText = 'Copied';
+        setTimeout(() => { btn.classList.remove('copied'); label.innerText = 'Share'; }, 1600);
+      }
+    }
+
+    function splitText(text, max = MAX_TRANSLATE_CHARS) {
+      const clean = String(text || '').replace(/\r\n/g, '\n').trim();
+      if (!clean) return [];
+      if (clean.length <= max) return [clean];
+      const out = [];
+      let cur = 0;
+      while (cur < clean.length) {
+        let end = Math.min(cur + max, clean.length);
+        if (end < clean.length) {
+          const slice = clean.slice(cur, end);
+          const idx = Math.max(slice.lastIndexOf('\n'), slice.lastIndexOf('. '), slice.lastIndexOf('! '), slice.lastIndexOf('? '), slice.lastIndexOf(' '));
+          if (idx > Math.floor(max * 0.45)) end = cur + idx + 1;
+        }
+        const part = clean.slice(cur, end).trim();
+        if (part) out.push(part);
+        cur = end;
+      }
+      return out;
+    }
+
+    async function translateChunk(chunk, lang) {
+      const tl = lang === 'zh-CN' ? 'zh-CN' : lang.split('-')[0].toLowerCase();
+      for (const client of ['gtx', 'at']) {
+        try {
+          const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=${client}&sl=auto&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(chunk)}`);
+          if (res.ok) {
+            const data = await res.json();
+            const txt = Array.isArray(data?.[0]) ? data[0].map(p => p?.[0] || '').join('').trim() : '';
+            if (txt) return txt;
+          }
+        } catch {}
+      }
+      return chunk;
+    }
+
+    async function translateSynopsis(raw, lang) {
+      const job = ++translationJobId;
+      if (!raw || lang === 'orig') { isTranslatingSynopsis = false; translationNoteText = ''; updateSynopsisDom(); return; }
+      const key = `${lang}::${raw}`;
+      if (translationCache.has(key)) { isTranslatingSynopsis = false; translationNoteText = ''; updateSynopsisDom(); return; }
+      const chunks = splitText(raw);
+      isTranslatingSynopsis = true;
+      translationNoteText = '( sedang translate by google translate )';
+      updateSynopsisDom();
+      const parts = [];
+      let changed = false;
+      for (const c of chunks) {
+        if (job !== translationJobId) return;
+        const out = await translateChunk(c, lang);
+        if (out.trim() !== c.trim()) changed = true;
+        parts.push(out);
+      }
+      if (job !== translationJobId) return;
+      if (changed) translationCache.set(key, parts.join('\n\n').trim());
+      isTranslatingSynopsis = false;
+      translationNoteText = changed ? '' : '( gagal memuat terjemahan, menampilkan teks asli )';
+      updateSynopsisDom();
+    }
+
+    function syncTrailerSize() {
+      const row = document.getElementById('synopsisTrailerRow');
+      const card = document.getElementById('synopsisCard');
+      const frame = document.getElementById('trailerFrameWrap');
+      if (!row || !card || !frame) return;
+      if (window.innerWidth <= 960 || row.classList.contains('no-trailer')) { frame.style.width = ''; frame.style.height = ''; return; }
+      const h = card.getBoundingClientRect().height;
+      const maxW = Math.max(240, Math.min(row.getBoundingClientRect().width * 0.44, 540));
+      const targetH = Math.max(150, Math.min(h || 170, maxW * 0.72));
+      frame.style.height = `${Math.round(targetH)}px`;
+      frame.style.width = `${Math.round(Math.min(targetH * 1.6, maxW))}px`;
+    }
+
+    function updateSynopsisDom() {
+      const el = document.getElementById('synopsisBodyText');
+      const btn = document.getElementById('toggleSynopsisBtn');
+      const note = document.getElementById('translateStatusNote');
+      if (!el || !currentMediaData) return;
+      const raw = stripHtml(currentMediaData.description);
+      const full = selectedSynopsisLang === 'orig' ? raw : (translationCache.get(`${selectedSynopsisLang}::${raw}`) || raw);
+      const isDesktop = window.innerWidth >= 961;
+      const needToggle = !isDesktop && full.length > SHORT_SYNOPSIS_CHARS;
+      let shown = full;
+      if (!isDesktop && !isSynopsisExpanded && full.length > SHORT_SYNOPSIS_CHARS) {
+        const cut = full.slice(0, SHORT_SYNOPSIS_CHARS);
+        const sp = cut.lastIndexOf(' ');
+        shown = `${sp > 120 ? cut.slice(0, sp) : cut}...`;
+      }
+      el.innerText = shown;
+      el.classList.toggle('is-translating', isTranslatingSynopsis);
+      if (btn) { btn.style.display = needToggle ? 'inline-flex' : 'none'; btn.innerText = isSynopsisExpanded ? 'Ringkas' : 'Selengkapnya'; }
+      if (note) { note.innerText = translationNoteText; note.style.display = translationNoteText ? 'block' : 'none'; }
+      requestAnimationFrame(syncTrailerSize);
+    }
+
+    function toggleLangDropdown(el) {
+      const parent = el.closest('.lang-dropdown');
+      const open = parent?.classList.contains('open');
+      document.querySelectorAll('.lang-dropdown.open').forEach(d => d.classList.remove('open'));
+      if (!open && parent) parent.classList.add('open');
+    }
+
+    function renderLangDropdown() {
+      const menu = document.getElementById('langDropdownMenu');
+      const label = document.getElementById('selectedLangLabel');
+      const active = LANGUAGE_OPTIONS.find(l => l.code === selectedSynopsisLang) || LANGUAGE_OPTIONS[1];
+      if (label) label.innerText = active.label;
+      if (menu) menu.innerHTML = LANGUAGE_OPTIONS.map(o => `<div class="lang-dropdown-option ${o.code === selectedSynopsisLang ? 'active' : ''}" role="button" onclick="selectLang('${o.code}')">${o.label}</div>`).join('');
+    }
+
+    function selectLang(code) {
+      selectedSynopsisLang = code;
+      document.querySelectorAll('.lang-dropdown.open').forEach(d => d.classList.remove('open'));
+      renderLangDropdown();
+      if (currentMediaData) translateSynopsis(stripHtml(currentMediaData.description), code);
+      updateSynopsisDom();
+    }
+
+    const extractEp = (v) => v == null ? '' : (String(v).trim().match(/(\d+(?:\.\d+)?)/)?.[1] || String(v).trim());
+
+    function normalizeEpisodes(raw) {
+      if (!raw || typeof raw !== 'object') return [];
+      const list = [];
+      if (Array.isArray(raw)) {
+        const sparse = raw[0] == null;
+        raw.forEach((entry, idx) => {
+          if (!entry) return;
+          const ep = (typeof entry === 'object' && entry.episode != null) ? extractEp(entry.episode) : (sparse ? String(idx) : String(idx + 1));
+          list.push({ ep, order: parseFloat(ep) || idx + 1 });
+        });
+      } else {
+        Object.entries(raw).forEach(([k, entry], idx) => {
+          if (!entry) return;
+          const ep = (typeof entry === 'object' && entry.episode != null) ? extractEp(entry.episode) : (extractEp(k) || String(idx + 1));
+          list.push({ ep, order: parseFloat(ep) || idx + 1 });
+        });
+      }
+      return list.sort((a, b) => a.order - b.order || a.ep.localeCompare(b.ep, undefined, { numeric: true }));
+    }
+
+    const emptyBanner = () => `<div class="empty-row-banner">${NOTHING_SVG}<span>nothing</span></div>`;
+
+    function renderEpisodes(raw, animeId) {
+      const el = document.getElementById('episodeListContainer');
+      if (!el) return;
+      const id = animeId || currentMediaData?.id || getAnimeId();
+      const eps = normalizeEpisodes(raw);
+      if (!eps.length) {
+        el.innerHTML = `<div class="episodes-modern-bar"><span class="episodes-modern-title">Episodes</span></div>${emptyBanner()}`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="episodes-modern-bar"><span class="episodes-modern-title">Episodes</span><span class="episodes-count-pill">${eps.length} Eps</span></div>
+        <div class="episode-grid">${eps.map(e => `<div class="episode-tile" role="button" onclick="openEpisodeStream(${id}, '${e.ep.replace(/'/g, "\\'")}')">Ep ${e.ep}</div>`).join('')}</div>
+      `;
+    }
+
+    async function loadEpisodes(animeId) {
+      const token = ++episodeToken;
+      const el = document.getElementById('episodeListContainer');
+      if (!el || !animeId) return;
+      el.innerHTML = `<div class="episodes-modern-bar"><span class="episodes-modern-title">Episodes</span></div><div class="episode-grid">${Array(6).fill('<div class="skeleton" style="height:36px;border-radius:10px"></div>').join('')}</div>`;
+      try {
+        const snap = await rtdb.ref(`anime/${animeId}`).once('value');
+        if (token === episodeToken) renderEpisodes(snap.val(), animeId);
+      } catch {
+        if (token === episodeToken) el.innerHTML = `<div class="episodes-modern-bar"><span class="episodes-modern-title">Episodes</span></div>${emptyBanner()}`;
+      }
+    }
+
+    function skeletonHTML() {
+      const strip = Array(6).fill('<div class="info-strip-card"><div class="skeleton" style="width:56px;height:9px"></div><div class="skeleton" style="width:78px;height:12px"></div></div>').join('');
+      const cards = Array(8).fill('<div class="rec-card"><div class="rec-cover-wrap skeleton"></div><div class="rec-info" style="gap:4px"><div class="skeleton" style="width:52%;height:7px"></div><div class="skeleton" style="width:88%;height:14px"></div></div></div>').join('');
+      return `
+        <div class="detail-header-row">
+          <div class="detail-cover-wrap skeleton"></div>
+          <div class="detail-main-info">
+            <div class="skeleton" style="width:68%;height:26px"></div>
+            <div class="skeleton" style="width:42%;height:12px"></div>
+            <div class="info-strip-row">${strip}</div>
+          </div>
+        </div>
+        <div class="detail-content-stack">
+          <div class="synopsis-trailer-row" id="synopsisTrailerRow">
+            <section class="section-card synopsis-container-card" id="synopsisCard"><h2 class="section-heading">Synopsis</h2><div class="skeleton" style="width:100%;height:12px;margin-bottom:8px"></div><div class="skeleton" style="width:85%;height:12px"></div></section>
+            <section class="trailer-container-card"><div class="trailer-frame-wrap skeleton" id="trailerFrameWrap"></div></section>
+          </div>
+          <section><div id="episodeListContainer"></div></section>
+          <section><h2 class="section-heading">Related Anime</h2><div class="horizontal-scroll-row">${cards}</div></section>
+          <section><h2 class="section-heading">Recommendations</h2><div class="horizontal-scroll-row">${cards}</div></section>
+        </div>
+      `;
+    }
+
+    async function fetchAniList(query, variables = {}) {
+      const res = await fetch(ANILIST_API, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ query, variables }) });
+      const json = await res.json();
+      if (!res.ok || !json?.data) throw new Error('Fetch failed');
+      return json.data;
+    }
+
+    function renderDetail(anime) {
+      currentMediaData = anime;
+      isSynopsisExpanded = false;
+      isTranslatingSynopsis = false;
+      translationNoteText = '';
+      hideTooltip();
+
+      const mainTitle = anime.title.romaji || anime.title.english || 'Anime Detail';
+      const altTitle = anime.title.english && anime.title.english !== mainTitle ? anime.title.english : (anime.title.native || '');
+      document.title = `${mainTitle} — mineplay`;
+
+      const bannerImg = document.getElementById('bannerImg');
+      bannerImg.classList.remove('loaded');
+      const bannerUrl = anime.bannerImage || anime.coverImage?.extraLarge || anime.coverImage?.large || '';
+      if (bannerUrl) { bannerImg.src = bannerUrl; bannerImg.alt = mainTitle; bannerImg.style.display = 'block'; } else bannerImg.style.display = 'none';
+
+      const studio = anime.studios?.nodes?.find(s => s.isAnimationStudio)?.name || anime.studios?.nodes?.[0]?.name || 'Unknown';
+      const infoStrip = [
+        { label: 'Years', value: getStatusYear(anime) },
+        { label: 'Rating', value: formatRating(anime.averageScore) },
+        { label: 'Format', value: anime.format || 'Unknown' },
+        { label: 'Episodes', value: anime.episodes ? `${anime.episodes} Episodes` : 'Ongoing' },
+        { label: 'Duration', value: anime.duration ? `${anime.duration} min / ep` : 'Unknown' },
+        { label: 'Season', value: formatSeason(anime.season, anime.seasonYear) },
+        { label: 'Start Date', value: formatDate(anime.startDate) },
+        { label: 'Studio', value: studio }
+      ].map(i => `<div class="info-strip-card"><span class="info-strip-label">${i.label}</span><span class="info-strip-value">${i.value}</span></div>`).join('');
+
+      const ytId = anime.trailer?.site === 'youtube' && anime.trailer?.id ? anime.trailer.id : null;
+      const trailerHtml = ytId ? `<section class="trailer-container-card"><div class="trailer-frame-wrap" id="trailerFrameWrap"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0" title="Trailer ${mainTitle}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></section>` : '';
+
+      const relEdges = (anime.relations?.edges || []).filter(e => e?.node?.type === 'ANIME').slice(0, 12);
+      const relHtml = relEdges.length ? relEdges.map(edge => {
+        const n = edge.node;
+        const t = n.title.romaji || n.title.english || 'Anime';
+        return `<div class="rec-card" role="button" onclick="openAnimeDetail(${n.id})"><div class="rec-cover-wrap" style="background:${getColor(n)}"><img class="rec-cover smooth-img" src="${n.coverImage?.large || ''}" alt="${t}" loading="lazy" onload="this.classList.add('loaded')"></div><div class="rec-info"><div class="rec-relation">${formatRelation(edge.relationType)}</div><div class="rec-title">${t}</div><div class="rec-meta-row"><div class="rec-score">${formatRating(n.averageScore)}</div><span class="rec-status">${getStatusYear(n)}</span></div></div></div>`;
+      }).join('') : emptyBanner();
+
+      const recs = (anime.recommendations?.nodes || []).map(n => n.mediaRecommendation).filter(Boolean).slice(0, 12);
+      const recHtml = recs.length ? recs.map(r => {
+        const t = r.title.romaji || r.title.english || 'Anime';
+        return `<div class="rec-card" role="button" onclick="openAnimeDetail(${r.id})"><div class="rec-cover-wrap" style="background:${getColor(r)}"><img class="rec-cover smooth-img" src="${r.coverImage?.large || ''}" alt="${t}" loading="lazy" onload="this.classList.add('loaded')"></div><div class="rec-info"><div class="rec-title">${t}</div><div class="rec-meta-row"><div class="rec-score">${formatRating(r.averageScore)}</div><span class="rec-status">${getStatusYear(r)}</span></div></div></div>`;
+      }).join('') : emptyBanner();
+
+      const safeTitle = mainTitle.replace(/'/g, "\\'");
+      const safeAlt = altTitle.replace(/'/g, "\\'");
+
+      document.getElementById('detailContainer').innerHTML = `
+        <div class="detail-header-row">
+          <div class="detail-cover-wrap" style="background:${getColor(anime)}"><img class="detail-cover smooth-img" src="${anime.coverImage?.extraLarge || anime.coverImage?.large || ''}" alt="${mainTitle}" onload="this.classList.add('loaded')"></div>
+          <div class="detail-main-info">
+            <div class="detail-title-row">
+              <h1 class="detail-title" id="detailMainTitle" role="button" onclick="toggleMobileTooltip(event, this, '${safeTitle}')">${mainTitle}</h1>
+              <div class="detail-header-actions">
+                <div class="star-detail-btn" id="starDetailBtn" role="button" onclick="toggleStar()">${STAR_OUTLINE_SVG}<span>Star</span></div>
+                <div class="share-btn" id="shareBtn" role="button" onclick="shareLink('${safeTitle}')">${SHARE_SVG}<span id="shareBtnLabel">Share</span></div>
+              </div>
+            </div>
+            ${altTitle ? `<div class="detail-subtitle" id="detailAltTitle" role="button" onclick="toggleMobileTooltip(event, this, '${safeAlt}')">${altTitle}</div>` : ''}
+            ${anime.genres?.length ? `<div class="genre-pills">${anime.genres.map(g => `<span class="genre-pill">${g}</span>`).join('')}</div>` : ''}
+            <div class="info-strip-row">${infoStrip}</div>
+          </div>
+        </div>
+        <div class="detail-content-stack">
+          <div class="synopsis-trailer-row ${ytId ? '' : 'no-trailer'}" id="synopsisTrailerRow">
+            <section class="section-card synopsis-container-card" id="synopsisCard">
+              <div class="synopsis-header">
+                <h2 class="section-heading">Synopsis</h2>
+                <div class="synopsis-controls">
+                  <div class="lang-dropdown" id="langDropdown">
+                    <div class="lang-dropdown-trigger" role="button" onclick="toggleLangDropdown(this)"><span id="selectedLangLabel">Indonesia</span><svg class="lang-dropdown-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></div>
+                    <div class="lang-dropdown-panel"><div class="lang-dropdown-menu" id="langDropdownMenu"></div></div>
+                  </div>
+                  <div class="toggle-text-btn" id="toggleSynopsisBtn" role="button" onclick="isSynopsisExpanded=!isSynopsisExpanded;updateSynopsisDom()">Selengkapnya</div>
+                </div>
+              </div>
+              <p class="detail-synopsis" id="synopsisBodyText"></p>
+              <div class="translate-status-note" id="translateStatusNote" style="display:none"></div>
+            </section>
+            ${trailerHtml}
+          </div>
+          <section><div id="episodeListContainer"></div></section>
+          <section><h2 class="section-heading">Related Anime</h2><div class="horizontal-scroll-row">${relHtml}</div></section>
+          <section><h2 class="section-heading">Recommendations</h2><div class="horizontal-scroll-row">${recHtml}</div></section>
+        </div>
+      `;
+
+      renderLangDropdown();
+      renderFeedbackDropdown();
+      updateSynopsisDom();
+      syncStarUI();
+      subscribeStar(anime.id);
+      translateSynopsis(stripHtml(anime.description), selectedSynopsisLang);
+      loadEpisodes(anime.id);
+    }
+
+    async function loadAnimeDetail(id) {
+      currentMediaData = null;
+      isTranslatingSynopsis = false;
+      hideTooltip();
+      const container = document.getElementById('detailContainer');
+      const bannerImg = document.getElementById('bannerImg');
+      bannerImg.classList.remove('loaded');
+      bannerImg.style.display = 'none';
+      container.innerHTML = skeletonHTML();
+      renderFeedbackDropdown();
+      requestAnimationFrame(syncTrailerSize);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      if (!id) return;
+
+      try {
+        const data = await fetchAniList(`
+          query ($id: Int) {
+            Media(id: $id, type: ANIME) {
+              id title { romaji english native } description format status episodes duration season seasonYear averageScore genres bannerImage
+              coverImage { extraLarge large color } startDate { year month day } endDate { year month day } trailer { id site }
+              studios { nodes { name isAnimationStudio } }
+              relations { edges { relationType node { id type title { romaji english } status seasonYear startDate { year } endDate { year } averageScore coverImage { large color } } } }
+              recommendations(perPage: 12, sort: RATING_DESC) { nodes { mediaRecommendation { id title { romaji english } status seasonYear startDate { year } endDate { year } averageScore coverImage { large color } } } }
+            }
+          }
+        `, { id });
+        if (data?.Media) renderDetail(data.Media);
+      } catch {}
+    }
+
+    auth.onAuthStateChanged((user) => {
+      currentUser = user || null;
+      const id = currentMediaData?.id || getAnimeId();
+      if (id) subscribeStar(id);
+    });
+
+    window.addEventListener('hashchange', () => loadAnimeDetail(getAnimeId()));
+    window.addEventListener('resize', () => { updateSynopsisDom(); syncTrailerSize(); window.innerWidth > 600 ? hideTooltip() : positionTooltip(); });
+    window.addEventListener('scroll', hideTooltip);
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.lang-dropdown')) document.querySelectorAll('.lang-dropdown.open').forEach(d => d.classList.remove('open'));
+      if (!e.target.closest('#feedbackCategoryDropdown')) closeFeedbackDropdown();
+      if (!e.target.closest('#detailMainTitle') && !e.target.closest('#detailAltTitle') && !e.target.closest('#mobileTitleTooltip')) hideTooltip();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeFeedbackDropdown(); closeReportModal(); } });
+
+    renderFeedbackDropdown();
+    loadAnimeDetail(getAnimeId());
+  </script>
+</body>
+</html>
