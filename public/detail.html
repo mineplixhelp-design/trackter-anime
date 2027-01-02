@@ -67,11 +67,11 @@
     .search-floating-list::-webkit-scrollbar,
     .horizontal-scroll-row::-webkit-scrollbar,
     .info-strip-row::-webkit-scrollbar,
+    .genre-pills::-webkit-scrollbar,
     .lang-dropdown-menu::-webkit-scrollbar {
       display: none;
     }
 
-    /* Smooth image fade-in ala AniList */
     .smooth-img {
       opacity: 0;
       transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
@@ -82,11 +82,19 @@
       opacity: 1;
     }
 
+    .media-tint-bg {
+      transition: background-color 0.35s ease;
+    }
+
+    .media-tint-bg.is-loaded {
+      background-color: #18181f !important;
+    }
+
     .skeleton {
       background: linear-gradient(90deg, #22222a 25%, #30303b 50%, #22222a 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s ease-in-out infinite;
-      border-radius: 8px;
+      border-radius: 6px;
       pointer-events: none;
     }
 
@@ -110,6 +118,17 @@
       }
     }
 
+    @keyframes trailerReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .detail-synopsis.is-translating {
       animation: blurShimmerText 1.35s ease-in-out infinite;
       will-change: filter, opacity;
@@ -127,13 +146,13 @@
     }
 
     .nav-container {
-      max-width: 1240px;
+      max-width: 1520px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       height: var(--nav-height);
-      padding: 0 20px;
+      padding: 0 24px;
       gap: 16px;
       width: 100%;
       background-color: #09090b;
@@ -150,7 +169,7 @@
     .brand {
       font-family: 'Poppins', sans-serif;
       font-weight: 700;
-      font-size: 1.25rem;
+      font-size: 1rem;
       letter-spacing: -0.02em;
       color: var(--text-primary);
       text-transform: lowercase;
@@ -167,7 +186,7 @@
     .nav-links .nav-item {
       color: var(--text-secondary);
       font-weight: 500;
-      font-size: 0.88rem;
+      font-size: 0.704rem;
       padding: 6px 14px;
       border-radius: var(--radius-pill);
       transition: background 0.2s, color 0.2s;
@@ -202,7 +221,7 @@
       border-radius: var(--radius-pill);
       background: #24242d;
       color: var(--text-primary);
-      font-size: 0.84rem;
+      font-size: 0.672rem;
       outline: none;
       transition: background 0.2s;
     }
@@ -258,7 +277,7 @@
     }
 
     .search-floating-title {
-      font-size: 0.78rem;
+      font-size: 0.624rem;
       font-weight: 600;
       color: var(--text-primary);
       white-space: nowrap;
@@ -267,7 +286,7 @@
     }
 
     .search-close-btn {
-      font-size: 0.7rem;
+      font-size: 0.56rem;
       font-weight: 500;
       color: var(--text-secondary);
       background: rgba(255, 255, 255, 0.14);
@@ -333,7 +352,7 @@
     }
 
     .search-list-title {
-      font-size: 0.8rem;
+      font-size: 0.64rem;
       font-weight: 600;
       color: var(--text-primary);
       white-space: nowrap;
@@ -342,7 +361,7 @@
     }
 
     .search-list-sub {
-      font-size: 0.68rem;
+      font-size: 0.544rem;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -353,7 +372,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.68rem;
+      font-size: 0.544rem;
       color: var(--text-secondary);
       margin-top: 2px;
       gap: 6px;
@@ -372,13 +391,14 @@
       width: 100%;
       margin: 0;
       padding: 0;
+      background-color: var(--bg-base);
     }
 
     .banner-box {
       position: relative;
       width: 100%;
-      height: 250px;
-      background-color: var(--bg-card);
+      height: 265px;
+      background-color: var(--bg-base);
       overflow: hidden;
       transition: background-color 0.5s ease;
     }
@@ -387,25 +407,29 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 30%;
       display: block;
       opacity: 0;
-      transition: opacity 0.55s ease;
+      transition: opacity 0.65s ease;
     }
 
     .banner-img.loaded {
-      opacity: 0.72;
+      opacity: 0.62;
     }
 
     .banner-overlay {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(9, 9, 11, 0.12) 0%, rgba(9, 9, 11, 0.92) 100%);
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(9, 9, 11, 0.14) 0%, rgba(9, 9, 11, 0.32) 48%, rgba(9, 9, 11, 0.88) 82%, var(--bg-base) 100%),
+        linear-gradient(90deg, var(--bg-base) 0%, rgba(9, 9, 11, 0) 14%, rgba(9, 9, 11, 0) 86%, var(--bg-base) 100%);
     }
 
     .detail-container {
-      max-width: 1240px;
+      max-width: 1520px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 24px;
       width: 100%;
     }
 
@@ -413,7 +437,7 @@
       display: grid;
       grid-template-columns: 185px minmax(0, 1fr);
       gap: 24px;
-      margin-top: -86px;
+      margin-top: -96px;
       position: relative;
       z-index: 4;
       align-items: start;
@@ -426,6 +450,7 @@
       background: var(--bg-card);
       aspect-ratio: 3 / 4;
       flex-shrink: 0;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
     }
 
     .detail-cover {
@@ -437,10 +462,11 @@
 
     .detail-main-info {
       min-width: 0;
-      padding-top: 22px;
+      padding-top: 24px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      position: relative;
     }
 
     .detail-title-row {
@@ -448,15 +474,59 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
+      min-width: 0;
     }
 
     .detail-title {
-      font-size: 1.85rem;
+      font-size: 1.48rem;
       font-weight: 700;
       line-height: 1.18;
       letter-spacing: -0.025em;
       color: var(--text-primary);
       word-break: break-word;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .title-floating-tooltip {
+      position: fixed;
+      top: 0;
+      left: 0;
+      max-width: calc(100vw - 28px);
+      background-color: #ffffff;
+      color: #09090b;
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 0.608rem;
+      font-weight: 600;
+      line-height: 1.4;
+      z-index: 150;
+      word-break: break-word;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px) scale(0.97);
+      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+    }
+
+    .title-floating-tooltip.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .title-floating-tooltip-icon {
+      flex-shrink: 0;
+      color: #09090b;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .title-floating-tooltip-text {
       flex: 1;
       min-width: 0;
     }
@@ -469,7 +539,7 @@
       border-radius: var(--radius-pill);
       background: var(--bg-tab-inactive);
       color: var(--text-primary);
-      font-size: 0.78rem;
+      font-size: 0.624rem;
       font-weight: 500;
       cursor: pointer;
       flex-shrink: 0;
@@ -486,15 +556,18 @@
     }
 
     .detail-subtitle {
-      font-size: 0.84rem;
+      font-size: 0.672rem;
       color: var(--text-muted);
       margin-top: -4px;
+      min-width: 0;
     }
 
     .genre-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
+      width: 100%;
+      max-width: 100%;
     }
 
     .genre-pill {
@@ -502,8 +575,10 @@
       border-radius: var(--radius-pill);
       background: var(--bg-card);
       color: var(--text-secondary);
-      font-size: 0.74rem;
+      font-size: 0.592rem;
       font-weight: 500;
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .detail-content-stack {
@@ -524,6 +599,7 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       width: 100%;
+      max-width: 100%;
     }
 
     .info-strip-row::-webkit-scrollbar {
@@ -542,13 +618,15 @@
     }
 
     .info-strip-label {
-      font-size: 0.68rem;
+      font-size: 0.544rem;
+      line-height: 1.3;
       color: var(--text-muted);
       white-space: nowrap;
     }
 
     .info-strip-value {
-      font-size: 0.82rem;
+      font-size: 0.656rem;
+      line-height: 1.35;
       font-weight: 600;
       color: var(--text-primary);
       white-space: nowrap;
@@ -562,6 +640,41 @@
       border-radius: var(--radius-md);
       padding: 18px 20px;
       width: 100%;
+    }
+
+    .episodes-transparent-section {
+      background: transparent;
+      padding: 0;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .synopsis-trailer-row {
+      display: flex;
+      flex-direction: row;
+      gap: 18px;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .synopsis-trailer-row.no-trailer {
+      display: block;
+    }
+
+    .synopsis-container-card {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .trailer-container-card {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: stretch;
+      background: transparent;
+      padding: 0;
+      border-radius: 0;
+      opacity: 0;
+      animation: trailerReveal 0.45s ease forwards;
     }
 
     .synopsis-header {
@@ -599,7 +712,7 @@
       border-radius: var(--radius-pill);
       background: #363644;
       color: var(--text-primary);
-      font-size: 0.74rem;
+      font-size: 0.592rem;
       font-weight: 500;
       cursor: pointer;
       transition: background 0.2s, color 0.2s;
@@ -650,7 +763,7 @@
       flex: 0 0 auto;
       padding: 7px 10px;
       border-radius: 7px;
-      font-size: 0.76rem;
+      font-size: 0.608rem;
       color: var(--text-secondary);
       cursor: pointer;
       transition: background 0.18s, color 0.18s;
@@ -673,7 +786,7 @@
       border-radius: var(--radius-pill);
       background: #363644;
       color: var(--text-primary);
-      font-size: 0.74rem;
+      font-size: 0.592rem;
       font-weight: 500;
       cursor: pointer;
       transition: background 0.2s, color 0.2s;
@@ -685,7 +798,7 @@
     }
 
     .detail-synopsis {
-      font-size: 0.86rem;
+      font-size: 0.688rem;
       color: var(--text-secondary);
       line-height: 1.65;
       white-space: pre-line;
@@ -693,31 +806,30 @@
 
     .translate-status-note {
       margin-top: 8px;
-      font-size: 0.7rem;
+      font-size: 0.56rem;
       color: var(--text-muted);
     }
 
     .section-heading {
-      font-size: 0.92rem;
+      font-size: 0.736rem;
+      line-height: 1.4;
       font-weight: 600;
       color: var(--text-primary);
       margin-bottom: 12px;
     }
 
-    .trailer-section {
-      width: 100%;
-    }
-
-    .trailer-embed-wrap {
+    .trailer-frame-wrap {
       position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
+      height: 100%;
+      aspect-ratio: 16 / 10;
+      min-height: 170px;
+      max-width: 100%;
       border-radius: var(--radius-md);
       overflow: hidden;
-      background: var(--bg-card);
+      background: transparent;
     }
 
-    .trailer-embed-wrap iframe {
+    .trailer-frame-wrap iframe {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -725,10 +837,62 @@
       border: 0;
     }
 
+    .episodes-modern-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .episodes-modern-title {
+      font-size: 0.736rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .episodes-count-pill {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(139, 92, 246, 0.16);
+      color: var(--text-primary);
+      font-size: 0.576rem;
+      font-weight: 500;
+    }
+
+    .episode-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 7px;
+      width: 100%;
+    }
+
+    .episode-tile {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      font-size: 0.624rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s;
+      white-space: nowrap;
+    }
+
+    .episode-tile:hover {
+      background: var(--active-translucent);
+      color: var(--text-primary);
+    }
+
     .transparent-scroll-section {
       background: transparent;
       padding: 0;
       width: 100%;
+      min-width: 0;
     }
 
     .horizontal-scroll-row {
@@ -741,82 +905,7 @@
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       width: 100%;
-    }
-
-    .cast-scroll-card {
-      width: 240px;
-      min-width: 240px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card);
-      flex-shrink: 0;
-      min-height: 70px;
-    }
-
-    .person-side {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .person-side.right {
-      justify-content: flex-end;
-      text-align: right;
-    }
-
-    .person-avatar-wrap {
-      width: 38px;
-      height: 50px;
-      border-radius: 7px;
-      background: var(--bg-sidebar-card);
-      flex-shrink: 0;
-      overflow: hidden;
-    }
-
-    .person-avatar {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .person-meta {
-      min-width: 0;
-    }
-
-    .person-name {
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .person-role {
-      font-size: 0.66rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .staff-scroll-card {
-      width: 190px;
-      min-width: 190px;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card);
-      flex-shrink: 0;
+      align-items: stretch;
     }
 
     .rec-card {
@@ -859,7 +948,8 @@
     }
 
     .rec-relation {
-      font-size: 0.56rem;
+      font-size: 0.448rem;
+      line-height: 1.35;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -870,7 +960,8 @@
     }
 
     .rec-title {
-      font-size: 0.69rem;
+      font-size: 0.552rem;
+      line-height: 1.35;
       font-weight: 600;
       color: var(--text-primary);
       display: -webkit-box;
@@ -885,7 +976,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      font-size: 0.6rem;
+      font-size: 0.48rem;
+      line-height: 1.3;
       color: var(--text-secondary);
       margin-top: auto;
     }
@@ -906,13 +998,43 @@
       text-align: right;
     }
 
+    .empty-row-banner {
+      width: 100%;
+      min-height: 130px;
+      padding: 20px 16px;
+      border-radius: var(--radius-md);
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-align: center;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .empty-row-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    .empty-row-text {
+      font-size: 0.624rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
     .site-footer {
       width: 100%;
       background-color: transparent;
       margin-top: 22px;
-      padding: 18px 20px;
+      padding: 18px 24px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.656rem;
       color: var(--text-muted);
     }
 
@@ -925,9 +1047,34 @@
       color: var(--text-primary);
     }
 
+    @media (min-width: 961px) {
+      .section-card .toggle-text-btn {
+        display: none !important;
+      }
+    }
+
     @media (max-width: 960px) {
       .nav-links {
         display: none;
+      }
+
+      .synopsis-trailer-row {
+        flex-direction: column;
+        gap: 16px;
+        align-items: stretch;
+      }
+
+      .synopsis-container-card,
+      .trailer-container-card {
+        width: 100%;
+        height: auto;
+      }
+
+      .trailer-frame-wrap {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
       }
     }
 
@@ -941,7 +1088,7 @@
         gap: 10px;
       }
       .brand {
-        font-size: 1.15rem;
+        font-size: 0.92rem;
       }
       .nav-search {
         max-width: 210px;
@@ -954,47 +1101,67 @@
         padding: 0 14px;
       }
       .banner-box {
-        height: 170px;
+        height: 185px;
       }
       .detail-header-row {
         grid-template-columns: 108px minmax(0, 1fr);
         gap: 12px;
-        margin-top: -64px;
+        margin-top: -70px;
       }
       .detail-cover-wrap {
         width: 108px;
       }
       .detail-main-info {
-        padding-top: 14px;
+        padding-top: 16px;
         gap: 7px;
       }
       .detail-title {
-        font-size: 1.2rem;
+        font-size: 0.92rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        word-break: normal;
+        cursor: pointer;
+      }
+      .detail-subtitle {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        cursor: pointer;
+      }
+      .genre-pills {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
       }
       .share-btn {
         padding: 6px 10px;
-        font-size: 0.7rem;
+        font-size: 0.56rem;
       }
       .info-strip-card {
         min-width: 112px;
         padding: 9px 11px;
       }
       .info-strip-label {
-        font-size: 0.64rem;
+        font-size: 0.512rem;
       }
       .info-strip-value {
-        font-size: 0.76rem;
+        font-size: 0.608rem;
       }
       .section-card {
         padding: 14px 15px;
       }
-      .cast-scroll-card {
-        width: 216px;
-        min-width: 216px;
+      .trailer-frame-wrap {
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
       }
-      .staff-scroll-card {
-        width: 170px;
-        min-width: 170px;
+      .episode-grid {
+        grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
       }
       .rec-card {
         width: 104px;
@@ -1004,13 +1171,17 @@
         padding: 6px 7px 7px;
       }
       .rec-relation {
-        font-size: 0.52rem;
+        font-size: 0.416rem;
       }
       .rec-title {
-        font-size: 0.65rem;
+        font-size: 0.52rem;
       }
       .rec-meta-row {
-        font-size: 0.56rem;
+        font-size: 0.448rem;
+      }
+      .empty-row-banner {
+        min-height: 115px;
+        padding: 16px 12px;
       }
       .site-footer {
         margin-top: 18px;
@@ -1053,9 +1224,14 @@
     <div class="search-floating-list" id="searchFloatingList"></div>
   </div>
 
+  <div class="title-floating-tooltip" id="mobileTitleTooltip" role="status">
+    <span class="title-floating-tooltip-icon" id="mobileTitleTooltipIcon"></span>
+    <span class="title-floating-tooltip-text" id="mobileTitleTooltipText"></span>
+  </div>
+
   <div class="banner-wrapper">
     <div class="banner-box" id="bannerBox">
-      <img class="banner-img" id="bannerImg" src="" alt="" style="display:none;" onload="this.classList.add('loaded')">
+      <img class="banner-img" id="bannerImg" src="" alt="" style="display:none;" onload="handleMediaLoaded(this)">
       <div class="banner-overlay"></div>
     </div>
   </div>
@@ -1066,7 +1242,25 @@
     copyright 2k26 : support : <a href="mailto:mineplixhelp@gmail.com">mineplixhelp@gmail.com</a>
   </footer>
 
+  <!-- Firebase Realtime Database (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCdZkTVOW_TrOiKtsYwojUI5GHHVh_ZMwk",
+      authDomain: "mineplix-3d91c.firebaseapp.com",
+      databaseURL: "https://mineplix-3d91c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mineplix-3d91c",
+      storageBucket: "mineplix-3d91c.firebasestorage.app",
+      messagingSenderId: "932702850146",
+      appId: "1:932702850146:web:0933bde133e94b4254953b",
+      measurementId: "G-VTMMJV3HY7"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const rtdb = firebase.database();
+
     const ANILIST_API = 'https://graphql.anilist.co';
     const MAX_TRANSLATE_CHARS = 450;
     const SHORT_SYNOPSIS_CHARS = 240;
@@ -1090,12 +1284,55 @@
     let translationJobId = 0;
     let translationNoteText = '';
     let isTranslatingSynopsis = false;
+    let activeTooltipTargetEl = null;
+    let episodeCheckToken = 0;
     const translationCache = new Map();
 
     const STAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>`;
     const SHARE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>`;
+    const NOTHING_ICON_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
+    const POINTER_HINT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>`;
 
-    const getColor = (anime) => (anime && anime.coverImage && anime.coverImage.color) || '#2a2a34';
+    const getColor = (anime) => (anime && anime.coverImage && anime.coverImage.color) || '#09090b';
+
+    function handleMediaLoaded(imgEl) {
+      if (!imgEl) return;
+      imgEl.classList.add('loaded');
+      const wrap = imgEl.parentElement;
+      if (wrap && wrap.classList.contains('media-tint-bg')) {
+        wrap.classList.add('is-loaded');
+      }
+    }
+
+    function syncDesktopTrailerSize() {
+      const row = document.getElementById('synopsisTrailerRow');
+      const synCard = document.getElementById('synopsisCard');
+      const trailerFrame = document.getElementById('trailerFrameWrap');
+      if (!row || !synCard || !trailerFrame) return;
+
+      if (window.innerWidth <= 960 || row.classList.contains('no-trailer')) {
+        trailerFrame.style.width = '';
+        trailerFrame.style.height = '';
+        return;
+      }
+
+      const synHeight = synCard.getBoundingClientRect().height;
+      const rowWidth = row.getBoundingClientRect().width;
+      if (!synHeight || !rowWidth) return;
+
+      const maxTrailerWidth = Math.max(240, Math.min(rowWidth * 0.44, 540));
+      const minLandscapeHeight = 150;
+      const targetHeight = Math.max(minLandscapeHeight, Math.min(synHeight, maxTrailerWidth * 0.72));
+      const aspectRatio = 16 / 10;
+      let targetWidth = targetHeight * aspectRatio;
+
+      if (targetWidth > maxTrailerWidth) {
+        targetWidth = maxTrailerWidth;
+      }
+
+      trailerFrame.style.height = `${Math.round(targetHeight)}px`;
+      trailerFrame.style.width = `${Math.round(targetWidth)}px`;
+    }
 
     function getAnimeIdFromHash() {
       const raw = (window.location.hash || '').replace(/^#/, '').trim();
@@ -1118,6 +1355,60 @@
 
     function navigateToExplore() {
       window.location.href = '/explore';
+    }
+
+    function openEpisodeStream(animeId, epNumber) {
+      const resolvedAnimeId = animeId || (currentMediaData && currentMediaData.id) || getAnimeIdFromHash();
+      if (!resolvedAnimeId) return;
+      const cleanEp = String(epNumber ?? '').trim();
+      if (!cleanEp) return;
+      window.location.href = `/stream#${encodeURIComponent(resolvedAnimeId)}=eps${encodeURIComponent(cleanEp)}`;
+    }
+
+    function positionFloatingTitleTooltip() {
+      const bar = document.getElementById('mobileTitleTooltip');
+      if (!bar || !bar.classList.contains('open') || !activeTooltipTargetEl || !document.body.contains(activeTooltipTargetEl)) {
+        return;
+      }
+      const rect = activeTooltipTargetEl.getBoundingClientRect();
+      const vw = window.innerWidth;
+      const barWidth = Math.min(280, vw - 28);
+      bar.style.width = `${barWidth}px`;
+      let left = rect.left;
+      if (left + barWidth > vw - 14) {
+        left = vw - barWidth - 14;
+      }
+      if (left < 14) left = 14;
+      const top = Math.max(70, rect.bottom + 6);
+      bar.style.left = `${left}px`;
+      bar.style.top = `${top}px`;
+    }
+
+    function hideFloatingTitleTooltip() {
+      const bar = document.getElementById('mobileTitleTooltip');
+      activeTooltipTargetEl = null;
+      if (bar) bar.classList.remove('open');
+    }
+
+    function toggleMobileTitleTooltip(event, targetEl, fullText) {
+      if (event) event.stopPropagation();
+      if (window.innerWidth > 600 || !fullText) return;
+      const bar = document.getElementById('mobileTitleTooltip');
+      const iconEl = document.getElementById('mobileTitleTooltipIcon');
+      const textEl = document.getElementById('mobileTitleTooltipText');
+      if (!bar || !textEl) return;
+
+      const isSameTarget = bar.classList.contains('open') && activeTooltipTargetEl === targetEl;
+      if (isSameTarget) {
+        hideFloatingTitleTooltip();
+        return;
+      }
+
+      activeTooltipTargetEl = targetEl;
+      if (iconEl) iconEl.innerHTML = POINTER_HINT_SVG;
+      textEl.innerText = fullText;
+      bar.classList.add('open');
+      positionFloatingTitleTooltip();
     }
 
     function getStatusYearLabel(anime) {
@@ -1181,8 +1472,13 @@
       panel.style.top = `${rect.bottom + 6}px`;
     }
 
+    function normalizeLangCode(lang) {
+      if (!lang || lang === 'zh-CN') return 'zh-CN';
+      return lang.split('-')[0].toLowerCase();
+    }
+
     function splitTextByMaxChars(text, maxChars = MAX_TRANSLATE_CHARS) {
-      const clean = String(text || '');
+      const clean = String(text || '').replace(/\r\n/g, '\n').trim();
       if (!clean) return [];
       if (clean.length <= maxChars) return [clean];
 
@@ -1211,12 +1507,40 @@
     }
 
     async function translateChunkGoogle(chunk, targetLang) {
-      const endpoint = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(chunk)}`;
-      const res = await fetch(endpoint);
-      if (!res.ok) throw new Error('Translate request failed');
-      const data = await res.json();
-      if (!Array.isArray(data) || !Array.isArray(data[0])) return chunk;
-      return data[0].map(part => (Array.isArray(part) && part[0] ? part[0] : '')).join('') || chunk;
+      const tl = targetLang === 'zh-CN' ? 'zh-CN' : normalizeLangCode(targetLang);
+      const endpoints = [
+        `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(chunk)}`,
+        `https://translate.googleapis.com/translate_a/single?client=at&sl=auto&tl=${encodeURIComponent(tl)}&dt=t&q=${encodeURIComponent(chunk)}`
+      ];
+
+      for (const endpoint of endpoints) {
+        try {
+          const res = await fetch(endpoint);
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (Array.isArray(data) && Array.isArray(data[0])) {
+            const out = data[0]
+              .map(part => (Array.isArray(part) && typeof part[0] === 'string' ? part[0] : ''))
+              .join('')
+              .trim();
+            if (out) return out;
+          }
+        } catch (e) {}
+      }
+
+      try {
+        const myMemUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=autodetect|${encodeURIComponent(tl)}`;
+        const mmRes = await fetch(myMemUrl);
+        if (mmRes.ok) {
+          const mmData = await mmRes.json();
+          const mmText = mmData && mmData.responseData && mmData.responseData.translatedText;
+          if (mmText && typeof mmText === 'string' && !mmText.toUpperCase().includes('MYMEMORY WARNING')) {
+            return mmText.trim();
+          }
+        }
+      } catch (e) {}
+
+      return chunk;
     }
 
     async function runBackgroundTranslation(rawSynopsis, targetLang) {
@@ -1242,21 +1566,24 @@
       updateSynopsisDom();
 
       const translatedParts = [];
+      let anyTranslated = false;
+
       for (let i = 0; i < chunks.length; i++) {
         if (jobId !== translationJobId) return null;
-        try {
-          const out = await translateChunkGoogle(chunks[i], targetLang);
-          translatedParts.push(out);
-        } catch (e) {
-          translatedParts.push(chunks[i]);
+        const out = await translateChunkGoogle(chunks[i], targetLang);
+        if (out && out.trim() !== chunks[i].trim()) {
+          anyTranslated = true;
         }
+        translatedParts.push(out || chunks[i]);
       }
 
       if (jobId !== translationJobId) return null;
       const fullTranslated = translatedParts.join('\n\n').trim();
-      translationCache.set(cacheKey, fullTranslated);
+      if (anyTranslated) {
+        translationCache.set(cacheKey, fullTranslated);
+      }
       isTranslatingSynopsis = false;
-      translationNoteText = '';
+      translationNoteText = anyTranslated ? '' : '( gagal memuat terjemahan, menampilkan teks asli )';
       updateSynopsisDom();
       return fullTranslated;
     }
@@ -1271,7 +1598,8 @@
 
     function formatSynopsisSnippet(fullText) {
       if (!fullText) return '';
-      if (isSynopsisExpanded || fullText.length <= SHORT_SYNOPSIS_CHARS) {
+      const isDesktop = window.innerWidth >= 961;
+      if (isDesktop || isSynopsisExpanded || fullText.length <= SHORT_SYNOPSIS_CHARS) {
         return fullText;
       }
       const cut = fullText.slice(0, SHORT_SYNOPSIS_CHARS);
@@ -1287,7 +1615,8 @@
       if (!synopsisEl || !currentMediaData) return;
 
       const activeText = getDisplayedSynopsisText();
-      const needToggle = activeText.length > SHORT_SYNOPSIS_CHARS;
+      const isDesktop = window.innerWidth >= 961;
+      const needToggle = !isDesktop && activeText.length > SHORT_SYNOPSIS_CHARS;
       synopsisEl.innerText = formatSynopsisSnippet(activeText);
       synopsisEl.classList.toggle('is-translating', isTranslatingSynopsis);
 
@@ -1300,6 +1629,8 @@
         noteEl.innerText = translationNoteText;
         noteEl.style.display = translationNoteText ? 'block' : 'none';
       }
+
+      requestAnimationFrame(syncDesktopTrailerSize);
     }
 
     function toggleSynopsisExpand() {
@@ -1343,50 +1674,161 @@
       updateSynopsisDom();
     }
 
+    function extractEpNumberFromRaw(rawVal) {
+      if (rawVal == null) return '';
+      const str = String(rawVal).trim();
+      const match = str.match(/(\d+(?:\.\d+)?)/);
+      return match ? match[1] : str;
+    }
+
+    function parseEpisodeSortValue(epNumStr, fallbackOrder) {
+      const parsed = parseFloat(epNumStr);
+      if (!Number.isNaN(parsed) && parsed > 0) return parsed;
+      return fallbackOrder;
+    }
+
+    function normalizeEpisodesList(rawEpisodesData) {
+      if (!rawEpisodesData || typeof rawEpisodesData !== 'object') return [];
+      const items = [];
+
+      if (Array.isArray(rawEpisodesData)) {
+        rawEpisodesData.forEach((entry, arrayIndex) => {
+          if (entry == null || entry === false) return;
+          // Jika Firebase mengembalikan array ber-index 1..N (slot 0 kosong/null),
+          // key episode aslinya adalah arrayIndex (bukan arrayIndex + 1).
+          const hasLeadingSparseSlot = rawEpisodesData[0] == null;
+          const inferredEpNumber = (entry && typeof entry === 'object' && entry.episode != null)
+            ? extractEpNumberFromRaw(entry.episode)
+            : (hasLeadingSparseSlot ? String(arrayIndex) : String(arrayIndex + 1));
+
+          const epNum = inferredEpNumber || String(arrayIndex + 1);
+          items.push({
+            epNumber: epNum,
+            label: `Ep ${epNum}`,
+            sortOrder: parseEpisodeSortValue(epNum, arrayIndex + 1)
+          });
+        });
+      } else {
+        Object.entries(rawEpisodesData).forEach(([key, entry], idx) => {
+          if (entry == null || entry === false) return;
+          const fromEntry = (entry && typeof entry === 'object' && entry.episode != null)
+            ? extractEpNumberFromRaw(entry.episode)
+            : '';
+          const fromKey = extractEpNumberFromRaw(key);
+          const epNum = fromEntry || fromKey || String(idx + 1);
+          items.push({
+            epNumber: epNum,
+            label: `Ep ${epNum}`,
+            sortOrder: parseEpisodeSortValue(epNum, idx + 1)
+          });
+        });
+      }
+
+      items.sort((a, b) => {
+        if (a.sortOrder !== b.sortOrder) return a.sortOrder - b.sortOrder;
+        return String(a.epNumber).localeCompare(String(b.epNumber), undefined, { numeric: true });
+      });
+
+      return items;
+    }
+
+    function emptyNothingBannerHTML(isTransparent = true) {
+      return `
+        <div class="empty-row-banner${isTransparent ? ' empty-row-transparent' : ''}" style="background-color: transparent;">
+          <span class="empty-row-icon">${NOTHING_ICON_SVG}</span>
+          <span class="empty-row-text">nothing</span>
+        </div>
+      `;
+    }
+
+    function renderEpisodesCountGrid(rawEpisodesData, animeId) {
+      const container = document.getElementById('episodeListContainer');
+      if (!container) return;
+
+      const resolvedAnimeId = animeId || (currentMediaData && currentMediaData.id) || getAnimeIdFromHash();
+      const episodes = normalizeEpisodesList(rawEpisodesData);
+      const count = episodes.length;
+
+      if (!count) {
+        container.innerHTML = `
+          <div class="episodes-modern-bar">
+            <span class="episodes-modern-title">Episodes</span>
+          </div>
+          ${emptyNothingBannerHTML(true)}
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="episodes-modern-bar">
+          <span class="episodes-modern-title">Episodes</span>
+          <span class="episodes-count-pill">${count} Eps</span>
+        </div>
+        <div class="episode-grid">
+          ${episodes.map(ep => {
+            const safeEp = String(ep.epNumber).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return `
+              <div class="episode-tile" role="button" onclick="openEpisodeStream(${resolvedAnimeId}, '${safeEp}')">${ep.label}</div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    async function loadEpisodesFromFirebase(animeId) {
+      const token = ++episodeCheckToken;
+      const container = document.getElementById('episodeListContainer');
+      if (!container) return;
+
+      if (!animeId) {
+        container.innerHTML = `
+          <div class="episodes-modern-bar">
+            <span class="episodes-modern-title">Episodes</span>
+          </div>
+          ${emptyNothingBannerHTML(true)}
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="episodes-modern-bar">
+          <span class="episodes-modern-title">Episodes</span>
+        </div>
+        <div class="episode-grid">
+          ${Array(6).fill(`<div class="skeleton" style="height: 36px; border-radius: 10px;"></div>`).join('')}
+        </div>
+      `;
+
+      try {
+        const snapshot = await rtdb.ref(`anime/${animeId}`).once('value');
+        if (token !== episodeCheckToken) return;
+        renderEpisodesCountGrid(snapshot.val(), animeId);
+      } catch (err) {
+        if (token !== episodeCheckToken) return;
+        container.innerHTML = `
+          <div class="episodes-modern-bar">
+            <span class="episodes-modern-title">Episodes</span>
+          </div>
+          ${emptyNothingBannerHTML(true)}
+        `;
+      }
+    }
+
     function detailSkeletonHTML() {
       const stripSkels = Array(6).fill(`
         <div class="info-strip-card" style="pointer-events:none;">
           <div class="skeleton" style="width: 56px; height: 9px;"></div>
-          <div class="skeleton" style="width: 78px; height: 13px;"></div>
+          <div class="skeleton" style="width: 78px; height: 12px;"></div>
         </div>
       `).join('');
 
       const recSkels = Array(8).fill(`
         <div class="rec-card" style="pointer-events:none; cursor:default;">
           <div class="rec-cover-wrap skeleton"></div>
-          <div class="rec-info" style="gap:5px;">
-            <div class="skeleton" style="width: 50%; height: 8px;"></div>
-            <div class="skeleton" style="width: 85%; height: 10px;"></div>
-            <div class="skeleton" style="width: 100%; height: 9px;"></div>
-          </div>
-        </div>
-      `).join('');
-
-      const castSkels = Array(5).fill(`
-        <div class="cast-scroll-card" style="pointer-events:none;">
-          <div class="person-side">
-            <div class="person-avatar-wrap skeleton"></div>
-            <div style="flex:1; display:flex; flex-direction:column; gap:5px;">
-              <div class="skeleton" style="width: 75%; height: 10px;"></div>
-              <div class="skeleton" style="width: 50%; height: 8px;"></div>
-            </div>
-          </div>
-          <div class="person-side right">
-            <div style="flex:1; display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
-              <div class="skeleton" style="width: 75%; height: 10px;"></div>
-              <div class="skeleton" style="width: 50%; height: 8px;"></div>
-            </div>
-            <div class="person-avatar-wrap skeleton"></div>
-          </div>
-        </div>
-      `).join('');
-
-      const staffSkels = Array(6).fill(`
-        <div class="staff-scroll-card" style="pointer-events:none;">
-          <div class="person-avatar-wrap skeleton"></div>
-          <div style="flex:1; display:flex; flex-direction:column; gap:5px;">
-            <div class="skeleton" style="width: 75%; height: 10px;"></div>
-            <div class="skeleton" style="width: 55%; height: 8px;"></div>
+          <div class="rec-info" style="gap:4px;">
+            <div class="skeleton" style="width: 52%; height: 7px;"></div>
+            <div class="skeleton" style="width: 88%; height: 14px;"></div>
+            <div class="skeleton" style="width: 100%; height: 8px; margin-top: auto;"></div>
           </div>
         </div>
       `).join('');
@@ -1395,34 +1837,40 @@
         <div class="detail-header-row">
           <div class="detail-cover-wrap skeleton"></div>
           <div class="detail-main-info">
-            <div class="skeleton" style="width: 68%; height: 28px;"></div>
-            <div class="skeleton" style="width: 42%; height: 14px;"></div>
+            <div class="skeleton" style="width: 68%; height: 26px;"></div>
+            <div class="skeleton" style="width: 42%; height: 12px;"></div>
             <div style="display:flex; gap:6px; margin-top:2px;">
-              <div class="skeleton" style="width: 64px; height: 24px; border-radius:999px;"></div>
-              <div class="skeleton" style="width: 74px; height: 24px; border-radius:999px;"></div>
-              <div class="skeleton" style="width: 68px; height: 24px; border-radius:999px;"></div>
+              <div class="skeleton" style="width: 64px; height: 22px; border-radius:999px;"></div>
+              <div class="skeleton" style="width: 74px; height: 22px; border-radius:999px;"></div>
+              <div class="skeleton" style="width: 68px; height: 22px; border-radius:999px;"></div>
             </div>
+            <div class="info-strip-row">${stripSkels}</div>
           </div>
         </div>
 
         <div class="detail-content-stack">
-          <div class="info-strip-row">${stripSkels}</div>
+          <div class="synopsis-trailer-row" id="synopsisTrailerRow">
+            <section class="section-card synopsis-container-card" id="synopsisCard">
+              <h2 class="section-heading">Synopsis</h2>
+              <div class="skeleton" style="width: 100%; height: 12px; margin-bottom: 8px;"></div>
+              <div class="skeleton" style="width: 96%; height: 12px; margin-bottom: 8px;"></div>
+              <div class="skeleton" style="width: 82%; height: 12px;"></div>
+            </section>
 
-          <section class="section-card">
-            <h2 class="section-heading">Synopsis</h2>
-            <div class="skeleton" style="width: 100%; height: 13px; margin-bottom: 8px;"></div>
-            <div class="skeleton" style="width: 96%; height: 13px; margin-bottom: 8px;"></div>
-            <div class="skeleton" style="width: 82%; height: 13px;"></div>
-          </section>
+            <section class="trailer-container-card">
+              <div class="trailer-frame-wrap skeleton" id="trailerFrameWrap"></div>
+            </section>
+          </div>
 
-          <section class="transparent-scroll-section">
-            <h2 class="section-heading">Character &amp; Seiyuu</h2>
-            <div class="horizontal-scroll-row">${castSkels}</div>
-          </section>
-
-          <section class="transparent-scroll-section">
-            <h2 class="section-heading">Staff</h2>
-            <div class="horizontal-scroll-row">${staffSkels}</div>
+          <section class="episodes-transparent-section">
+            <div id="episodeListContainer">
+              <div class="episodes-modern-bar">
+                <span class="episodes-modern-title">Episodes</span>
+              </div>
+              <div class="episode-grid">
+                ${Array(6).fill(`<div class="skeleton" style="height: 36px; border-radius: 10px;"></div>`).join('')}
+              </div>
+            </div>
           </section>
 
           <section class="transparent-scroll-section">
@@ -1468,7 +1916,9 @@
 
     function stripHtml(text) {
       if (!text) return 'Sinopsis belum tersedia.';
-      return text.replace(/<[^>]*>?/gm, '');
+      const div = document.createElement('div');
+      div.innerHTML = text.replace(/<br\s*\/?>/gi, '\n');
+      return (div.textContent || div.innerText || '').trim() || 'Sinopsis belum tersedia.';
     }
 
     function formatRating(score) {
@@ -1492,8 +1942,8 @@
       const genre = (anime.genres || []).slice(0, 2).join(', ') || 'Anime';
       return `
         <div class="search-list-card" role="button" onclick="openAnimeDetail(${anime.id})">
-          <div class="search-list-cover-wrap" style="background-color: ${getColor(anime)};">
-            <img class="search-list-cover smooth-img" src="${anime.coverImage.large}" alt="${title}" loading="lazy" onload="this.classList.add('loaded')">
+          <div class="search-list-cover-wrap media-tint-bg" style="background-color: ${getColor(anime)};">
+            <img class="search-list-cover smooth-img" src="${anime.coverImage.large}" alt="${title}" loading="lazy" onload="handleMediaLoaded(this)">
           </div>
           <div class="search-list-info">
             <div class="search-list-title">${title}</div>
@@ -1512,6 +1962,7 @@
       isSynopsisExpanded = false;
       isTranslatingSynopsis = false;
       translationNoteText = '';
+      hideFloatingTitleTooltip();
 
       const mainTitle = anime.title.romaji || anime.title.english || 'Anime Detail';
       const altTitle = anime.title.english && anime.title.english !== mainTitle
@@ -1522,8 +1973,7 @@
 
       const bannerBox = document.getElementById('bannerBox');
       const bannerImg = document.getElementById('bannerImg');
-      const baseColor = getColor(anime);
-      bannerBox.style.backgroundColor = baseColor;
+      bannerBox.style.backgroundColor = '#09090b';
       bannerImg.classList.remove('loaded');
 
       const bannerUrl = anime.bannerImage || (anime.coverImage && (anime.coverImage.extraLarge || anime.coverImage.large)) || '';
@@ -1562,11 +2012,10 @@
       const youtubeTrailerId = anime.trailer && anime.trailer.site === 'youtube' && anime.trailer.id
         ? anime.trailer.id
         : null;
-      const trailerSectionHtml = youtubeTrailerId
+      const trailerCardHtml = youtubeTrailerId
         ? `
-          <section class="trailer-section">
-            <h2 class="section-heading">Trailer</h2>
-            <div class="trailer-embed-wrap">
+          <section class="trailer-container-card">
+            <div class="trailer-frame-wrap" id="trailerFrameWrap">
               <iframe
                 src="https://www.youtube.com/embed/${encodeURIComponent(youtubeTrailerId)}?rel=0"
                 title="Trailer ${mainTitle}"
@@ -1579,80 +2028,6 @@
         `
         : '';
 
-      const charEdges = ((anime.characters && anime.characters.edges) || []).slice(0, 10);
-      const seiyuuHtml = charEdges.length
-        ? charEdges.map(edge => {
-            const charName = (edge.node && edge.node.name && edge.node.name.full) || 'Character';
-            const charImg = (edge.node && edge.node.image && edge.node.image.medium) || '';
-            const roleLabel = edge.role ? edge.role.charAt(0) + edge.role.slice(1).toLowerCase() : 'Character';
-            const va = (edge.voiceActors && edge.voiceActors[0]) || null;
-            const vaName = (va && va.name && va.name.full) || 'Voice Actor';
-            const vaImg = (va && va.image && va.image.medium) || '';
-            return `
-              <div class="cast-scroll-card">
-                <div class="person-side">
-                  <div class="person-avatar-wrap" style="background-color: ${baseColor};">
-                    <img class="person-avatar smooth-img" src="${charImg}" alt="${charName}" loading="lazy" onload="this.classList.add('loaded')">
-                  </div>
-                  <div class="person-meta">
-                    <div class="person-name">${charName}</div>
-                    <div class="person-role">${roleLabel}</div>
-                  </div>
-                </div>
-                ${va ? `
-                  <div class="person-side right">
-                    <div class="person-meta">
-                      <div class="person-name">${vaName}</div>
-                      <div class="person-role">Seiyuu</div>
-                    </div>
-                    <div class="person-avatar-wrap" style="background-color: ${baseColor};">
-                      <img class="person-avatar smooth-img" src="${vaImg}" alt="${vaName}" loading="lazy" onload="this.classList.add('loaded')">
-                    </div>
-                  </div>
-                ` : ''}
-              </div>
-            `;
-          }).join('')
-        : Array(5).fill(`
-            <div class="cast-scroll-card" style="pointer-events:none;">
-              <div class="person-side">
-                <div class="person-avatar-wrap skeleton"></div>
-                <div style="flex:1; display:flex; flex-direction:column; gap:5px;">
-                  <div class="skeleton" style="width: 75%; height: 10px;"></div>
-                  <div class="skeleton" style="width: 50%; height: 8px;"></div>
-                </div>
-              </div>
-            </div>
-          `).join('');
-
-      const staffEdges = ((anime.staff && anime.staff.edges) || []).slice(0, 10);
-      const staffHtml = staffEdges.length
-        ? staffEdges.map(edge => {
-            const staffName = (edge.node && edge.node.name && edge.node.name.full) || 'Staff';
-            const staffImg = (edge.node && edge.node.image && edge.node.image.medium) || '';
-            const roleText = edge.role || 'Staff';
-            return `
-              <div class="staff-scroll-card">
-                <div class="person-avatar-wrap" style="background-color: ${baseColor};">
-                  <img class="person-avatar smooth-img" src="${staffImg}" alt="${staffName}" loading="lazy" onload="this.classList.add('loaded')">
-                </div>
-                <div class="person-meta">
-                  <div class="person-name">${staffName}</div>
-                  <div class="person-role">${roleText}</div>
-                </div>
-              </div>
-            `;
-          }).join('')
-        : Array(6).fill(`
-            <div class="staff-scroll-card" style="pointer-events:none;">
-              <div class="person-avatar-wrap skeleton"></div>
-              <div style="flex:1; display:flex; flex-direction:column; gap:5px;">
-                <div class="skeleton" style="width: 75%; height: 10px;"></div>
-                <div class="skeleton" style="width: 55%; height: 8px;"></div>
-              </div>
-            </div>
-          `).join('');
-
       const relationEdges = ((anime.relations && anime.relations.edges) || [])
         .filter(e => e && e.node && e.node.type === 'ANIME')
         .slice(0, 12);
@@ -1664,8 +2039,8 @@
             const rCover = (relItem.coverImage && relItem.coverImage.large) || '';
             return `
               <div class="rec-card" role="button" onclick="openAnimeDetail(${relItem.id})">
-                <div class="rec-cover-wrap" style="background-color: ${getColor(relItem)};">
-                  <img class="rec-cover smooth-img" src="${rCover}" alt="${rTitle}" loading="lazy" onload="this.classList.add('loaded')">
+                <div class="rec-cover-wrap media-tint-bg" style="background-color: ${getColor(relItem)};">
+                  <img class="rec-cover smooth-img" src="${rCover}" alt="${rTitle}" loading="lazy" onload="handleMediaLoaded(this)">
                 </div>
                 <div class="rec-info">
                   <div class="rec-relation">${formatRelationLabel(edge.relationType)}</div>
@@ -1678,16 +2053,7 @@
               </div>
             `;
           }).join('')
-        : Array(6).fill(`
-            <div class="rec-card" style="pointer-events:none; cursor:default;">
-              <div class="rec-cover-wrap skeleton"></div>
-              <div class="rec-info" style="gap:5px;">
-                <div class="skeleton" style="width: 50%; height: 8px;"></div>
-                <div class="skeleton" style="width: 85%; height: 10px;"></div>
-                <div class="skeleton" style="width: 100%; height: 9px;"></div>
-              </div>
-            </div>
-          `).join('');
+        : emptyNothingBannerHTML(true);
 
       const recs = ((anime.recommendations && anime.recommendations.nodes) || [])
         .map(n => n.mediaRecommendation)
@@ -1700,8 +2066,8 @@
             const rCover = (r.coverImage && r.coverImage.large) || '';
             return `
               <div class="rec-card" role="button" onclick="openAnimeDetail(${r.id})">
-                <div class="rec-cover-wrap" style="background-color: ${getColor(r)};">
-                  <img class="rec-cover smooth-img" src="${rCover}" alt="${rTitle}" loading="lazy" onload="this.classList.add('loaded')">
+                <div class="rec-cover-wrap media-tint-bg" style="background-color: ${getColor(r)};">
+                  <img class="rec-cover smooth-img" src="${rCover}" alt="${rTitle}" loading="lazy" onload="handleMediaLoaded(this)">
                 </div>
                 <div class="rec-info">
                   <div class="rec-title">${rTitle}</div>
@@ -1713,71 +2079,60 @@
               </div>
             `;
           }).join('')
-        : Array(8).fill(`
-            <div class="rec-card" style="pointer-events:none; cursor:default;">
-              <div class="rec-cover-wrap skeleton"></div>
-              <div class="rec-info" style="gap:5px;">
-                <div class="skeleton" style="width: 85%; height: 10px;"></div>
-                <div class="skeleton" style="width: 100%; height: 9px;"></div>
-              </div>
-            </div>
-          `).join('');
+        : emptyNothingBannerHTML(true);
 
       const safeTitle = mainTitle.replace(/'/g, "\\'");
+      const safeAltTitle = altTitle.replace(/'/g, "\\'");
+      const rowClass = youtubeTrailerId ? 'synopsis-trailer-row' : 'synopsis-trailer-row no-trailer';
 
       document.getElementById('detailContainer').innerHTML = `
         <div class="detail-header-row">
-          <div class="detail-cover-wrap" style="background-color: ${baseColor};">
-            <img class="detail-cover smooth-img" src="${(anime.coverImage && (anime.coverImage.extraLarge || anime.coverImage.large)) || ''}" alt="${mainTitle}" onload="this.classList.add('loaded')">
+          <div class="detail-cover-wrap media-tint-bg" style="background-color: ${getColor(anime)};">
+            <img class="detail-cover smooth-img" src="${(anime.coverImage && (anime.coverImage.extraLarge || anime.coverImage.large)) || ''}" alt="${mainTitle}" onload="handleMediaLoaded(this)">
           </div>
           <div class="detail-main-info">
             <div class="detail-title-row">
-              <h1 class="detail-title">${mainTitle}</h1>
+              <h1 class="detail-title" id="detailMainTitle" role="button" onclick="toggleMobileTitleTooltip(event, this, '${safeTitle}')">${mainTitle}</h1>
               <div class="share-btn" id="shareBtn" role="button" onclick="shareAnimeLink('${safeTitle}')" title="Share link">
                 ${SHARE_SVG}
                 <span id="shareBtnLabel">Share</span>
               </div>
             </div>
-            ${altTitle ? `<div class="detail-subtitle">${altTitle}</div>` : ''}
+            ${altTitle ? `<div class="detail-subtitle" id="detailAltTitle" role="button" onclick="toggleMobileTitleTooltip(event, this, '${safeAltTitle}')">${altTitle}</div>` : ''}
             ${genresHtml ? `<div class="genre-pills">${genresHtml}</div>` : ''}
+            <div class="info-strip-row">${infoStripHtml}</div>
           </div>
         </div>
 
         <div class="detail-content-stack">
-          <div class="info-strip-row">${infoStripHtml}</div>
-
-          <section class="section-card">
-            <div class="synopsis-header">
-              <h2 class="section-heading">Synopsis</h2>
-              <div class="synopsis-controls">
-                <div class="lang-dropdown" id="langDropdown">
-                  <div class="lang-dropdown-trigger" role="button" onclick="toggleLangDropdown(this)">
-                    <span id="selectedLangLabel">Indonesia</span>
-                    <svg class="lang-dropdown-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <polyline points="6 9 12 15 18 9"/>
-                    </svg>
+          <div class="${rowClass}" id="synopsisTrailerRow">
+            <section class="section-card synopsis-container-card" id="synopsisCard">
+              <div class="synopsis-header">
+                <h2 class="section-heading">Synopsis</h2>
+                <div class="synopsis-controls">
+                  <div class="lang-dropdown" id="langDropdown">
+                    <div class="lang-dropdown-trigger" role="button" onclick="toggleLangDropdown(this)">
+                      <span id="selectedLangLabel">Indonesia</span>
+                      <svg class="lang-dropdown-arrow" xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"/>
+                      </svg>
+                    </div>
+                    <div class="lang-dropdown-panel">
+                      <div class="lang-dropdown-menu" id="langDropdownMenu"></div>
+                    </div>
                   </div>
-                  <div class="lang-dropdown-panel">
-                    <div class="lang-dropdown-menu" id="langDropdownMenu"></div>
-                  </div>
+                  <div class="toggle-text-btn" id="toggleSynopsisBtn" role="button" onclick="toggleSynopsisExpand()">Selengkapnya</div>
                 </div>
-                <div class="toggle-text-btn" id="toggleSynopsisBtn" role="button" onclick="toggleSynopsisExpand()">Selengkapnya</div>
               </div>
-            </div>
-            <p class="detail-synopsis" id="synopsisBodyText"></p>
-            <div class="translate-status-note" id="translateStatusNote" style="display:none;"></div>
-          </section>
+              <p class="detail-synopsis" id="synopsisBodyText"></p>
+              <div class="translate-status-note" id="translateStatusNote" style="display:none;"></div>
+            </section>
 
-          ${trailerSectionHtml}
+            ${trailerCardHtml}
+          </div>
 
-          <section class="transparent-scroll-section">
-            <h2 class="section-heading">Character &amp; Seiyuu</h2>
-            <div class="horizontal-scroll-row">${seiyuuHtml}</div>
-          </section>
-
-          <section class="transparent-scroll-section">
-            <h2 class="section-heading">Staff</h2>
-            <div class="horizontal-scroll-row">${staffHtml}</div>
+          <section class="episodes-transparent-section">
+            <div id="episodeListContainer"></div>
           </section>
 
           <section class="transparent-scroll-section">
@@ -1795,22 +2150,26 @@
       renderLangDropdown();
       updateSynopsisDom();
       runBackgroundTranslation(stripHtml(anime.description), selectedSynopsisLang);
+      loadEpisodesFromFirebase(anime.id);
     }
 
     async function loadAnimeDetail(id) {
       currentMediaData = null;
       isTranslatingSynopsis = false;
+      hideFloatingTitleTooltip();
       const container = document.getElementById('detailContainer');
       const bannerBox = document.getElementById('bannerBox');
       const bannerImg = document.getElementById('bannerImg');
-      bannerBox.style.backgroundColor = '#22222a';
+      bannerBox.style.backgroundColor = '#09090b';
       bannerImg.classList.remove('loaded');
       bannerImg.style.display = 'none';
       container.innerHTML = detailSkeletonHTML();
+      requestAnimationFrame(syncDesktopTrailerSize);
       window.scrollTo({ top: 0, behavior: 'auto' });
 
       if (!id) {
         container.innerHTML = detailSkeletonHTML();
+        requestAnimationFrame(syncDesktopTrailerSize);
         return;
       }
 
@@ -1837,28 +2196,6 @@
               nodes {
                 name
                 isAnimationStudio
-              }
-            }
-            characters(perPage: 10, sort: [ROLE, FAVOURITES_DESC]) {
-              edges {
-                role
-                node {
-                  name { full }
-                  image { medium }
-                }
-                voiceActors(language: JAPANESE, sort: FAVOURITES_DESC) {
-                  name { full }
-                  image { medium }
-                }
-              }
-            }
-            staff(perPage: 10, sort: FAVOURITES_DESC) {
-              edges {
-                role
-                node {
-                  name { full }
-                  image { medium }
-                }
               }
             }
             relations {
@@ -1899,11 +2236,13 @@
         const data = await fetchAniList(query, { id });
         if (!data || !data.Media) {
           container.innerHTML = detailSkeletonHTML();
+          requestAnimationFrame(syncDesktopTrailerSize);
           return;
         }
         renderDetail(data.Media);
       } catch (e) {
         container.innerHTML = detailSkeletonHTML();
+        requestAnimationFrame(syncDesktopTrailerSize);
       }
     }
 
@@ -1966,8 +2305,20 @@
     window.addEventListener('hashchange', () => {
       loadAnimeDetail(getAnimeIdFromHash());
     });
-    window.addEventListener('resize', updateSearchPanelPosition);
-    window.addEventListener('scroll', updateSearchPanelPosition);
+    window.addEventListener('resize', () => {
+      updateSearchPanelPosition();
+      updateSynopsisDom();
+      syncDesktopTrailerSize();
+      if (window.innerWidth > 600) {
+        hideFloatingTitleTooltip();
+      } else {
+        positionFloatingTitleTooltip();
+      }
+    });
+    window.addEventListener('scroll', () => {
+      updateSearchPanelPosition();
+      hideFloatingTitleTooltip();
+    });
 
     document.addEventListener('click', (e) => {
       const panel = document.getElementById('searchFloatingPanel');
@@ -1977,6 +2328,9 @@
       }
       if (!e.target.closest('.lang-dropdown')) {
         document.querySelectorAll('.lang-dropdown.open').forEach(d => d.classList.remove('open'));
+      }
+      if (!e.target.closest('#detailMainTitle') && !e.target.closest('#detailAltTitle') && !e.target.closest('#mobileTitleTooltip')) {
+        hideFloatingTitleTooltip();
       }
     });
 
