@@ -188,21 +188,23 @@
       background: var(--primary-hover);
     }
 
-    .video-available-badge {
+    .video-available-overlay {
       position: absolute;
-      top: 6px;
-      left: 6px;
+      inset: auto 0 0 0;
       z-index: 3;
-      display: inline-flex;
-      align-items: center;
-      padding: 6px;
-      border-radius: var(--radius-pill);
-      background: rgba(139, 92, 246, 0.92);
+      padding: 16px 7px 6px;
+      background: linear-gradient(to top, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.28) 55%, rgba(9, 9, 11, 0) 100%);
       color: #ffffff;
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 0.5rem;
+      font-weight: 600;
       letter-spacing: 0.03em;
+      text-align: left;
       pointer-events: none;
+    }
+
+    .sidebar-img-wrap .video-available-overlay {
+      padding: 12px 5px 4px;
+      font-size: 0.44rem;
     }
 
     .floating-explore-bubble {
@@ -724,11 +726,9 @@
         min-width: 102px;
       }
 
-      .video-available-badge {
-        top: 5px;
-        left: 5px;
-        padding: 2px 5px;
-        font-size: 0.42rem;
+      .video-available-overlay {
+        padding: 14px 6px 5px;
+        font-size: 0.46rem;
       }
 
       .anime-info {
@@ -866,7 +866,6 @@
 
     const ANILIST_API = 'https://graphql.anilist.co';
     const STAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>`;
-    const VIDEO_BADGE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
 
     const MEDIA_FIELDS = `
       id
@@ -931,16 +930,16 @@
         const coverWrap = card.querySelector('.hero-cover-wrap, .anime-cover-wrap, .sidebar-img-wrap');
         if (!coverWrap || !animeId) return;
 
-        const existingBadge = coverWrap.querySelector('.video-available-badge');
+        const existingOverlay = coverWrap.querySelector('.video-available-overlay');
         const hasVideo = availableAnimeIds.has(animeId);
 
-        if (hasVideo && !existingBadge) {
-          const badge = document.createElement('span');
-          badge.className = 'video-available-badge';
-          badge.innerHTML = `${VIDEO_BADGE_SVG}`;
-          coverWrap.appendChild(badge);
-        } else if (!hasVideo && existingBadge) {
-          existingBadge.remove();
+        if (hasVideo && !existingOverlay) {
+          const overlay = document.createElement('div');
+          overlay.className = 'video-available-overlay';
+          overlay.textContent = 'Available';
+          coverWrap.appendChild(overlay);
+        } else if (!hasVideo && existingOverlay) {
+          existingOverlay.remove();
         }
       });
     }
@@ -1023,14 +1022,14 @@
 
     function createAnimeCard(anime) {
       const hasVideo = isFirebaseAnimeIndexReady && availableAnimeIds.has(String(anime.id));
-      const badgeHtml = hasVideo
-        ? `<span class="video-available-badge">${VIDEO_BADGE_SVG}</span>`
+      const overlayHtml = hasVideo
+        ? `<div class="video-available-overlay">Available</div>`
         : '';
 
       return `
         <div class="anime-card" data-anime-id="${anime.id}" role="button" onclick="openAnimeDetail(${anime.id})">
           <div class="anime-cover-wrap" style="background-color: ${getColor(anime)};">
-            ${badgeHtml}
+            ${overlayHtml}
             <img class="anime-cover" src="${anime.coverImage.large}" alt="${getTitle(anime)}" loading="lazy">
           </div>
           <div class="anime-info">
@@ -1086,15 +1085,15 @@
           const textColor = getRootCssVar('--text-on-dark-hero', '#fafafa');
           const coverUrl = anime.coverImage?.extraLarge || anime.coverImage?.large || '';
           const hasVideo = isFirebaseAnimeIndexReady && availableAnimeIds.has(String(anime.id));
-          const badgeHtml = hasVideo
-            ? `<span class="video-available-badge">${VIDEO_BADGE_SVG}</span>`
+          const overlayHtml = hasVideo
+            ? `<div class="video-available-overlay">Available</div>`
             : '';
 
           return `
             <section class="hero" data-anime-id="${anime.id}" role="button" style="background-color: ${bg}; color: ${textColor};" onclick="openAnimeDetail(${anime.id})">
               <div class="hero-card-layout">
                 <div class="hero-cover-wrap">
-                  ${badgeHtml}
+                  ${overlayHtml}
                   <img class="hero-cover" src="${coverUrl}" alt="${getTitle(anime)}" loading="eager">
                 </div>
                 <div class="hero-detail">
@@ -1147,14 +1146,14 @@
       }
       container.innerHTML = list.slice(0, 6).map(anime => {
         const hasVideo = isFirebaseAnimeIndexReady && availableAnimeIds.has(String(anime.id));
-        const badgeHtml = hasVideo
-          ? `<span class="video-available-badge">${VIDEO_BADGE_SVG}</span>`
+        const overlayHtml = hasVideo
+          ? `<div class="video-available-overlay">Available</div>`
           : '';
 
         return `
           <div class="sidebar-item" data-anime-id="${anime.id}" role="button" onclick="openAnimeDetail(${anime.id})">
             <div class="sidebar-img-wrap" style="background-color: ${getColor(anime)};">
-              ${badgeHtml}
+              ${overlayHtml}
               <img src="${anime.coverImage.large}" alt="" loading="lazy">
             </div>
             <div class="sidebar-item-info">
