@@ -902,7 +902,8 @@
     let currentDbListenerRef = null;
     let activeSubscribedAnimeId = '';
     let memberListeners = [];
-    let memberDataLoadToken = 0;
+    let memberRenderTimer = null;
+    let memberMetaToken = 0;
     let adminEmailsSet = new Set();
     let adminCheckToken = 0;
     let preloaderDismissed = false;
@@ -911,7 +912,7 @@
     const memberSnapshot = {
       userNode: null,
       riwayatNode: null,
-      commentsNode: null
+      komentarNode: null
     };
 
     const getEmailPrefix = (email) => String(email || '').trim().toLowerCase().split('@')[0] || 'user';
@@ -927,6 +928,10 @@
     const escapeJsSingle = (str) => String(str || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 
     function detachMemberDataListener() {
+      if (memberRenderTimer) {
+        clearTimeout(memberRenderTimer);
+        memberRenderTimer = null;
+      }
       if (memberListeners.length) {
         memberListeners.forEach(({ ref, eventType, cb }) => {
           try { ref.off(eventType, cb); } catch {}
@@ -935,14 +940,10 @@
       }
       memberSnapshot.userNode = null;
       memberSnapshot.riwayatNode = null;
-      memberSnapshot.commentsNode = null;
+      memberSnapshot.komentarNode = null;
     }
 
-    function clearProfileCache() {
-      memberDataLoadToken++;
-      animeMetaCache.clear();
-      detachMemberDataListener();
-
+    function resetMemberDashboardUI() {
       const mapText = {
         memberUsernameText: 'Pengguna',
         memberHandleText: '@user',
@@ -965,6 +966,13 @@
         const el = document.getElementById(id);
         if (el) el.innerHTML = '';
       });
+    }
+
+    function clearProfileCache() {
+      memberMetaToken++;
+      animeMetaCache.clear();
+      detachMemberDataListener();
+      resetMemberDashboardUI();
     }
 
     function hideInitialPreloader() {
@@ -1102,9 +1110,9 @@
           const epMatch = pathSegments.find(seg => /^ep(s)?[_-]?\d+/i.test(String(seg)));
           const animeId = String(node.animeId || node.mediaId || animeIdMatch || '').trim();
           const episode = String(node.episode ?? node.ep ?? (epMatch ? String(epMatch).replace(/^ep(s)?[_-]?/i, '') : '')).trim();
-          const timestamp = node.timestamp || node.createdAt || node.updatedAt || node.time || 0;
+          const timestamp = node.createdAt || node.timestamp || node.updatedAt || node.time || 0;
           found.push({
-            id: pathSegments.join('/'),
+            id: `${pathSegments.join('/')}::${text}`,
             animeId,
             animeTitle: String(node.animeTitle || node.title || '').trim(),
             episode,
@@ -1133,7 +1141,7 @@
           if (!val || typeof val !== 'object') return;
           const animeId = String(val.animeId || key || '').trim();
           if (!animeId) return;
-          const watchedAt = Number(val.watchedAt || val.updatedAt || val.timestamp || 0);
+          const watchedAt = Number(val.watchedAt || val.updatedAt || val.timestamp || val.createdAt || 0);
           const existing = map.get(animeId);
           if (!existing || watchedAt >= existing.watchedAt) {
             map.set(animeId, {
@@ -1159,7 +1167,7 @@
         if (typeof val === 'object') {
           const animeId = String(val.bintang || val.animeId || key || '').trim();
           if (!animeId) return;
-          const updatedAt = Number(val.updatedAt || val.timestamp || 0);
+          const updatedAt = Number(val.updatedAt || val.timestamp || val.createdAt || 0);
           const existing = map.get(animeId);
           if (!existing || updatedAt >= existing.updatedAt) {
             map.set(animeId, {
@@ -1181,7 +1189,7 @@
     async function resolveAnimeMetaBatch(animeIds) {
       const uniqueIds = Array.from(new Set(animeIds.map(id => parseInt(id, 10)).filter(n => !Number.isNaN(n) && n > 0)));
       const missing = uniqueIds.filter(id => !animeMetaCache.has(id));
-      if (!missing.length) return;
+      if (!missing.length) return false;
 
       try {
         const res = await fetch(ANILIST_API, {
@@ -1192,8 +1200,9 @@
             variables: { ids: missing }
           })
         });
-        if (!res.ok) return;
+        if (!res.ok) return false;
         const json = await res.json();
+        let added = false;
         (json?.data?.Page?.media || []).forEach(m => {
           if (m?.id) {
             animeMetaCache.set(m.id, {
@@ -1202,9 +1211,13 @@
               color: m.coverImage?.color || '#16161d',
               score: m.averageScore ? (m.averageScore / 10).toFixed(1) : ''
             });
+            added = true;
           }
         });
-      } catch {}
+        return added;
+      } catch {
+        return false;
+      }
     }
 
     function memberSkeletonHTML(count = 2) {
@@ -1219,25 +1232,10 @@
       `).join('');
     }
 
-    async function renderMemberDashboardData(user) {
-      const token = ++memberDataLoadToken;
+    function paintMemberLists(user, commentsList, historyList, starsList) {
       const historyListEl = document.getElementById('memberHistoryList');
       const starsListEl = document.getElementById('memberStarsList');
       const commentsListEl = document.getElementById('memberCommentsList');
-
-      const commentsMap = new Map();
-      const { userNode, riwayatNode, commentsNode } = memberSnapshot;
-
-      if (userNode?.comments && typeof userNode.comments === 'object') {
-        collectCommentsFromAnyNode(userNode.comments, user).forEach(c => commentsMap.set(c.id, c));
-      }
-      if (commentsNode && typeof commentsNode === 'object') {
-        collectCommentsFromAnyNode(commentsNode, user).forEach(c => commentsMap.set(c.id, c));
-      }
-
-      const commentsList = Array.from(commentsMap.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-      const historyList = collectHistoryItems(user, userNode, riwayatNode);
-      const starsList = collectStarredItems(user, userNode);
 
       document.getElementById('memberStatComments').innerText = String(commentsList.length);
       document.getElementById('memberStatStars').innerText = String(starsList.length);
@@ -1245,13 +1243,6 @@
       document.getElementById('memberCommentsBadge').innerText = `${commentsList.length} Komentar`;
       document.getElementById('memberStarsBadge').innerText = `${starsList.length} Bintang`;
       document.getElementById('memberHistoryBadge').innerText = `${historyList.length} Riwayat`;
-
-      await resolveAnimeMetaBatch([
-        ...commentsList.map(c => c.animeId),
-        ...historyList.map(h => h.animeId),
-        ...starsList.map(s => s.animeId)
-      ]);
-      if (token !== memberDataLoadToken) return;
 
       if (starsListEl) {
         starsListEl.innerHTML = !starsList.length
@@ -1325,14 +1316,64 @@
       }
     }
 
+    function buildMemberListsFromSnapshot(user) {
+      const commentsMap = new Map();
+      const { userNode, riwayatNode, komentarNode } = memberSnapshot;
+
+      if (userNode?.comments && typeof userNode.comments === 'object') {
+        collectCommentsFromAnyNode(userNode.comments, user).forEach(c => commentsMap.set(c.id, c));
+      }
+      if (komentarNode && typeof komentarNode === 'object') {
+        collectCommentsFromAnyNode(komentarNode, user).forEach(c => commentsMap.set(c.id, c));
+      }
+
+      const commentsList = Array.from(commentsMap.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      const historyList = collectHistoryItems(user, userNode, riwayatNode);
+      const starsList = collectStarredItems(user, userNode);
+      return { commentsList, historyList, starsList };
+    }
+
+    async function flushMemberDashboardRender(user) {
+      if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+      const { commentsList, historyList, starsList } = buildMemberListsFromSnapshot(user);
+
+      // Render langsung agar realtime tidak pernah tertahan
+      paintMemberLists(user, commentsList, historyList, starsList);
+
+      const token = ++memberMetaToken;
+      const hasNewMeta = await resolveAnimeMetaBatch([
+        ...commentsList.map(c => c.animeId),
+        ...historyList.map(h => h.animeId),
+        ...starsList.map(s => s.animeId)
+      ]);
+
+      if (!hasNewMeta || token !== memberMetaToken) return;
+      if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+
+      const latest = buildMemberListsFromSnapshot(user);
+      paintMemberLists(user, latest.commentsList, latest.historyList, latest.starsList);
+    }
+
+    function scheduleMemberDashboardRender(user) {
+      if (memberRenderTimer) clearTimeout(memberRenderTimer);
+      memberRenderTimer = setTimeout(() => {
+        memberRenderTimer = null;
+        flushMemberDashboardRender(user);
+      }, 60);
+    }
+
     function bindMemberRef(path, fieldName, user) {
       const ref = rtdb.ref(path);
       const cb = (snap) => {
         if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
         memberSnapshot[fieldName] = snap.val();
-        renderMemberDashboardData(user);
+        scheduleMemberDashboardRender(user);
       };
-      ref.on('value', cb);
+      ref.on('value', cb, () => {
+        if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+        memberSnapshot[fieldName] = null;
+        scheduleMemberDashboardRender(user);
+      });
       memberListeners.push({ ref, eventType: 'value', cb });
     }
 
@@ -1348,9 +1389,7 @@
         bindMemberRef(`users/${userKey}`, 'userNode', user);
         bindMemberRef(`riwayat/${userKey}`, 'riwayatNode', user);
       }
-      if (user.uid) {
-        bindMemberRef(`userComments/${user.uid}`, 'commentsNode', user);
-      }
+      bindMemberRef('komentar', 'komentarNode', user);
     }
 
     function showToast(message, type = 'success') {
