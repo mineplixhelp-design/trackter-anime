@@ -24,7 +24,9 @@
       --text-muted: #9494a3;
       --primary: #6d4aff;
       --primary-hover: #5b38f0;
+      --primary-lime: #a3e635;
       --active-purple: linear-gradient(135deg, #7c5cff 0%, #5b38f0 100%);
+      --active-lime: linear-gradient(135deg, #a3e635 0%, #84cc16 100%);
       --active-translucent: rgba(124, 92, 255, 0.22);
       --danger: #ef4444;
       --danger-translucent: rgba(239, 68, 68, 0.16);
@@ -371,10 +373,20 @@
       min-width: 0;
     }
 
-    .member-user-card, .member-section-card {
+    .member-user-card {
       background: var(--bg-card);
       border-radius: var(--radius-lg);
       padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .member-section-card {
+      background: transparent;
+      border-radius: var(--radius-lg);
+      padding: 20px 0;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -670,7 +682,8 @@
       .page-container { padding: 14px; }
       .auth-card { max-width: 260px; }
       .google-btn { padding: 9px 14px; font-size: 0.68rem; gap: 7px; }
-      .panel-card, .member-user-card, .member-section-card { padding: 15px 13px; gap: 12px; border-radius: var(--radius-md); }
+      .panel-card, .member-user-card { padding: 15px 13px; gap: 12px; border-radius: var(--radius-md); }
+      .member-section-card { padding: 15px 0; gap: 12px; border-radius: var(--radius-md); }
       .episode-row-card { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 8px; }
       .episode-row-card .ep-number-input { grid-column: 1 / -1; }
       .site-footer { padding: 16px 14px; margin-top: 16px; }
@@ -997,7 +1010,6 @@
     }
 
     function goBackPreviousPage() {
-      clearProfileCache();
       window.history.back();
     }
 
@@ -1334,11 +1346,11 @@
     }
 
     async function flushMemberDashboardRender(user) {
-      if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
-      const { commentsList, historyList, starsList } = buildMemberListsFromSnapshot(user);
+      const currentUser = user || auth.currentUser;
+      if (!currentUser) return;
+      const { commentsList, historyList, starsList } = buildMemberListsFromSnapshot(currentUser);
 
-      // Render langsung agar realtime tidak pernah tertahan
-      paintMemberLists(user, commentsList, historyList, starsList);
+      paintMemberLists(currentUser, commentsList, historyList, starsList);
 
       const token = ++memberMetaToken;
       const hasNewMeta = await resolveAnimeMetaBatch([
@@ -1348,10 +1360,11 @@
       ]);
 
       if (!hasNewMeta || token !== memberMetaToken) return;
-      if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+      const activeUser = auth.currentUser || currentUser;
+      if (!activeUser || activeUser.uid !== currentUser.uid) return;
 
-      const latest = buildMemberListsFromSnapshot(user);
-      paintMemberLists(user, latest.commentsList, latest.historyList, latest.starsList);
+      const latest = buildMemberListsFromSnapshot(activeUser);
+      paintMemberLists(activeUser, latest.commentsList, latest.historyList, latest.starsList);
     }
 
     function scheduleMemberDashboardRender(user) {
@@ -1365,31 +1378,32 @@
     function bindMemberRef(path, fieldName, user) {
       const ref = rtdb.ref(path);
       const cb = (snap) => {
-        if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
         memberSnapshot[fieldName] = snap.val();
-        scheduleMemberDashboardRender(user);
+        scheduleMemberDashboardRender(user || auth.currentUser);
       };
       ref.on('value', cb, () => {
-        if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
         memberSnapshot[fieldName] = null;
-        scheduleMemberDashboardRender(user);
+        scheduleMemberDashboardRender(user || auth.currentUser);
       });
       memberListeners.push({ ref, eventType: 'value', cb });
     }
 
     function subscribeMemberDashboardData(user) {
+      const activeUser = user || auth.currentUser;
+      if (!activeUser) return;
+
       detachMemberDataListener();
       ['memberHistoryList', 'memberStarsList', 'memberCommentsList'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = memberSkeletonHTML(2);
       });
 
-      const userKey = sanitizeUsernameKey(user.email);
+      const userKey = sanitizeUsernameKey(activeUser.email);
       if (userKey) {
-        bindMemberRef(`users/${userKey}`, 'userNode', user);
-        bindMemberRef(`riwayat/${userKey}`, 'riwayatNode', user);
+        bindMemberRef(`users/${userKey}`, 'userNode', activeUser);
+        bindMemberRef(`riwayat/${userKey}`, 'riwayatNode', activeUser);
       }
-      bindMemberRef('komentar', 'komentarNode', user);
+      bindMemberRef('komentar', 'komentarNode', activeUser);
     }
 
     function showToast(message, type = 'success') {
@@ -1645,7 +1659,7 @@
       }
     }
 
-    auth.onAuthStateChanged(async (user) => {
+    async function applyAuthenticatedUserState(user) {
       const authGate = document.getElementById('authGate');
       const loginFormBox = document.getElementById('loginFormBox');
       const nonAdminProfileBox = document.getElementById('nonAdminProfileBox');
@@ -1670,11 +1684,12 @@
       }
 
       const isAdmin = await checkAdminFromDatabase(user.email);
-      if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+      const currentUser = auth.currentUser || user;
+      if (!currentUser || currentUser.uid !== user.uid) return;
 
-      if (user.photoURL) { userAvatar.style.display = 'block'; userAvatar.src = user.photoURL; }
+      if (currentUser.photoURL) { userAvatar.style.display = 'block'; userAvatar.src = currentUser.photoURL; }
       else { userAvatar.style.display = 'none'; }
-      userEmail.innerText = user.displayName || user.email || 'User';
+      userEmail.innerText = currentUser.displayName || currentUser.email || 'User';
       userChip.classList.add('visible');
       signOutBtn.style.display = 'inline-flex';
 
@@ -1684,6 +1699,8 @@
         workspace.classList.add('active');
         setAuthStatus('');
         if (!document.querySelector('#episodesQueue .episode-row-card')) resetFormRows();
+        const activeAnimeId = sanitizeSegmentKey((document.getElementById('animeIdInput')?.value || '').trim());
+        if (activeAnimeId) subscribeExistingEpisodes(activeAnimeId, true);
         hideInitialPreloader();
       } else {
         detachDbListener();
@@ -1692,19 +1709,43 @@
         nonAdminProfileBox.classList.add('active');
         workspace.classList.remove('active');
 
-        const emailPrefix = getEmailPrefix(user.email);
-        document.getElementById('memberUsernameText').innerText = user.displayName || emailPrefix;
+        const emailPrefix = getEmailPrefix(currentUser.email);
+        document.getElementById('memberUsernameText').innerText = currentUser.displayName || emailPrefix;
         document.getElementById('memberHandleText').innerText = `@${emailPrefix}`;
         const memberAvatarImg = document.getElementById('memberAvatarImg');
-        if (user.photoURL) { memberAvatarImg.src = user.photoURL; memberAvatarImg.classList.add('visible'); }
+        if (currentUser.photoURL) { memberAvatarImg.src = currentUser.photoURL; memberAvatarImg.classList.add('visible'); }
         else { memberAvatarImg.classList.remove('visible'); }
 
-        subscribeMemberDashboardData(user);
+        subscribeMemberDashboardData(currentUser);
         hideInitialPreloader();
+      }
+    }
+
+    auth.onAuthStateChanged((user) => {
+      applyAuthenticatedUserState(user);
+    });
+
+    window.addEventListener('pageshow', (event) => {
+      try { rtdb.goOnline(); } catch {}
+      const activeUser = auth.currentUser;
+      if (activeUser) {
+        applyAuthenticatedUserState(activeUser);
+      } else if (event.persisted) {
+        // Paksa Auth SDK mengecek ulang sesi saat kembali dari bfcache
+        auth.updateCurrentUser(null).catch(() => {});
+      }
+      hideInitialPreloader();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        try { rtdb.goOnline(); } catch {}
+        if (auth.currentUser && !document.getElementById('adminWorkspace')?.classList.contains('active')) {
+          subscribeMemberDashboardData(auth.currentUser);
+        }
       }
     });
 
-    window.addEventListener('pagehide', () => { detachDbListener(); clearProfileCache(); });
     window.addEventListener('load', () => setTimeout(hideInitialPreloader, 350));
 
     resetFormRows();
