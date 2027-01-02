@@ -23,12 +23,25 @@
       --bg-card: #22222a;
       --bg-card-hover: #2d2d37;
       --bg-tab-inactive: #24242d;
+      --bg-tab-hover: #30303b;
       --bg-sidebar-card: #1f1f26;
       --bg-sidebar-card-hover: #2a2a34;
+      --bg-search-focus: #2e2e38;
+      --bg-search-panel: rgba(24, 24, 30, 0.94);
+      --bg-nav-hover: rgba(255, 255, 255, 0.08);
+      --bg-close-btn: rgba(255, 255, 255, 0.14);
+      --bg-hero-cover: rgba(0, 0, 0, 0.2);
+      --skeleton-base: #22222a;
+      --skeleton-shine: #30303b;
       --text-primary: #fafafa;
       --text-secondary: #e4e4e7;
       --text-muted: #b4b4bd;
+      --text-placeholder: #b4b4be;
+      --text-on-primary: #ffffff;
+      --text-on-light-hero: #09090b;
+      --text-on-dark-hero: #fafafa;
       --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
       --active-translucent: rgba(139, 92, 246, 0.24);
       --radius-sm: 10px;
       --radius-md: 14px;
@@ -41,6 +54,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      border: none;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       user-select: none;
       -webkit-user-select: none;
@@ -77,13 +91,19 @@
     body::-webkit-scrollbar,
     .search-floating-list::-webkit-scrollbar,
     .tabs::-webkit-scrollbar,
-    .carousel-row::-webkit-scrollbar {
+    .carousel-row::-webkit-scrollbar,
+    .hero-track::-webkit-scrollbar {
       display: none;
     }
 
-    /* Smooth image fade-in ala AniList */
+    /* Smooth image fade-in tanpa garis tepi */
     .smooth-img {
       opacity: 0;
+      border: none;
+      outline: none;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translateZ(0);
       transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       will-change: opacity;
     }
@@ -93,10 +113,10 @@
     }
 
     .skeleton {
-      background: linear-gradient(90deg, #22222a 25%, #30303b 50%, #22222a 75%);
+      background: linear-gradient(90deg, var(--skeleton-base) 25%, var(--skeleton-shine) 50%, var(--skeleton-base) 75%);
       background-size: 200% 100%;
       animation: shimmer 1.4s ease-in-out infinite;
-      border-radius: 8px;
+      border-radius: 6px;
       pointer-events: none;
     }
 
@@ -116,13 +136,13 @@
     }
 
     .nav-container {
-      max-width: 1240px;
+      max-width: 1520px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
       height: 100%;
-      padding: 0 20px;
+      padding: 0 24px;
       gap: 16px;
     }
 
@@ -136,7 +156,7 @@
     .brand {
       font-family: 'Poppins', sans-serif;
       font-weight: 700;
-      font-size: 1.25rem;
+      font-size: 1rem;
       letter-spacing: -0.02em;
       text-transform: lowercase;
       cursor: pointer;
@@ -151,7 +171,7 @@
     .nav-item {
       color: var(--text-secondary);
       font-weight: 500;
-      font-size: 0.88rem;
+      font-size: 0.704rem;
       padding: 6px 14px;
       border-radius: var(--radius-pill);
       transition: background 0.2s, color 0.2s;
@@ -160,11 +180,11 @@
 
     .nav-item:hover {
       color: var(--text-primary);
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--bg-nav-hover);
     }
 
     .nav-item.active {
-      color: #ffffff;
+      color: var(--text-on-primary);
       background: var(--primary);
     }
 
@@ -190,17 +210,17 @@
       border-radius: var(--radius-pill);
       background: var(--bg-tab-inactive);
       color: var(--text-primary);
-      font-size: 0.84rem;
+      font-size: 0.672rem;
       outline: none;
-      transition: background 0.2s;
+      transition: background 0.2s, color 0.2s;
     }
 
     .nav-search input::placeholder {
-      color: #b4b4be;
+      color: var(--text-placeholder);
     }
 
     .nav-search input:focus {
-      background: #2e2e38;
+      background: var(--bg-search-focus);
     }
 
     .nav-search button {
@@ -209,7 +229,7 @@
       top: 50%;
       transform: translateY(-50%);
       border: none;
-      background: none;
+      background: transparent;
       cursor: pointer;
       color: var(--text-secondary);
       display: flex;
@@ -224,7 +244,7 @@
       left: 0;
       width: 280px;
       max-height: 410px;
-      background: rgba(24, 24, 30, 0.92);
+      background: var(--bg-search-panel);
       border-radius: var(--radius-md);
       z-index: 120;
       overflow: hidden;
@@ -245,7 +265,7 @@
     }
 
     .search-floating-title {
-      font-size: 0.78rem;
+      font-size: 0.624rem;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -253,10 +273,10 @@
     }
 
     .search-close-btn {
-      font-size: 0.7rem;
+      font-size: 0.56rem;
       font-weight: 500;
       color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.14);
+      background: var(--bg-close-btn);
       padding: 3px 9px;
       border-radius: var(--radius-pill);
       cursor: pointer;
@@ -300,6 +320,9 @@
       flex-shrink: 0;
       overflow: hidden;
       background: var(--bg-card);
+      border: none;
+      outline: none;
+      transform: translateZ(0);
     }
 
     .search-list-cover {
@@ -318,7 +341,7 @@
     }
 
     .search-list-title {
-      font-size: 0.8rem;
+      font-size: 0.64rem;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -326,7 +349,7 @@
     }
 
     .search-list-sub {
-      font-size: 0.68rem;
+      font-size: 0.544rem;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -337,7 +360,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.68rem;
+      font-size: 0.544rem;
       color: var(--text-secondary);
       margin-top: 2px;
       gap: 6px;
@@ -348,112 +371,115 @@
     }
 
     .hero-wrapper {
-      max-width: 1240px;
+      max-width: 1520px;
       margin: 12px auto 0;
-      padding: 0 20px;
+      padding: 0 24px;
+    }
+
+    .hero-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
     }
 
     .hero {
-      position: relative;
+      min-width: 0;
+      height: 100%;
       background: var(--bg-card);
       border-radius: var(--radius-lg);
-      min-height: 240px;
+      padding: 16px;
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .hero:hover {
+      filter: brightness(1.04);
+    }
+
+    .hero-card-layout {
       display: flex;
-      align-items: center;
-      overflow: hidden;
-      transition: background-color 0.5s ease;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background-size: cover;
-      background-position: center;
-      opacity: 0;
-      transition: opacity 0.6s ease;
-    }
-
-    .hero-bg.loaded {
-      opacity: 0.62;
-    }
-
-    .hero-gradient {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(9, 9, 11, 0.9) 0%, rgba(9, 9, 11, 0.55) 55%, rgba(9, 9, 11, 0.15) 100%);
-    }
-
-    .hero-container {
-      position: relative;
-      z-index: 2;
-      width: 100%;
+      align-items: flex-start;
+      gap: 16px;
+      height: 100%;
       min-width: 0;
-      padding: 24px 32px;
     }
 
-    .hero-detail-transparent {
-      max-width: 580px;
+    .hero-cover-wrap {
+      width: 104px;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      flex-shrink: 0;
+      background: var(--bg-hero-cover);
+      border: none;
+      outline: none;
+      transform: translateZ(0);
+    }
+
+    .hero-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-detail {
+      min-width: 0;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      justify-content: flex-start;
+      gap: 6px;
+    }
+
+    .hero-genre {
+      font-size: 0.544rem;
+      line-height: 1.4;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.78;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .hero-title {
-      font-size: 1.85rem;
+      font-size: 1rem;
       font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.03em;
-      word-break: break-word;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .hero-desc {
-      font-size: 0.86rem;
-      color: var(--text-secondary);
+      font-size: 0.64rem;
+      line-height: 1.45;
+      opacity: 0.9;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 3;
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
 
-    .hero-actions {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-top: 2px;
-    }
-
-    .btn-read-more {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.16);
-      color: var(--text-primary);
-      padding: 8px 18px;
-      border-radius: var(--radius-pill);
-      font-size: 0.82rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-read-more:hover {
-      background: var(--active-translucent);
-    }
-
     .hero-skeleton {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
+      align-items: flex-start;
+      gap: 16px;
       width: 100%;
     }
 
     .main-container {
-      max-width: 1240px;
+      max-width: 1520px;
       margin: 24px auto 0;
-      padding: 0 20px;
+      padding: 0 24px;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 300px;
-      gap: 32px;
+      gap: 28px;
+      align-items: start;
     }
 
     .content-col, .sidebar-col {
@@ -489,7 +515,7 @@
       border: none;
       padding: 8px 15px;
       border-radius: var(--radius-pill);
-      font-size: 0.82rem;
+      font-size: 0.656rem;
       font-weight: 500;
       color: var(--text-secondary);
       cursor: pointer;
@@ -499,23 +525,17 @@
 
     .tab-btn:hover {
       color: var(--text-primary);
-      background: #30303b;
+      background: var(--bg-tab-hover);
     }
 
     .tab-btn.active {
-      color: #ffffff;
+      color: var(--text-on-primary);
       background: var(--primary);
       font-weight: 600;
     }
 
     .scroll-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      flex-shrink: 0;
-      pointer-events: none;
+      display: none;
     }
 
     .carousel-row {
@@ -525,6 +545,7 @@
       padding-bottom: 8px;
       scroll-behavior: smooth;
       scrollbar-width: none;
+      align-items: stretch;
     }
 
     .anime-card {
@@ -550,6 +571,9 @@
       overflow: hidden;
       background: var(--bg-card);
       position: relative;
+      border: none;
+      outline: none;
+      transform: translateZ(0);
     }
 
     .anime-cover {
@@ -568,7 +592,8 @@
     }
 
     .anime-genre {
-      font-size: 0.6rem;
+      font-size: 0.48rem;
+      line-height: 1.35;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -578,7 +603,8 @@
     }
 
     .anime-title {
-      font-size: 0.75rem;
+      font-size: 0.6rem;
+      line-height: 1.35;
       font-weight: 600;
       margin: 2px 0 5px;
       display: -webkit-box;
@@ -591,7 +617,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 0.64rem;
+      font-size: 0.512rem;
+      line-height: 1.3;
       color: var(--text-secondary);
       margin-top: auto;
       gap: 4px;
@@ -630,7 +657,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 0.76rem;
+      font-size: 0.608rem;
       font-weight: 500;
       background: var(--bg-tab-inactive);
       cursor: pointer;
@@ -658,6 +685,7 @@
       background: var(--bg-sidebar-card);
       cursor: pointer;
       transition: background 0.2s;
+      align-items: center;
     }
 
     .sidebar-item:hover {
@@ -672,6 +700,9 @@
       flex-shrink: 0;
       overflow: hidden;
       background: var(--bg-card);
+      border: none;
+      outline: none;
+      transform: translateZ(0);
     }
 
     .sidebar-img-wrap img {
@@ -690,7 +721,8 @@
     }
 
     .sidebar-item-title {
-      font-size: 0.82rem;
+      font-size: 0.656rem;
+      line-height: 1.35;
       font-weight: 600;
       margin-bottom: 2px;
       display: -webkit-box;
@@ -700,7 +732,8 @@
     }
 
     .sidebar-item-sub {
-      font-size: 0.72rem;
+      font-size: 0.576rem;
+      line-height: 1.35;
       color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
@@ -711,7 +744,8 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.72rem;
+      font-size: 0.576rem;
+      line-height: 1.3;
       color: var(--text-secondary);
       font-weight: 500;
       margin-top: 4px;
@@ -721,9 +755,9 @@
       width: 100%;
       background: transparent;
       margin-top: 20px;
-      padding: 18px 20px;
+      padding: 18px 24px;
       text-align: center;
-      font-size: 0.82rem;
+      font-size: 0.656rem;
       color: var(--text-muted);
     }
 
@@ -737,6 +771,38 @@
     }
 
     @media (max-width: 960px) {
+      .hero-track {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        padding-bottom: 4px;
+      }
+
+      .hero {
+        width: 100%;
+        min-width: 100%;
+        flex-shrink: 0;
+        scroll-snap-align: center;
+        padding: 18px;
+      }
+
+      .hero-card-layout {
+        gap: 20px;
+      }
+
+      .hero-cover-wrap {
+        width: 120px;
+      }
+
+      .hero-title {
+        font-size: 1.16rem;
+      }
+
+      .hero-desc {
+        font-size: 0.672rem;
+      }
+
       .main-container {
         grid-template-columns: 1fr;
         gap: 20px;
@@ -757,8 +823,8 @@
         padding: 11px 16px;
         border-radius: var(--radius-pill);
         background: var(--primary);
-        color: #ffffff;
-        font-size: 0.84rem;
+        color: var(--text-on-primary);
+        font-size: 0.672rem;
         font-weight: 600;
         cursor: pointer;
         box-shadow: none;
@@ -766,7 +832,7 @@
       }
 
       .floating-explore-bubble:hover {
-        background: #7c3aed;
+        background: var(--primary-hover);
       }
     }
 
@@ -781,7 +847,7 @@
       }
 
       .brand {
-        font-size: 1.15rem;
+        font-size: 0.92rem;
       }
 
       .nav-search {
@@ -804,25 +870,25 @@
       }
 
       .hero {
-        min-height: 185px;
+        padding: 14px;
         border-radius: var(--radius-md);
       }
 
-      .hero-container {
-        padding: 16px 18px;
+      .hero-card-layout {
+        gap: 14px;
+      }
+
+      .hero-cover-wrap {
+        width: 92px;
       }
 
       .hero-title {
-        font-size: 1.25rem;
+        font-size: 0.92rem;
       }
 
       .hero-desc {
-        font-size: 0.78rem;
+        font-size: 0.608rem;
         -webkit-line-clamp: 2;
-      }
-
-      .scroll-hint {
-        display: none;
       }
 
       .anime-card {
@@ -835,11 +901,11 @@
       }
 
       .anime-title {
-        font-size: 0.7rem;
+        font-size: 0.56rem;
       }
 
       .anime-meta-row {
-        font-size: 0.6rem;
+        font-size: 0.48rem;
       }
     }
   </style>
@@ -887,11 +953,7 @@
   </div>
 
   <div class="hero-wrapper">
-    <section class="hero" id="heroSection">
-      <div class="hero-bg" id="heroBg"></div>
-      <div class="hero-gradient"></div>
-      <div class="hero-container" id="heroContent"></div>
-    </section>
+    <div class="hero-track" id="heroTrack"></div>
   </div>
 
   <div class="main-container">
@@ -961,7 +1023,6 @@
   <script>
     const ANILIST_API = 'https://graphql.anilist.co';
     const STAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>`;
-    const ARROW_RIGHT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>`;
 
     const MEDIA_FIELDS = `
       id
@@ -978,15 +1039,34 @@
     let recentEpisodesData = [];
     let popularData = [];
     let searchDebounceTimer = null;
+    let heroAutoTimer = null;
+
+    function getRootCssVar(name, fallback) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+      return val || fallback;
+    }
 
     const openAnimeDetail = (id) => { window.location.href = `/detail#${id}`; };
     const navigateToExplore = () => { window.location.href = '/explore'; };
 
     const getTitle = (anime) => anime.title?.romaji || anime.title?.english || 'Untitled';
     const getGenre = (anime) => (anime.genres || []).slice(0, 2).join(', ') || 'Anime';
-    const getColor = (anime) => anime.coverImage?.color || '#2a2a34';
+    const getColor = (anime) => anime.coverImage?.color || getRootCssVar('--bg-card', '#22222a');
     const stripHtml = (text) => text ? text.replace(/<[^>]*>?/gm, '') : 'Tidak ada sinopsis tersedia.';
     const formatRating = (score) => `${STAR_SVG} <span>${score ? (score / 10).toFixed(1) : 'N/A'}</span>`;
+
+    function getContrastTextColor(hexColor) {
+      const lightText = getRootCssVar('--text-on-dark-hero', '#fafafa');
+      const darkText = getRootCssVar('--text-on-light-hero', '#09090b');
+      const clean = (hexColor || '').replace('#', '');
+      if (!/^[0-9a-fA-F]{6}$/.test(clean)) return getRootCssVar('--text-primary', lightText);
+      const r = parseInt(clean.slice(0, 2), 16) / 255;
+      const g = parseInt(clean.slice(2, 4), 16) / 255;
+      const b = parseInt(clean.slice(4, 6), 16) / 255;
+      const toLinear = (c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+      const luminance = 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+      return luminance > 0.36 ? darkText : lightText;
+    }
 
     function getStatusLabel(anime) {
       const startYear = anime.startDate?.year || anime.seasonYear || '';
@@ -1013,22 +1093,28 @@
       panel.style.top = `${rect.bottom + 6}px`;
     }
 
-    const heroSkeletonHTML = () => `
-      <div class="hero-detail-transparent hero-skeleton">
-        <div class="skeleton" style="width: 65%; height: 28px;"></div>
-        <div class="skeleton" style="width: 90%; height: 13px;"></div>
-        <div class="skeleton" style="width: 112px; height: 34px; border-radius: 999px; margin-top: 4px;"></div>
+    const heroSkeletonHTML = () => Array(3).fill(`
+      <div class="hero" style="cursor: default;">
+        <div class="hero-skeleton">
+          <div class="hero-cover-wrap skeleton"></div>
+          <div class="hero-detail" style="gap: 6px;">
+            <div class="skeleton" style="width: 34%; height: 12px;"></div>
+            <div class="skeleton" style="width: 72%; height: 19px;"></div>
+            <div class="skeleton" style="width: 95%; height: 15px;"></div>
+            <div class="skeleton" style="width: 88%; height: 15px;"></div>
+            <div class="skeleton" style="width: 65%; height: 15px;"></div>
+          </div>
+        </div>
       </div>
-    `;
+    `).join('');
 
     const cardSkeletonHTML = (count = 8) => Array(count).fill(`
       <div class="anime-card" style="pointer-events:none; cursor:default;">
         <div class="anime-cover-wrap skeleton"></div>
         <div class="anime-info">
-          <div class="skeleton" style="width: 45%; height: 9px; margin-bottom: 5px;"></div>
-          <div class="skeleton" style="width: 90%; height: 12px; margin-bottom: 4px;"></div>
-          <div class="skeleton" style="width: 65%; height: 12px; margin-bottom: 6px;"></div>
-          <div class="skeleton" style="width: 100%; height: 10px;"></div>
+          <div class="skeleton" style="width: 48%; height: 10px;"></div>
+          <div class="skeleton" style="width: 92%; height: 16px; margin: 2px 0 5px;"></div>
+          <div class="skeleton" style="width: 100%; height: 11px; margin-top: auto;"></div>
         </div>
       </div>
     `).join('');
@@ -1036,10 +1122,10 @@
     const sidebarSkeletonHTML = (count = 6) => Array(count).fill(`
       <div class="sidebar-item" style="pointer-events:none; cursor:default;">
         <div class="sidebar-skel-img skeleton"></div>
-        <div class="sidebar-item-info" style="gap:6px;">
-          <div class="skeleton" style="width: 85%; height: 12px;"></div>
-          <div class="skeleton" style="width: 55%; height: 10px;"></div>
-          <div class="skeleton" style="width: 35%; height: 10px;"></div>
+        <div class="sidebar-item-info">
+          <div class="skeleton" style="width: 86%; height: 18px; margin-bottom: 2px;"></div>
+          <div class="skeleton" style="width: 58%; height: 12px;"></div>
+          <div class="skeleton" style="width: 32%; height: 12px; margin-top: 4px;"></div>
         </div>
       </div>
     `).join('');
@@ -1047,16 +1133,16 @@
     const searchListSkeletonHTML = (count = 5) => Array(count).fill(`
       <div class="search-list-card" style="pointer-events:none; cursor:default;">
         <div class="search-list-cover-wrap skeleton"></div>
-        <div class="search-list-info" style="gap:6px;">
-          <div class="skeleton" style="width: 80%; height: 12px;"></div>
-          <div class="skeleton" style="width: 55%; height: 10px;"></div>
-          <div class="skeleton" style="width: 40%; height: 10px;"></div>
+        <div class="search-list-info" style="gap: 4px;">
+          <div class="skeleton" style="width: 82%; height: 14px;"></div>
+          <div class="skeleton" style="width: 56%; height: 12px;"></div>
+          <div class="skeleton" style="width: 92%; height: 12px; margin-top: 2px;"></div>
         </div>
       </div>
     `).join('');
 
     function renderInitialSkeletons() {
-      document.getElementById('heroContent').innerHTML = heroSkeletonHTML();
+      document.getElementById('heroTrack').innerHTML = heroSkeletonHTML();
       document.getElementById('carouselList').innerHTML = cardSkeletonHTML(8);
       document.getElementById('formatCarouselList').innerHTML = cardSkeletonHTML(8);
       document.getElementById('sidebarList').innerHTML = sidebarSkeletonHTML(6);
@@ -1110,51 +1196,65 @@
       `;
     }
 
+    function syncHeroLayout(track, count) {
+      clearInterval(heroAutoTimer);
+      if (!track || window.innerWidth <= 960 || count <= 1) return;
+      track.scrollTo({ left: 0, behavior: 'auto' });
+      let index = 0;
+      heroAutoTimer = setInterval(() => {
+        if (window.innerWidth <= 960) return;
+        index = (index + 1) % count;
+        const target = track.children[index];
+        if (!target) return;
+        const left = target.offsetLeft - (track.clientWidth - target.clientWidth) / 2;
+        track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+      }, 4500);
+    }
+
     async function loadHero() {
-      const heroEl = document.getElementById('heroContent');
-      const heroBg = document.getElementById('heroBg');
-      const heroSection = document.getElementById('heroSection');
-      heroEl.innerHTML = heroSkeletonHTML();
-      heroBg.classList.remove('loaded');
+      const track = document.getElementById('heroTrack');
+      clearInterval(heroAutoTimer);
+      track.innerHTML = heroSkeletonHTML();
       try {
         const data = await fetchAniList(`
           query {
-            Page(perPage: 1) {
+            Page(perPage: 3) {
               media(type: ANIME, sort: TRENDING_DESC) {
                 id
                 title { romaji english }
+                genres
                 description
-                bannerImage
-                coverImage { extraLarge color }
+                coverImage { extraLarge large color }
               }
             }
           }
         `);
-        const anime = data.Page?.media?.[0];
-        if (!anime) return;
+        const items = (data.Page?.media || []).slice(0, 3);
+        if (!items.length) return;
 
-        heroSection.style.backgroundColor = getColor(anime);
-        const bgUrl = anime.bannerImage || anime.coverImage.extraLarge;
-        const preloadImg = new Image();
-        preloadImg.onload = () => {
-          heroBg.style.backgroundImage = `url('${bgUrl}')`;
-          heroBg.classList.add('loaded');
-        };
-        preloadImg.src = bgUrl;
-
-        heroEl.innerHTML = `
-          <div class="hero-detail-transparent">
-            <h1 class="hero-title">${getTitle(anime)}</h1>
-            <p class="hero-desc">${stripHtml(anime.description)}</p>
-            <div class="hero-actions">
-              <div class="btn-read-more" role="button" onclick="openAnimeDetail(${anime.id})">
-                Read more ${ARROW_RIGHT_SVG}
+        track.innerHTML = items.map(anime => {
+          const bg = getColor(anime);
+          const textColor = getContrastTextColor(bg);
+          const coverUrl = anime.coverImage?.extraLarge || anime.coverImage?.large || '';
+          return `
+            <section class="hero" role="button" style="background-color: ${bg}; color: ${textColor};" onclick="openAnimeDetail(${anime.id})">
+              <div class="hero-card-layout">
+                <div class="hero-cover-wrap">
+                  <img class="hero-cover smooth-img" src="${coverUrl}" alt="${getTitle(anime)}" loading="eager" onload="this.classList.add('loaded')">
+                </div>
+                <div class="hero-detail">
+                  <div class="hero-genre">${getGenre(anime)}</div>
+                  <h1 class="hero-title">${getTitle(anime)}</h1>
+                  <p class="hero-desc">${stripHtml(anime.description)}</p>
+                </div>
               </div>
-            </div>
-          </div>
-        `;
+            </section>
+          `;
+        }).join('');
+
+        syncHeroLayout(track, items.length);
       } catch {
-        heroEl.innerHTML = heroSkeletonHTML();
+        track.innerHTML = heroSkeletonHTML();
       }
     }
 
@@ -1258,7 +1358,11 @@
       }
     }
 
-    window.addEventListener('resize', updateSearchPanelPosition);
+    window.addEventListener('resize', () => {
+      updateSearchPanelPosition();
+      const track = document.getElementById('heroTrack');
+      if (track) syncHeroLayout(track, track.children.length);
+    });
     window.addEventListener('scroll', updateSearchPanelPosition);
 
     document.addEventListener('click', (e) => {
