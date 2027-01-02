@@ -19,6 +19,7 @@
       --text-secondary: #e4e4e7;
       --text-muted: #b4b4bd;
       --primary: #8b5cf6;
+      --primary-hover: #7c3aed;
       --active-translucent: rgba(139, 92, 246, 0.24);
       --radius-sm: 10px;
       --radius-md: 14px;
@@ -64,7 +65,6 @@
     }
 
     body::-webkit-scrollbar,
-    .search-floating-list::-webkit-scrollbar,
     .custom-dropdown-menu::-webkit-scrollbar {
       display: none;
     }
@@ -159,187 +159,27 @@
     .nav-right {
       display: flex;
       align-items: center;
-      flex: 1;
-      min-width: 0;
+      flex-shrink: 0;
       justify-content: flex-end;
     }
 
-    .nav-search {
-      flex: 1;
-      min-width: 0;
-      max-width: 280px;
-      position: relative;
-    }
-
-    .nav-search input {
-      width: 100%;
-      padding: 9px 36px 9px 14px;
-      border: none;
-      border-radius: var(--radius-pill);
-      background: var(--bg-tab-inactive);
-      color: var(--text-primary);
-      font-size: 0.672rem;
-      outline: none;
-      transition: background 0.2s;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-
-    .nav-search input::-webkit-search-cancel-button,
-    .nav-search input::-webkit-search-decoration,
-    .nav-search input::-webkit-search-results-button,
-    .nav-search input::-webkit-search-results-decoration {
-      -webkit-appearance: none;
-      appearance: none;
-      display: none;
-    }
-
-    .nav-search input::placeholder {
-      color: #b4b4be;
-    }
-
-    .nav-search input:focus {
-      background: #2e2e38;
-    }
-
-    .nav-search button {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: none;
-      cursor: pointer;
-      color: var(--text-secondary);
-      display: flex;
+    .nav-profile-bar {
+      display: inline-flex;
       align-items: center;
-      padding: 4px;
-    }
-
-    .search-floating-panel {
-      display: none;
-      position: fixed;
-      top: 58px;
-      left: 0;
-      width: 280px;
-      max-height: 410px;
-      background: rgba(24, 24, 30, 0.92);
-      border-radius: var(--radius-md);
-      z-index: 120;
-      overflow: hidden;
-      flex-direction: column;
-    }
-
-    .search-floating-panel.open {
-      display: flex;
-    }
-
-    .search-floating-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 12px;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .search-floating-title {
-      font-size: 0.624rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .search-close-btn {
-      font-size: 0.56rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.14);
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .search-close-btn:hover {
-      background: var(--active-translucent);
-      color: var(--text-primary);
-    }
-
-    .search-floating-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding: 0 10px 10px;
-      overflow-y: auto;
-      scrollbar-width: none;
-    }
-
-    .search-list-card {
-      display: flex;
-      gap: 10px;
-      padding: 7px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card);
-      cursor: pointer;
-      transition: background 0.2s;
-      align-items: center;
-    }
-
-    .search-list-card:hover {
-      background: var(--bg-card-hover);
-    }
-
-    .search-list-cover-wrap {
-      width: 42px;
-      height: 56px;
-      border-radius: 7px;
-      flex-shrink: 0;
-      overflow: hidden;
-      background: var(--bg-card);
-    }
-
-    .search-list-cover {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .search-list-info {
-      min-width: 0;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .search-list-title {
-      font-size: 0.64rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .search-list-sub {
-      font-size: 0.544rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .search-list-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.544rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
       gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.656rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-profile-bar:hover {
+      background: var(--primary-hover);
     }
 
     .explore-wrapper {
@@ -353,7 +193,7 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       background: var(--bg-base);
-      padding: 12px 0 16px;
+      padding: 12px 0 10px;
     }
 
     .custom-dropdown {
@@ -485,6 +325,66 @@
       flex-shrink: 0;
     }
 
+    .explore-search-row {
+      padding: 0 0 16px;
+      width: 100%;
+    }
+
+    .explore-search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .explore-search-box input {
+      width: 100%;
+      padding: 10px 40px 10px 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.672rem;
+      outline: none;
+      transition: background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .explore-search-box input::-webkit-search-cancel-button,
+    .explore-search-box input::-webkit-search-decoration,
+    .explore-search-box input::-webkit-search-results-button,
+    .explore-search-box input::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
+    }
+
+    .explore-search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .explore-search-box input:focus {
+      background: var(--bg-card-hover);
+    }
+
+    .explore-search-box button {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      padding: 4px;
+      transition: color 0.2s;
+    }
+
+    .explore-search-box button:hover {
+      color: var(--text-primary);
+    }
+
     .explore-grid {
       display: grid;
       grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -518,6 +418,23 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .video-available-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(139, 92, 246, 0.92);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      pointer-events: none;
     }
 
     .anime-info {
@@ -702,13 +619,9 @@
         font-size: 0.92rem;
       }
 
-      .nav-search {
-        max-width: 210px;
-      }
-
-      .search-floating-panel {
-        top: 56px;
-        max-height: 350px;
+      .nav-profile-bar {
+        padding: 6px 12px;
+        font-size: 0.6rem;
       }
 
       .explore-wrapper {
@@ -717,7 +630,16 @@
 
       .filter-bar {
         gap: 8px;
-        padding: 10px 0 14px;
+        padding: 10px 0 8px;
+      }
+
+      .explore-search-row {
+        padding: 0 0 14px;
+      }
+
+      .explore-search-box input {
+        padding: 9px 36px 9px 12px;
+        font-size: 0.624rem;
       }
 
       .custom-dropdown-trigger {
@@ -749,6 +671,13 @@
       .explore-grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
+      }
+
+      .video-available-badge {
+        top: 5px;
+        left: 5px;
+        padding: 2px 5px;
+        font-size: 0.42rem;
       }
 
       .anime-info {
@@ -783,26 +712,16 @@
       </div>
 
       <div class="nav-right">
-        <div class="nav-search" id="navSearchBox">
-          <input type="search" id="searchInput" placeholder="Search anime..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleSearchInput()" onfocus="updateSearchPanelPosition()" onkeydown="if(event.key==='Enter') searchAnime()">
-          <button onclick="searchAnime()" aria-label="Cari">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-          </button>
+        <div class="nav-profile-bar" role="button" aria-label="Profile" onclick="navigateToDashboard()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>profile</span>
         </div>
       </div>
     </div>
   </header>
-
-  <div class="search-floating-panel" id="searchFloatingPanel">
-    <div class="search-floating-header">
-      <div class="search-floating-title" id="searchFloatingTitle">Search results</div>
-      <div class="search-close-btn" role="button" onclick="closeSearchResults()">Close</div>
-    </div>
-    <div class="search-floating-list" id="searchFloatingList"></div>
-  </div>
 
   <main class="explore-wrapper">
     <div class="filter-bar" id="filterBar">
@@ -867,6 +786,28 @@
       </div>
     </div>
 
+    <div class="explore-search-row">
+      <div class="explore-search-box" id="exploreSearchBox">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search anime sesuai filter aktif..."
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+          oninput="handleSearchInput()"
+          onkeydown="if(event.key==='Enter') triggerFilteredSearch()"
+        >
+        <button onclick="triggerFilteredSearch()" aria-label="Cari">
+          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
     <div class="explore-grid" id="exploreGrid"></div>
 
     <div class="pagination-bar" id="paginationBar"></div>
@@ -876,7 +817,25 @@
     copyright 2k26 : support : <a href="mailto:mineplixhelp@gmail.com">mineplixhelp@gmail.com</a>
   </footer>
 
+  <!-- Firebase Realtime Database (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCdZkTVOW_TrOiKtsYwojUI5GHHVh_ZMwk",
+      authDomain: "mineplix-3d91c.firebaseapp.com",
+      databaseURL: "https://mineplix-3d91c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mineplix-3d91c",
+      storageBucket: "mineplix-3d91c.firebasestorage.app",
+      messagingSenderId: "932702850146",
+      appId: "1:932702850146:web:0933bde133e94b4254953b",
+      measurementId: "G-VTMMJV3HY7"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const rtdb = firebase.database();
+
     const ANILIST_API = 'https://graphql.anilist.co';
     const PER_PAGE = 24;
     const MULTI_SELECT_TYPES = new Set(['genre', 'format']);
@@ -891,6 +850,7 @@
     };
 
     const STAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>`;
+    const VIDEO_BADGE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
     const EDIT_PAGE_SVG = `<svg class="page-jump-icon" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
 
     const CARD_FIELDS = `
@@ -908,6 +868,9 @@
     let currentPage = 1;
     let lastPage = 1;
     let searchDebounceTimer = null;
+    let listRenderToken = 0;
+    const availableAnimeIds = new Set();
+    let isFirebaseAnimeIndexReady = false;
 
     const filtersState = {
       genre: [],
@@ -937,11 +900,64 @@
 
     const openAnimeDetail = (id) => { window.location.href = `/detail#${id}`; };
     const navigateToHome = () => { window.location.href = '/'; };
+    const navigateToDashboard = () => { window.location.href = '/dashboard'; };
 
     const getTitle = (anime) => anime.title?.romaji || anime.title?.english || 'Untitled';
     const getGenre = (anime) => (anime.genres || []).slice(0, 2).join(', ') || 'Anime';
     const getColor = (anime) => anime.coverImage?.color || '#2a2a34';
     const formatRating = (score) => `${STAR_SVG} <span>${score ? (score / 10).toFixed(1) : 'N/A'}</span>`;
+
+    function hasEpisodeEntry(rawEntry) {
+      if (!rawEntry) return false;
+      if (Array.isArray(rawEntry)) {
+        return rawEntry.some(item => item != null && item !== false);
+      }
+      if (typeof rawEntry === 'object') {
+        return Object.values(rawEntry).some(item => item != null && item !== false);
+      }
+      return Boolean(rawEntry);
+    }
+
+    function syncAvailableAnimeIndex(rawAnimeRoot) {
+      availableAnimeIds.clear();
+      if (rawAnimeRoot && typeof rawAnimeRoot === 'object') {
+        Object.entries(rawAnimeRoot).forEach(([animeId, epData]) => {
+          if (hasEpisodeEntry(epData)) {
+            availableAnimeIds.add(String(animeId).trim());
+          }
+        });
+      }
+      isFirebaseAnimeIndexReady = true;
+      updateVideoBadgesOnDom();
+    }
+
+    function updateVideoBadgesOnDom() {
+      document.querySelectorAll('.anime-card[data-anime-id]').forEach(card => {
+        const animeId = String(card.getAttribute('data-anime-id') || '').trim();
+        const coverWrap = card.querySelector('.anime-cover-wrap');
+        if (!coverWrap || !animeId) return;
+
+        const existingBadge = coverWrap.querySelector('.video-available-badge');
+        const hasVideo = availableAnimeIds.has(animeId);
+
+        if (hasVideo && !existingBadge) {
+          const badge = document.createElement('span');
+          badge.className = 'video-available-badge';
+          badge.innerHTML = `${VIDEO_BADGE_SVG}`;
+          coverWrap.appendChild(badge);
+        } else if (!hasVideo && existingBadge) {
+          existingBadge.remove();
+        }
+      });
+    }
+
+    function subscribeRealtimeAnimeEpisodes() {
+      rtdb.ref('anime').on('value', (snap) => {
+        syncAvailableAnimeIndex(snap.val());
+      }, () => {
+        isFirebaseAnimeIndexReady = true;
+      });
+    }
 
     function getStatusLabel(anime) {
       const startYear = anime.startDate?.year || anime.seasonYear || '';
@@ -1068,22 +1084,11 @@
       filtersState.format = [];
       filtersState.sort = 'POPULARITY_DESC';
       filtersState.status = '';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
       renderDropdownMenus();
       currentPage = 1;
       loadExploreList(1);
-    }
-
-    function updateSearchPanelPosition() {
-      const panel = document.getElementById('searchFloatingPanel');
-      const searchBox = document.getElementById('navSearchBox');
-      if (!panel || !searchBox) return;
-      const rect = searchBox.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const width = Math.min(Math.max(rect.width, 220), vw - 24);
-      const left = Math.min(Math.max(rect.left, 12), vw - width - 12);
-      panel.style.width = `${width}px`;
-      panel.style.left = `${left}px`;
-      panel.style.top = `${rect.bottom + 6}px`;
     }
 
     const gridSkeletonHTML = (count = PER_PAGE) => Array(count).fill(`
@@ -1093,17 +1098,6 @@
           <div class="skeleton" style="width: 48%; height: 8px;"></div>
           <div class="skeleton" style="width: 92%; height: 15px; margin: 2px 0 4px;"></div>
           <div class="skeleton" style="width: 100%; height: 9px; margin-top: auto;"></div>
-        </div>
-      </div>
-    `).join('');
-
-    const searchListSkeletonHTML = (count = 5) => Array(count).fill(`
-      <div class="search-list-card" style="pointer-events:none; cursor:default;">
-        <div class="search-list-cover-wrap skeleton"></div>
-        <div class="search-list-info" style="gap:4px;">
-          <div class="skeleton" style="width: 82%; height: 12px;"></div>
-          <div class="skeleton" style="width: 56%; height: 10px;"></div>
-          <div class="skeleton" style="width: 92%; height: 10px; margin-top: 2px;"></div>
         </div>
       </div>
     `).join('');
@@ -1121,33 +1115,21 @@
     }
 
     function createAnimeCard(anime) {
+      const hasVideo = isFirebaseAnimeIndexReady && availableAnimeIds.has(String(anime.id));
+      const badgeHtml = hasVideo
+        ? `<span class="video-available-badge">${VIDEO_BADGE_SVG}</span>`
+        : '';
+
       return `
-        <div class="anime-card" role="button" onclick="openAnimeDetail(${anime.id})">
+        <div class="anime-card" data-anime-id="${anime.id}" role="button" onclick="openAnimeDetail(${anime.id})">
           <div class="anime-cover-wrap" style="background-color: ${getColor(anime)};">
+            ${badgeHtml}
             <img class="anime-cover smooth-img" src="${anime.coverImage.large}" alt="${getTitle(anime)}" loading="lazy" onload="this.classList.add('loaded')">
           </div>
           <div class="anime-info">
             <div class="anime-genre">${getGenre(anime)}</div>
             <div class="anime-title">${getTitle(anime)}</div>
             <div class="anime-meta-row">
-              <div class="anime-rating">${formatRating(anime.averageScore)}</div>
-              <span class="anime-status-label">${getStatusLabel(anime)}</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function createSearchListCard(anime) {
-      return `
-        <div class="search-list-card" role="button" onclick="openAnimeDetail(${anime.id})">
-          <div class="search-list-cover-wrap" style="background-color: ${getColor(anime)};">
-            <img class="search-list-cover smooth-img" src="${anime.coverImage.large}" alt="${getTitle(anime)}" loading="lazy" onload="this.classList.add('loaded')">
-          </div>
-          <div class="search-list-info">
-            <div class="search-list-title">${getTitle(anime)}</div>
-            <div class="search-list-sub">${getGenre(anime)}</div>
-            <div class="search-list-meta">
               <div class="anime-rating">${formatRating(anime.averageScore)}</div>
               <span class="anime-status-label">${getStatusLabel(anime)}</span>
             </div>
@@ -1197,11 +1179,21 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function getActiveSearchQuery() {
+      const el = document.getElementById('searchInput');
+      return el ? el.value.trim() : '';
+    }
+
     async function loadExploreList(page = 1) {
+      const token = ++listRenderToken;
       const grid = document.getElementById('exploreGrid');
       grid.innerHTML = gridSkeletonHTML(PER_PAGE);
 
+      const searchQuery = getActiveSearchQuery();
       const args = ['type: ANIME', `sort: ${filtersState.sort || 'POPULARITY_DESC'}`];
+      if (searchQuery) {
+        args.push(`search: ${JSON.stringify(searchQuery)}`);
+      }
       if (filtersState.genre?.length) {
         args.push(`genre_in: [${filtersState.genre.map(g => `"${g}"`).join(', ')}]`);
       }
@@ -1222,66 +1214,43 @@
           }
         `, { page, perPage: PER_PAGE });
 
+        if (token !== listRenderToken) return;
+
         const list = (data.Page?.media || []).slice(0, PER_PAGE);
         currentPage = data.Page?.pageInfo?.currentPage || page;
         lastPage = Math.min(data.Page?.pageInfo?.lastPage || 1, 100);
 
         grid.innerHTML = list.length ? list.map(createAnimeCard).join('') : gridSkeletonHTML(PER_PAGE);
+        updateVideoBadgesOnDom();
         renderPagination(currentPage, lastPage);
       } catch {
+        if (token !== listRenderToken) return;
         grid.innerHTML = gridSkeletonHTML(PER_PAGE);
         document.getElementById('paginationBar').innerHTML = '';
       }
     }
 
-    function closeSearchResults() {
-      document.getElementById('searchFloatingPanel').classList.remove('open');
-      document.getElementById('searchFloatingList').innerHTML = '';
-    }
-
     function handleSearchInput() {
-      const q = document.getElementById('searchInput').value.trim();
       clearTimeout(searchDebounceTimer);
-      if (!q) return closeSearchResults();
-      searchDebounceTimer = setTimeout(searchAnime, 250);
+      searchDebounceTimer = setTimeout(() => {
+        currentPage = 1;
+        loadExploreList(1);
+      }, 280);
     }
 
-    async function searchAnime() {
-      const q = document.getElementById('searchInput').value.trim();
-      if (!q) return closeSearchResults();
-      updateSearchPanelPosition();
-      const panel = document.getElementById('searchFloatingPanel');
-      const listEl = document.getElementById('searchFloatingList');
-      document.getElementById('searchFloatingTitle').innerText = `Search: "${q}"`;
-      panel.classList.add('open');
-      listEl.innerHTML = searchListSkeletonHTML(5);
-
-      try {
-        const data = await fetchAniList(
-          `query ($search: String) { Page(perPage: 12) { media(type: ANIME, search: $search, sort: POPULARITY_DESC) { ${CARD_FIELDS} } } }`,
-          { search: q }
-        );
-        const results = data.Page?.media || [];
-        listEl.innerHTML = results.length ? results.map(createSearchListCard).join('') : searchListSkeletonHTML(5);
-      } catch {
-        listEl.innerHTML = searchListSkeletonHTML(5);
-      }
+    function triggerFilteredSearch() {
+      clearTimeout(searchDebounceTimer);
+      currentPage = 1;
+      loadExploreList(1);
     }
-
-    window.addEventListener('resize', updateSearchPanelPosition);
-    window.addEventListener('scroll', updateSearchPanelPosition);
 
     document.addEventListener('click', (e) => {
-      const panel = document.getElementById('searchFloatingPanel');
-      const searchBox = document.getElementById('navSearchBox');
-      if (panel?.classList.contains('open') && !panel.contains(e.target) && !searchBox?.contains(e.target)) {
-        closeSearchResults();
-      }
       if (!e.target.closest('.custom-dropdown')) {
         document.querySelectorAll('.custom-dropdown.open').forEach(d => d.classList.remove('open'));
       }
     });
 
+    subscribeRealtimeAnimeEpisodes();
     renderDropdownMenus();
     loadFilterOptionsFromGraphQL();
     loadExploreList(1);
