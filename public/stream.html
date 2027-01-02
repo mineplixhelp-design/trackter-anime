@@ -13,6 +13,7 @@
   <style>
     :root {
       --bg-base: #131720;
+      --bg-top-black: #000000;
       --bg-footer: #181d28;
       --bg-card: #1e2432;
       --bg-card-hover: #272f40;
@@ -68,6 +69,7 @@
     }
 
     body {
+      position: relative;
       width: 100%;
       max-width: 100vw;
       min-height: 100dvh;
@@ -77,6 +79,26 @@
       background-color: var(--bg-base);
       color: var(--text-primary);
       scrollbar-width: none;
+    }
+
+    /* Gradasi halus dari hitam pekat di atas ke warna body normal */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: calc(var(--nav-height) + 16px + min(72dvh, 56.25vw) + 130px);
+      background: linear-gradient(
+        180deg,
+        #000000 0%,
+        #000000 68%,
+        rgba(0, 0, 0, 0.72) 81%,
+        rgba(19, 23, 32, 0.35) 92%,
+        rgba(19, 23, 32, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 0;
     }
 
     body::-webkit-scrollbar,
@@ -106,7 +128,7 @@
     }
 
     .navbar {
-      background-color: var(--bg-base);
+      background-color: var(--bg-top-black);
       position: fixed;
       top: 0;
       left: 0;
@@ -126,7 +148,7 @@
       padding: 0 24px;
       gap: 16px;
       width: 100%;
-      background-color: var(--bg-base);
+      background-color: var(--bg-top-black);
       position: relative;
     }
 
@@ -451,6 +473,8 @@
     }
 
     .stream-container {
+      position: relative;
+      z-index: 1;
       max-width: 1520px;
       margin: 0 auto;
       padding: 16px 24px 0;
@@ -877,29 +901,31 @@
       flex-shrink: 0;
       border-radius: 50%;
       border: none;
-      background: var(--bg-card);
-      color: var(--text-secondary);
+      background: transparent;
+      color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      transition: color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
     }
 
     .star-fav-btn:hover:not(:disabled) {
-      background: var(--active-translucent);
-      color: var(--text-on-primary);
-      transform: scale(1.05);
+      background: transparent;
+      color: #ffffff;
+      transform: scale(1.08);
     }
 
-    .star-fav-btn.starred {
-      background: var(--active-gradient);
-      color: var(--text-on-primary);
+    .star-fav-btn.starred,
+    .star-fav-btn.starred:hover:not(:disabled) {
+      background: transparent;
+      color: #ffffff;
     }
 
     .star-fav-btn.not-loaded {
       color: var(--text-secondary);
-      background: var(--bg-card);
+      background: transparent;
+      opacity: 0.65;
       cursor: default;
     }
 
@@ -1154,6 +1180,8 @@
     }
 
     .site-footer {
+      position: relative;
+      z-index: 1;
       width: 100%;
       margin-top: 22px;
       padding: 18px 24px;
@@ -1180,6 +1208,9 @@
     @media (max-width: 600px) {
       :root {
         --nav-height: 58px;
+      }
+      body::before {
+        height: calc(var(--nav-height) + 12px + min(72dvh, 56.25vw) + 115px);
       }
       .nav-container {
         height: var(--nav-height);
@@ -1360,7 +1391,7 @@
     const HOLD_TRIGGER_MS = 420;
 
     const STAR_OUTLINE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
-    const STAR_FILLED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    const STAR_FILLED_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
     const ALERT_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>`;
     const NOTHING_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" y1="15" x2="16" y2="15"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>`;
     const PLAY_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
