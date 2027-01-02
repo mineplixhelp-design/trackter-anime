@@ -26,17 +26,13 @@
       --bg-tab-hover: #30303b;
       --bg-sidebar-card: #1f1f26;
       --bg-sidebar-card-hover: #2a2a34;
-      --bg-search-focus: #2e2e38;
-      --bg-search-panel: rgba(24, 24, 30, 0.94);
       --bg-nav-hover: rgba(255, 255, 255, 0.08);
-      --bg-close-btn: rgba(255, 255, 255, 0.14);
       --bg-hero-cover: rgba(0, 0, 0, 0.2);
       --skeleton-base: #22222a;
       --skeleton-shine: #30303b;
       --text-primary: #fafafa;
       --text-secondary: #e4e4e7;
       --text-muted: #b4b4bd;
-      --text-placeholder: #b4b4be;
       --text-on-primary: #ffffff;
       --text-on-light-hero: #09090b;
       --text-on-dark-hero: #fafafa;
@@ -59,11 +55,6 @@
       user-select: none;
       -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
-    }
-
-    input {
-      user-select: text;
-      -webkit-user-select: text;
     }
 
     html {
@@ -89,27 +80,10 @@
     }
 
     body::-webkit-scrollbar,
-    .search-floating-list::-webkit-scrollbar,
     .tabs::-webkit-scrollbar,
     .carousel-row::-webkit-scrollbar,
     .hero-track::-webkit-scrollbar {
       display: none;
-    }
-
-    /* Smooth image fade-in tanpa garis tepi */
-    .smooth-img {
-      opacity: 0;
-      border: none;
-      outline: none;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
-      transform: translateZ(0);
-      transition: opacity 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      will-change: opacity;
-    }
-
-    .smooth-img.loaded {
-      opacity: 1;
     }
 
     .skeleton {
@@ -191,190 +165,44 @@
     .nav-right {
       display: flex;
       align-items: center;
-      flex: 1;
-      min-width: 0;
+      flex-shrink: 0;
       justify-content: flex-end;
     }
 
-    .nav-search {
-      flex: 1;
-      min-width: 0;
-      max-width: 280px;
-      position: relative;
-    }
-
-    .nav-search input {
-      width: 100%;
-      padding: 9px 36px 9px 14px;
-      border: none;
-      border-radius: var(--radius-pill);
-      background: var(--bg-tab-inactive);
-      color: var(--text-primary);
-      font-size: 0.672rem;
-      outline: none;
-      transition: background 0.2s, color 0.2s;
-      -webkit-appearance: none;
-      appearance: none;
-    }
-
-    .nav-search input::-webkit-search-cancel-button,
-    .nav-search input::-webkit-search-decoration,
-    .nav-search input::-webkit-search-results-button,
-    .nav-search input::-webkit-search-results-decoration {
-      -webkit-appearance: none;
-      appearance: none;
-      display: none;
-    }
-
-    .nav-search input::placeholder {
-      color: var(--text-placeholder);
-    }
-
-    .nav-search input:focus {
-      background: var(--bg-search-focus);
-    }
-
-    .nav-search button {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      color: var(--text-secondary);
-      display: flex;
+    .nav-profile-bar {
+      display: inline-flex;
       align-items: center;
-      padding: 4px;
-    }
-
-    .search-floating-panel {
-      display: none;
-      position: fixed;
-      top: 58px;
-      left: 0;
-      width: 280px;
-      max-height: 410px;
-      background: var(--bg-search-panel);
-      border-radius: var(--radius-md);
-      z-index: 120;
-      overflow: hidden;
-      flex-direction: column;
-    }
-
-    .search-floating-panel.open {
-      display: flex;
-    }
-
-    .search-floating-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 12px;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .search-floating-title {
-      font-size: 0.624rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .search-close-btn {
-      font-size: 0.56rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--bg-close-btn);
-      padding: 3px 9px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .search-close-btn:hover {
-      background: var(--active-translucent);
-      color: var(--text-primary);
-    }
-
-    .search-floating-list {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding: 0 10px 10px;
-      overflow-y: auto;
-      scrollbar-width: none;
-    }
-
-    .search-list-card {
-      display: flex;
-      gap: 10px;
-      padding: 7px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-card);
-      cursor: pointer;
-      transition: background 0.2s;
-      align-items: center;
-    }
-
-    .search-list-card:hover {
-      background: var(--bg-card-hover);
-    }
-
-    .search-list-cover-wrap {
-      width: 42px;
-      height: 56px;
-      border-radius: 7px;
-      flex-shrink: 0;
-      overflow: hidden;
-      background: var(--bg-card);
-      border: none;
-      outline: none;
-      transform: translateZ(0);
-    }
-
-    .search-list-cover {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .search-list-info {
-      min-width: 0;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .search-list-title {
-      font-size: 0.64rem;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .search-list-sub {
-      font-size: 0.544rem;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .search-list-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.544rem;
-      color: var(--text-secondary);
-      margin-top: 2px;
       gap: 6px;
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--primary);
+      color: var(--text-on-primary);
+      font-size: 0.656rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+
+    .nav-profile-bar:hover {
+      background: var(--primary-hover);
+    }
+
+    .video-available-badge {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      background: rgba(139, 92, 246, 0.92);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      pointer-events: none;
     }
 
     .floating-explore-bubble {
@@ -417,15 +245,13 @@
     }
 
     .hero-cover-wrap {
+      position: relative;
       width: 104px;
       aspect-ratio: 3 / 4;
       border-radius: var(--radius-md);
       overflow: hidden;
       flex-shrink: 0;
       background: var(--bg-hero-cover);
-      border: none;
-      outline: none;
-      transform: translateZ(0);
     }
 
     .hero-cover {
@@ -582,9 +408,6 @@
       overflow: hidden;
       background: var(--bg-card);
       position: relative;
-      border: none;
-      outline: none;
-      transform: translateZ(0);
     }
 
     .anime-cover {
@@ -705,15 +528,13 @@
 
     .sidebar-img-wrap,
     .sidebar-skel-img {
+      position: relative;
       width: 48px;
       height: 64px;
       border-radius: 8px;
       flex-shrink: 0;
       overflow: hidden;
       background: var(--bg-card);
-      border: none;
-      outline: none;
-      transform: translateZ(0);
     }
 
     .sidebar-img-wrap img {
@@ -861,13 +682,9 @@
         font-size: 0.92rem;
       }
 
-      .nav-search {
-        max-width: 210px;
-      }
-
-      .search-floating-panel {
-        top: 56px;
-        max-height: 350px;
+      .nav-profile-bar {
+        padding: 6px 12px;
+        font-size: 0.6rem;
       }
 
       .hero-wrapper,
@@ -907,6 +724,13 @@
         min-width: 102px;
       }
 
+      .video-available-badge {
+        top: 5px;
+        left: 5px;
+        padding: 2px 5px;
+        font-size: 0.42rem;
+      }
+
       .anime-info {
         padding: 6px 7px 8px;
       }
@@ -934,26 +758,16 @@
       </div>
 
       <div class="nav-right">
-        <div class="nav-search" id="navSearchBox">
-          <input type="search" id="searchInput" placeholder="Search anime..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleSearchInput()" onfocus="updateSearchPanelPosition()" onkeydown="if(event.key==='Enter') searchAnime()">
-          <button onclick="searchAnime()" aria-label="Cari">
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"/>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-            </svg>
-          </button>
+        <div class="nav-profile-bar" role="button" aria-label="Profile" onclick="navigateToDashboard()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span>profile</span>
         </div>
       </div>
     </div>
   </header>
-
-  <div class="search-floating-panel" id="searchFloatingPanel">
-    <div class="search-floating-header">
-      <div class="search-floating-title" id="searchFloatingTitle">Search results</div>
-      <div class="search-close-btn" role="button" onclick="closeSearchResults()">Close</div>
-    </div>
-    <div class="search-floating-list" id="searchFloatingList"></div>
-  </div>
 
   <div class="floating-explore-bubble" role="button" aria-label="Explore" onclick="navigateToExplore()">
     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1031,9 +845,28 @@
     copyright 2k26 : support : <a href="mailto:mineplixhelp@gmail.com">mineplixhelp@gmail.com</a>
   </footer>
 
+  <!-- Firebase Realtime Database (Compat) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
   <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCdZkTVOW_TrOiKtsYwojUI5GHHVh_ZMwk",
+      authDomain: "mineplix-3d91c.firebaseapp.com",
+      databaseURL: "https://mineplix-3d91c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "mineplix-3d91c",
+      storageBucket: "mineplix-3d91c.firebasestorage.app",
+      messagingSenderId: "932702850146",
+      appId: "1:932702850146:web:0933bde133e94b4254953b",
+      measurementId: "G-VTMMJV3HY7"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const rtdb = firebase.database();
+
     const ANILIST_API = 'https://graphql.anilist.co';
     const STAR_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L14.8 8.6L22 9.3L16.5 14L18.2 21L12 17.3L5.8 21L7.5 14L2 9.3L9.2 8.6L12 2Z"/></svg>`;
+    const VIDEO_BADGE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
 
     const MEDIA_FIELDS = `
       id
@@ -1049,8 +882,9 @@
 
     let recentEpisodesData = [];
     let popularData = [];
-    let searchDebounceTimer = null;
     let heroAutoTimer = null;
+    const availableAnimeIds = new Set();
+    let isFirebaseAnimeIndexReady = false;
 
     function getRootCssVar(name, fallback) {
       const val = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -1059,6 +893,7 @@
 
     const openAnimeDetail = (id) => { window.location.href = `/detail#${id}`; };
     const navigateToExplore = () => { window.location.href = '/explore'; };
+    const navigateToDashboard = () => { window.location.href = '/dashboard'; };
 
     const getTitle = (anime) => anime.title?.romaji || anime.title?.english || 'Untitled';
     const getGenre = (anime) => (anime.genres || []).slice(0, 2).join(', ') || 'Anime';
@@ -1066,17 +901,56 @@
     const stripHtml = (text) => text ? text.replace(/<[^>]*>?/gm, '') : 'Tidak ada sinopsis tersedia.';
     const formatRating = (score) => `${STAR_SVG} <span>${score ? (score / 10).toFixed(1) : 'N/A'}</span>`;
 
-    function getContrastTextColor(hexColor) {
-      const lightText = getRootCssVar('--text-on-dark-hero', '#fafafa');
-      const darkText = getRootCssVar('--text-on-light-hero', '#09090b');
-      const clean = (hexColor || '').replace('#', '');
-      if (!/^[0-9a-fA-F]{6}$/.test(clean)) return getRootCssVar('--text-primary', lightText);
-      const r = parseInt(clean.slice(0, 2), 16) / 255;
-      const g = parseInt(clean.slice(2, 4), 16) / 255;
-      const b = parseInt(clean.slice(4, 6), 16) / 255;
-      const toLinear = (c) => (c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
-      const luminance = 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
-      return luminance > 0.36 ? darkText : lightText;
+    function hasEpisodeEntry(rawEntry) {
+      if (!rawEntry) return false;
+      if (Array.isArray(rawEntry)) {
+        return rawEntry.some(item => item != null && item !== false);
+      }
+      if (typeof rawEntry === 'object') {
+        return Object.values(rawEntry).some(item => item != null && item !== false);
+      }
+      return Boolean(rawEntry);
+    }
+
+    function syncAvailableAnimeIndex(rawAnimeRoot) {
+      availableAnimeIds.clear();
+      if (rawAnimeRoot && typeof rawAnimeRoot === 'object') {
+        Object.entries(rawAnimeRoot).forEach(([animeId, epData]) => {
+          if (hasEpisodeEntry(epData)) {
+            availableAnimeIds.add(String(animeId).trim());
+          }
+        });
+      }
+      isFirebaseAnimeIndexReady = true;
+      updateVideoBadgesOnDom();
+    }
+
+    function updateVideoBadgesOnDom() {
+      document.querySelectorAll('[data-anime-id]').forEach(card => {
+        const animeId = String(card.getAttribute('data-anime-id') || '').trim();
+        const coverWrap = card.querySelector('.hero-cover-wrap, .anime-cover-wrap, .sidebar-img-wrap');
+        if (!coverWrap || !animeId) return;
+
+        const existingBadge = coverWrap.querySelector('.video-available-badge');
+        const hasVideo = availableAnimeIds.has(animeId);
+
+        if (hasVideo && !existingBadge) {
+          const badge = document.createElement('span');
+          badge.className = 'video-available-badge';
+          badge.innerHTML = `${VIDEO_BADGE_SVG}`;
+          coverWrap.appendChild(badge);
+        } else if (!hasVideo && existingBadge) {
+          existingBadge.remove();
+        }
+      });
+    }
+
+    function subscribeRealtimeAnimeEpisodes() {
+      rtdb.ref('anime').on('value', (snap) => {
+        syncAvailableAnimeIndex(snap.val());
+      }, () => {
+        isFirebaseAnimeIndexReady = true;
+      });
     }
 
     function getStatusLabel(anime) {
@@ -1089,19 +963,6 @@
         return startYear ? `Coming ${startYear}` : 'Coming';
       }
       return endYear ? `End ${endYear}` : 'End';
-    }
-
-    function updateSearchPanelPosition() {
-      const panel = document.getElementById('searchFloatingPanel');
-      const searchBox = document.getElementById('navSearchBox');
-      if (!panel || !searchBox) return;
-      const rect = searchBox.getBoundingClientRect();
-      const vw = window.innerWidth;
-      const width = Math.min(Math.max(rect.width, 220), vw - 24);
-      const left = Math.min(Math.max(rect.left, 12), vw - width - 12);
-      panel.style.width = `${width}px`;
-      panel.style.left = `${left}px`;
-      panel.style.top = `${rect.bottom + 6}px`;
     }
 
     const heroSkeletonHTML = () => Array(3).fill(`
@@ -1141,17 +1002,6 @@
       </div>
     `).join('');
 
-    const searchListSkeletonHTML = (count = 5) => Array(count).fill(`
-      <div class="search-list-card" style="pointer-events:none; cursor:default;">
-        <div class="search-list-cover-wrap skeleton"></div>
-        <div class="search-list-info" style="gap: 4px;">
-          <div class="skeleton" style="width: 82%; height: 14px;"></div>
-          <div class="skeleton" style="width: 56%; height: 12px;"></div>
-          <div class="skeleton" style="width: 92%; height: 12px; margin-top: 2px;"></div>
-        </div>
-      </div>
-    `).join('');
-
     function renderInitialSkeletons() {
       document.getElementById('heroTrack').innerHTML = heroSkeletonHTML();
       document.getElementById('carouselList').innerHTML = cardSkeletonHTML(8);
@@ -1172,33 +1022,21 @@
     }
 
     function createAnimeCard(anime) {
+      const hasVideo = isFirebaseAnimeIndexReady && availableAnimeIds.has(String(anime.id));
+      const badgeHtml = hasVideo
+        ? `<span class="video-available-badge">${VIDEO_BADGE_SVG}</span>`
+        : '';
+
       return `
-        <div class="anime-card" role="button" onclick="openAnimeDetail(${anime.id})">
+        <div class="anime-card" data-anime-id="${anime.id}" role="button" onclick="openAnimeDetail(${anime.id})">
           <div class="anime-cover-wrap" style="background-color: ${getColor(anime)};">
-            <img class="anime-cover smooth-img" src="${anime.coverImage.large}" alt="${getTitle(anime)}" loading="lazy" onload="this.classList.add('loaded')">
+            ${badgeHtml}
+            <img class="anime-cover" src="${anime.coverImage.large}" alt="${getTitle(anime)}" loading="lazy">
           </div>
           <div class="anime-info">
             <div class="anime-genre">${getGenre(anime)}</div>
             <div class="anime-title">${getTitle(anime)}</div>
             <div class="anime-meta-row">
-              <div class="anime-rating">${formatRating(anime.averageScore)}</div>
-              <span class="anime-status-label">${getStatusLabel(anime)}</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function createSearchListCard(anime) {
-      return `
-        <div class="search-list-card" role="button" onclick="openAnimeDetail(${anime.id})">
-          <div class="search-list-cover-wrap" style="background-color: ${getColor(anime)};">
-            <img class="search-list-cover smooth-img" src="${anime.coverImage.large}" alt="${getTitle(anime)}" loading="lazy" onload="this.classList.add('loaded')">
-          </div>
-          <div class="search-list-info">
-            <div class="search-list-title">${getTitle(anime)}</div>
-            <div class="search-list-sub">${getGenre(anime)}</div>
-            <div class="search-list-meta">
               <div class="anime-rating">${formatRating(anime.averageScore)}</div>
               <span class="anime-status-label">${getStatusLabel(anime)}</span>
             </div>
@@ -1245,13 +1083,19 @@
 
         track.innerHTML = items.map(anime => {
           const bg = getColor(anime);
-          const textColor = getContrastTextColor(bg);
+          const textColor = getRootCssVar('--text-on-dark-hero', '#fafafa');
           const coverUrl = anime.coverImage?.extraLarge || anime.coverImage?.large || '';
+          const hasVideo = isFirebaseAnimeIndexReady && availableAnimeIds.has(String(anime.id));
+          const badgeHtml = hasVideo
+            ? `<span class="video-available-badge">${VIDEO_BADGE_SVG}</span>`
+            : '';
+
           return `
-            <section class="hero" role="button" style="background-color: ${bg}; color: ${textColor};" onclick="openAnimeDetail(${anime.id})">
+            <section class="hero" data-anime-id="${anime.id}" role="button" style="background-color: ${bg}; color: ${textColor};" onclick="openAnimeDetail(${anime.id})">
               <div class="hero-card-layout">
                 <div class="hero-cover-wrap">
-                  <img class="hero-cover smooth-img" src="${coverUrl}" alt="${getTitle(anime)}" loading="eager" onload="this.classList.add('loaded')">
+                  ${badgeHtml}
+                  <img class="hero-cover" src="${coverUrl}" alt="${getTitle(anime)}" loading="eager">
                 </div>
                 <div class="hero-detail">
                   <div class="hero-genre">${getGenre(anime)}</div>
@@ -1263,6 +1107,7 @@
           `;
         }).join('');
 
+        updateVideoBadgesOnDom();
         syncHeroLayout(track, items.length);
       } catch {
         track.innerHTML = heroSkeletonHTML();
@@ -1276,6 +1121,7 @@
         const data = await fetchAniList(`query { Page(perPage: 12) { media(${filterArgs}) { ${MEDIA_FIELDS} } } }`);
         const list = data.Page?.media || [];
         carousel.innerHTML = list.length ? list.map(createAnimeCard).join('') : cardSkeletonHTML(8);
+        updateVideoBadgesOnDom();
       } catch {
         carousel.innerHTML = cardSkeletonHTML(8);
       }
@@ -1299,18 +1145,27 @@
         container.innerHTML = sidebarSkeletonHTML(6);
         return;
       }
-      container.innerHTML = list.slice(0, 6).map(anime => `
-        <div class="sidebar-item" role="button" onclick="openAnimeDetail(${anime.id})">
-          <div class="sidebar-img-wrap" style="background-color: ${getColor(anime)};">
-            <img class="smooth-img" src="${anime.coverImage.large}" alt="" loading="lazy" onload="this.classList.add('loaded')">
+      container.innerHTML = list.slice(0, 6).map(anime => {
+        const hasVideo = isFirebaseAnimeIndexReady && availableAnimeIds.has(String(anime.id));
+        const badgeHtml = hasVideo
+          ? `<span class="video-available-badge">${VIDEO_BADGE_SVG}</span>`
+          : '';
+
+        return `
+          <div class="sidebar-item" data-anime-id="${anime.id}" role="button" onclick="openAnimeDetail(${anime.id})">
+            <div class="sidebar-img-wrap" style="background-color: ${getColor(anime)};">
+              ${badgeHtml}
+              <img src="${anime.coverImage.large}" alt="" loading="lazy">
+            </div>
+            <div class="sidebar-item-info">
+              <div class="sidebar-item-title">${getTitle(anime)}</div>
+              <div class="sidebar-item-sub">${getGenre(anime)}</div>
+              <div class="sidebar-item-score">${formatRating(anime.averageScore)}</div>
+            </div>
           </div>
-          <div class="sidebar-item-info">
-            <div class="sidebar-item-title">${getTitle(anime)}</div>
-            <div class="sidebar-item-sub">${getGenre(anime)}</div>
-            <div class="sidebar-item-score">${formatRating(anime.averageScore)}</div>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
+      updateVideoBadgesOnDom();
     }
 
     async function loadSidebars() {
@@ -1335,53 +1190,9 @@
       renderSidebar(mode === 'recent' ? recentEpisodesData : popularData);
     }
 
-    function closeSearchResults() {
-      document.getElementById('searchFloatingPanel').classList.remove('open');
-      document.getElementById('searchFloatingList').innerHTML = '';
-    }
-
-    function handleSearchInput() {
-      const q = document.getElementById('searchInput').value.trim();
-      clearTimeout(searchDebounceTimer);
-      if (!q) return closeSearchResults();
-      searchDebounceTimer = setTimeout(searchAnime, 250);
-    }
-
-    async function searchAnime() {
-      const q = document.getElementById('searchInput').value.trim();
-      if (!q) return closeSearchResults();
-      updateSearchPanelPosition();
-      const panel = document.getElementById('searchFloatingPanel');
-      const listEl = document.getElementById('searchFloatingList');
-      document.getElementById('searchFloatingTitle').innerText = `Search: "${q}"`;
-      panel.classList.add('open');
-      listEl.innerHTML = searchListSkeletonHTML(5);
-
-      try {
-        const data = await fetchAniList(
-          `query ($search: String) { Page(perPage: 12) { media(type: ANIME, search: $search, sort: POPULARITY_DESC) { ${MEDIA_FIELDS} } } }`,
-          { search: q }
-        );
-        const results = data.Page?.media || [];
-        listEl.innerHTML = results.length ? results.map(createSearchListCard).join('') : searchListSkeletonHTML(5);
-      } catch {
-        listEl.innerHTML = searchListSkeletonHTML(5);
-      }
-    }
-
     window.addEventListener('resize', () => {
-      updateSearchPanelPosition();
       const track = document.getElementById('heroTrack');
       if (track) syncHeroLayout(track, track.children.length);
-    });
-    window.addEventListener('scroll', updateSearchPanelPosition);
-
-    document.addEventListener('click', (e) => {
-      const panel = document.getElementById('searchFloatingPanel');
-      const searchBox = document.getElementById('navSearchBox');
-      if (panel?.classList.contains('open') && !panel.contains(e.target) && !searchBox?.contains(e.target)) {
-        closeSearchResults();
-      }
     });
 
     function bindTabGroup(selector, onSelect) {
@@ -1405,6 +1216,7 @@
       loadSidebars();
     }
 
+    subscribeRealtimeAnimeEpisodes();
     loadHome();
   </script>
 </body>
