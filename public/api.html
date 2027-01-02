@@ -26,6 +26,7 @@
       --success-translucent: rgba(34, 197, 94, 0.16);
       --radius-sm: 10px;
       --radius-md: 14px;
+      --radius-lg: 20px;
       --radius-pill: 999px;
       --nav-height: 64px;
     }
@@ -64,7 +65,8 @@
     }
 
     body::-webkit-scrollbar,
-    .search-floating-list::-webkit-scrollbar {
+    .search-floating-list::-webkit-scrollbar,
+    .member-comments-list::-webkit-scrollbar {
       display: none;
     }
 
@@ -192,6 +194,17 @@
       font-size: 0.672rem;
       outline: none;
       transition: background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .nav-search input::-webkit-search-cancel-button,
+    .nav-search input::-webkit-search-decoration,
+    .nav-search input::-webkit-search-results-button,
+    .nav-search input::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
     }
 
     .nav-search input::placeholder {
@@ -454,7 +467,7 @@
       overflow-x: hidden;
     }
 
-    /* Auth Gate & Non-Admin Profile */
+    /* Auth Gate & Member Profile Dashboard */
     .auth-gate {
       min-height: calc(100dvh - var(--nav-height) - 90px);
       display: none;
@@ -468,6 +481,13 @@
       display: flex;
     }
 
+    .auth-gate.profile-mode {
+      align-items: flex-start;
+      justify-content: flex-start;
+      min-height: auto;
+      padding: 4px 0 8px;
+    }
+
     .auth-card {
       width: 100%;
       max-width: 420px;
@@ -479,6 +499,14 @@
       gap: 14px;
       text-align: center;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .auth-gate.profile-mode .auth-card {
+      max-width: 100%;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      box-shadow: none;
     }
 
     .auth-icon-wrap {
@@ -532,50 +560,143 @@
       word-break: break-word;
     }
 
-    /* Non-Admin Profile View */
+    /* Expressive Modern Member Profile Dashboard */
     .profile-view {
       display: none;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
       width: 100%;
+      min-width: 0;
     }
 
     .profile-view.active {
       display: flex;
     }
 
-    .profile-header-box {
+    .member-dashboard-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+      width: 100%;
+      min-width: 0;
+    }
+
+    .member-identity-card {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 88% 12%, rgba(139, 92, 246, 0.28), transparent 52%),
+        linear-gradient(160deg, #252530 0%, #1b1b22 100%);
+      border-radius: var(--radius-lg);
+      padding: 20px;
       display: flex;
       flex-direction: column;
+      gap: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .member-badge-row {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      padding: 14px;
-      border-radius: var(--radius-sm);
-      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .member-role-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--active-translucent);
+      color: #e9d5ff;
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .profile-header-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .profile-avatar-ring {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      padding: 2px;
+      background: linear-gradient(135deg, var(--primary), #38bdf8);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .profile-avatar-lg {
-      width: 58px;
-      height: 58px;
+      width: 100%;
+      height: 100%;
       border-radius: 50%;
       object-fit: cover;
       background: var(--bg-tab-inactive);
+      display: block;
+    }
+
+    .profile-identity-meta {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
     }
 
     .profile-name {
-      font-size: 0.9rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--text-primary);
-      max-width: 100%;
+      letter-spacing: -0.015em;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .profile-email-text {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-muted);
-      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .member-stat-tile {
+      background: rgba(9, 9, 11, 0.36);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .member-stat-value {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .member-stat-label {
+      font-size: 0.62rem;
+      color: var(--text-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -591,25 +712,29 @@
     .profile-bar-btn {
       width: 100%;
       padding: 10px 14px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius-pill);
       border: none;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: background 0.2s, color 0.2s;
+      transition: background 0.2s, color 0.2s, transform 0.12s;
+    }
+
+    .profile-bar-btn:active {
+      transform: scale(0.98);
     }
 
     .profile-bar-back {
-      background: var(--bg-tab-inactive);
-      color: var(--text-primary);
+      background: var(--primary);
+      color: #ffffff;
     }
 
     .profile-bar-back:hover {
-      background: #40404f;
+      background: var(--primary-hover);
     }
 
     .profile-bar-logout {
@@ -620,6 +745,131 @@
     .profile-bar-logout:hover {
       background: rgba(239, 68, 68, 0.28);
       color: #ffffff;
+    }
+
+    /* Member Comments Panel */
+    .member-comments-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      min-width: 0;
+    }
+
+    .member-comments-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .member-comments-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .member-count-pill {
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      background: var(--active-translucent);
+      color: #e9d5ff;
+      font-size: 0.64rem;
+      font-weight: 600;
+    }
+
+    .member-comments-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 520px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      width: 100%;
+    }
+
+    .member-comment-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .member-comment-item:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+
+    .member-comment-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .member-comment-anime-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .member-comment-anime {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #e9d5ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .member-comment-ep {
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      font-size: 0.6rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .member-comment-time {
+      font-size: 0.6rem;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .member-comment-body {
+      font-size: 0.74rem;
+      line-height: 1.55;
+      color: var(--text-primary);
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .member-empty-comments {
+      padding: 36px 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--text-muted);
+      font-size: 0.74rem;
     }
 
     /* Admin Dashboard */
@@ -929,11 +1179,15 @@
       .nav-links {
         display: none;
       }
-      .admin-grid {
+      .admin-grid,
+      .member-dashboard-grid {
         grid-template-columns: 1fr;
       }
       .existing-list {
         max-height: 240px;
+      }
+      .member-comments-list {
+        max-height: 420px;
       }
     }
 
@@ -966,10 +1220,12 @@
       .page-container {
         padding: 14px;
       }
-      .panel-card {
-        padding: 14px 12px;
+      .panel-card,
+      .member-identity-card,
+      .member-comments-card {
+        padding: 15px 13px;
         gap: 12px;
-        border-radius: var(--radius-sm);
+        border-radius: var(--radius-md);
       }
       .episode-row-card {
         grid-template-columns: minmax(0, 1fr) auto;
@@ -1003,7 +1259,7 @@
 
       <div class="nav-right">
         <div class="nav-search" id="navSearchBox">
-          <input type="text" id="searchInput" placeholder="Search anime..." oninput="handleSearchInput()" onfocus="updateSearchPanelPosition()" onkeydown="if(event.key==='Enter') searchAnime()">
+          <input type="search" id="searchInput" placeholder="Search anime..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleSearchInput()" onfocus="updateSearchPanelPosition()" onkeydown="if(event.key==='Enter') searchAnime()">
           <button onclick="searchAnime()" title="Cari">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/>
@@ -1030,7 +1286,7 @@
   </div>
 
   <main class="page-container">
-    <!-- Auth Gate & Non-Admin Profile -->
+    <!-- Auth Gate & Member Profile Dashboard -->
     <section class="auth-gate active" id="authGate">
       <div class="auth-card">
         <!-- Login Form -->
@@ -1056,29 +1312,71 @@
           <div class="auth-status" id="authStatus"></div>
         </div>
 
-        <!-- Non-Admin Profile Box -->
+        <!-- Member Profile Dashboard -->
         <div class="profile-view" id="nonAdminProfileBox">
-          <div class="profile-header-box">
-            <img class="profile-avatar-lg" id="profileAvatarLg" src="" alt="Profile" onerror="this.style.display='none'">
-            <div class="profile-name" id="profileDisplayName">Pengguna</div>
-            <div class="profile-email-text" id="profileEmailText"></div>
-          </div>
+          <div class="member-dashboard-grid">
+            <div class="member-identity-card">
+              <div class="member-badge-row">
+                <span class="member-role-pill">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                  </svg>
+                  <span>Member Dashboard</span>
+                </span>
+              </div>
 
-          <div class="profile-actions-bar">
-            <button class="profile-bar-btn profile-bar-back" type="button" onclick="goBackPreviousPage()">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="15 18 9 12 15 6"/>
-              </svg>
-              <span>Kembali ke Halaman Sebelumnya</span>
-            </button>
-            <button class="profile-bar-btn profile-bar-logout" type="button" onclick="signOutGoogle()">
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
-                <polyline points="16 17 21 12 16 7"/>
-                <line x1="21" y1="12" x2="9" y2="12"/>
-              </svg>
-              <span>Logout Akun</span>
-            </button>
+              <div class="profile-header-box">
+                <div class="profile-avatar-ring">
+                  <img class="profile-avatar-lg" id="profileAvatarLg" src="" alt="Profile" onerror="this.style.display='none'">
+                </div>
+                <div class="profile-identity-meta">
+                  <div class="profile-name" id="profileDisplayName">Pengguna</div>
+                  <div class="profile-email-text" id="profileEmailText"></div>
+                </div>
+              </div>
+
+              <div class="member-stats-strip">
+                <div class="member-stat-tile">
+                  <span class="member-stat-value" id="memberStatComments">0</span>
+                  <span class="member-stat-label">Total Komentar</span>
+                </div>
+                <div class="member-stat-tile">
+                  <span class="member-stat-value" id="memberStatAnime">0</span>
+                  <span class="member-stat-label">Anime Dikomentari</span>
+                </div>
+              </div>
+
+              <div class="profile-actions-bar">
+                <button class="profile-bar-btn profile-bar-back" type="button" onclick="goBackPreviousPage()">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 18 9 12 15 6"/>
+                  </svg>
+                  <span>Kembali</span>
+                </button>
+                <button class="profile-bar-btn profile-bar-logout" type="button" onclick="signOutGoogle()">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                  </svg>
+                  <span>Logout</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="member-comments-card">
+              <div class="member-comments-header">
+                <h2 class="member-comments-title">
+                  <span>Komentar Saya</span>
+                </h2>
+                <span class="member-count-pill" id="memberCommentsBadge">0 Komentar</span>
+              </div>
+
+              <div class="member-comments-list" id="memberCommentsList">
+                <div class="member-empty-comments">Memuat komentar...</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1184,9 +1482,12 @@
     let previewRequestToken = 0;
     let currentDbListenerRef = null;
     let activeSubscribedAnimeId = '';
+    let memberCommentsListenerRef = null;
+    let memberCommentsLoadToken = 0;
     let adminEmailsSet = new Set();
     let adminCheckToken = 0;
     let searchDebounceTimer = null;
+    const animeTitleCache = new Map();
 
     function navigateToHome() {
       window.location.href = '/';
@@ -1199,6 +1500,15 @@
     function openAnimeDetail(id) {
       if (!id) return;
       window.location.href = `/detail#${id}`;
+    }
+
+    function openAnimeStreamTarget(animeId, episode) {
+      if (!animeId) return;
+      if (episode !== undefined && episode !== null && String(episode).trim() !== '') {
+        window.location.href = `/stream#${encodeURIComponent(animeId)}=eps${encodeURIComponent(String(episode).trim())}`;
+      } else {
+        window.location.href = `/detail#${encodeURIComponent(animeId)}`;
+      }
     }
 
     function goBackPreviousPage() {
@@ -1413,6 +1723,7 @@
 
     async function signOutGoogle() {
       detachDbListener();
+      detachMemberCommentsListener();
       await auth.signOut();
     }
 
@@ -1422,6 +1733,217 @@
         currentDbListenerRef = null;
       }
       activeSubscribedAnimeId = '';
+    }
+
+    function detachMemberCommentsListener() {
+      if (memberCommentsListenerRef) {
+        memberCommentsListenerRef.off();
+        memberCommentsListenerRef = null;
+      }
+    }
+
+    function formatCommentTime(ts) {
+      if (!ts) return '';
+      const num = typeof ts === 'number' ? ts : Date.parse(String(ts));
+      if (!num || Number.isNaN(num)) return String(ts);
+      try {
+        return new Date(num).toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric'
+        });
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function extractCommentText(obj) {
+      if (!obj || typeof obj !== 'object') return typeof obj === 'string' ? obj : '';
+      return String(
+        obj.text ??
+        obj.comment ??
+        obj.message ??
+        obj.content ??
+        obj.body ??
+        ''
+      ).trim();
+    }
+
+    function matchesUserComment(obj, user) {
+      if (!obj || typeof obj !== 'object' || !user) return false;
+      const uid = String(user.uid || '').trim();
+      const email = String(user.email || '').toLowerCase().trim();
+      const objUid = String(obj.uid || obj.userId || obj.authorId || '').trim();
+      const objEmail = String(obj.email || obj.userEmail || obj.authorEmail || '').toLowerCase().trim();
+      return (uid && objUid === uid) || (email && objEmail === email);
+    }
+
+    function collectCommentsFromAnyNode(rootVal, user) {
+      const found = [];
+      if (!rootVal || typeof rootVal !== 'object') return found;
+
+      function walk(node, pathSegments) {
+        if (!node || typeof node !== 'object') return;
+
+        const text = extractCommentText(node);
+        const hasCommentShape = Boolean(text) && (
+          'text' in node || 'comment' in node || 'message' in node || 'content' in node || 'body' in node
+        );
+
+        if (hasCommentShape && matchesUserComment(node, user)) {
+          const animeIdMatch = pathSegments.find(seg => /^\d+$/.test(String(seg)));
+          const epMatch = pathSegments.find(seg => /^ep(s)?[_-]?\d+/i.test(String(seg)));
+          const animeId = String(node.animeId || node.mediaId || animeIdMatch || '').trim();
+          const episode = String(
+            node.episode ??
+            node.ep ??
+            (epMatch ? String(epMatch).replace(/^ep(s)?[_-]?/i, '') : '')
+          ).trim();
+          const timestamp = node.timestamp || node.createdAt || node.updatedAt || node.time || 0;
+
+          found.push({
+            id: pathSegments.join('/'),
+            animeId,
+            animeTitle: String(node.animeTitle || node.title || '').trim(),
+            episode,
+            text,
+            timestamp: typeof timestamp === 'number' ? timestamp : (Date.parse(String(timestamp)) || 0)
+          });
+          return;
+        }
+
+        Object.entries(node).forEach(([key, child]) => {
+          if (child && typeof child === 'object') {
+            walk(child, [...pathSegments, key]);
+          }
+        });
+      }
+
+      walk(rootVal, []);
+      return found;
+    }
+
+    async function resolveAnimeTitlesBatch(animeIds) {
+      const uniqueIds = Array.from(new Set(
+        animeIds.map(id => parseInt(id, 10)).filter(n => !Number.isNaN(n) && n > 0)
+      ));
+      const missing = uniqueIds.filter(id => !animeTitleCache.has(id));
+      if (!missing.length) return;
+
+      try {
+        const res = await fetch(ANILIST_API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            query: `
+              query ($ids: [Int]) {
+                Page(perPage: 50) {
+                  media(id_in: $ids, type: ANIME) {
+                    id
+                    title { romaji english }
+                  }
+                }
+              }
+            `,
+            variables: { ids: missing }
+          })
+        });
+        if (!res.ok) return;
+        const json = await res.json();
+        const mediaList = json?.data?.Page?.media || [];
+        mediaList.forEach(m => {
+          const name = m?.title?.romaji || m?.title?.english;
+          if (m && m.id && name) {
+            animeTitleCache.set(m.id, name);
+          }
+        });
+      } catch (e) {}
+    }
+
+    async function renderMemberComments(rawRootVal, user) {
+      const token = ++memberCommentsLoadToken;
+      const listEl = document.getElementById('memberCommentsList');
+      const statCommentsEl = document.getElementById('memberStatComments');
+      const statAnimeEl = document.getElementById('memberStatAnime');
+      const badgeEl = document.getElementById('memberCommentsBadge');
+      if (!listEl) return;
+
+      const userUid = String(user?.uid || '').trim();
+      const commentsMap = new Map();
+
+      if (rawRootVal && typeof rawRootVal === 'object') {
+        if (userUid && rawRootVal.userComments && typeof rawRootVal.userComments === 'object' && rawRootVal.userComments[userUid]) {
+          collectCommentsFromAnyNode(rawRootVal.userComments[userUid], user).forEach(c => commentsMap.set(c.id, c));
+        }
+        if (userUid && rawRootVal.users && typeof rawRootVal.users === 'object' && rawRootVal.users[userUid]?.comments) {
+          collectCommentsFromAnyNode(rawRootVal.users[userUid].comments, user).forEach(c => commentsMap.set(c.id, c));
+        }
+        if (rawRootVal.comments && typeof rawRootVal.comments === 'object') {
+          collectCommentsFromAnyNode(rawRootVal.comments, user).forEach(c => commentsMap.set(c.id, c));
+        }
+        collectCommentsFromAnyNode(rawRootVal, user).forEach(c => commentsMap.set(c.id, c));
+      }
+
+      const list = Array.from(commentsMap.values()).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      const uniqueAnimeCount = new Set(list.map(c => c.animeId).filter(Boolean)).size;
+
+      if (statCommentsEl) statCommentsEl.innerText = String(list.length);
+      if (statAnimeEl) statAnimeEl.innerText = String(uniqueAnimeCount);
+      if (badgeEl) badgeEl.innerText = `${list.length} Komentar`;
+
+      if (!list.length) {
+        listEl.innerHTML = `
+          <div class="member-empty-comments">
+            <span>Belum ada komentar yang tercatat di akun ini.</span>
+          </div>
+        `;
+        return;
+      }
+
+      await resolveAnimeTitlesBatch(list.map(c => c.animeId));
+      if (token !== memberCommentsLoadToken) return;
+
+      listEl.innerHTML = list.map(item => {
+        const parsedId = parseInt(item.animeId, 10);
+        const cachedTitle = (!Number.isNaN(parsedId) && animeTitleCache.get(parsedId)) || '';
+        const animeLabel = item.animeTitle || cachedTitle || (item.animeId ? `Anime #${item.animeId}` : 'Anime');
+        const epBadge = item.episode ? `<span class="member-comment-ep">Ep ${escapeHtmlAttr(item.episode)}</span>` : '';
+        const timeStr = formatCommentTime(item.timestamp);
+        const safeAnimeId = String(item.animeId || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const safeEp = String(item.episode || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+
+        return `
+          <div class="member-comment-item" role="button" onclick="openAnimeStreamTarget('${safeAnimeId}', '${safeEp}')">
+            <div class="member-comment-top">
+              <div class="member-comment-anime-row">
+                <span class="member-comment-anime">${escapeHtmlAttr(animeLabel)}</span>
+                ${epBadge}
+              </div>
+              ${timeStr ? `<span class="member-comment-time">${escapeHtmlAttr(timeStr)}</span>` : ''}
+            </div>
+            <div class="member-comment-body">${escapeHtmlAttr(item.text)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function subscribeMemberComments(user) {
+      detachMemberCommentsListener();
+      const listEl = document.getElementById('memberCommentsList');
+      if (listEl) {
+        listEl.innerHTML = '<div class="member-empty-comments">Memuat komentar...</div>';
+      }
+
+      const ref = rtdb.ref();
+      memberCommentsListenerRef = ref;
+      ref.on('value', (snap) => {
+        if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+        renderMemberComments(snap.val(), user);
+      }, () => {
+        if (listEl) {
+          listEl.innerHTML = '<div class="member-empty-comments">Belum ada komentar yang tercatat di akun ini.</div>';
+        }
+      });
     }
 
     function showToast(message, type = 'success') {
@@ -1815,7 +2337,9 @@
 
       if (!user) {
         detachDbListener();
+        detachMemberCommentsListener();
         authGate.classList.add('active');
+        authGate.classList.remove('profile-mode');
         loginFormBox.style.display = 'flex';
         nonAdminProfileBox.classList.remove('active');
         workspace.classList.remove('active');
@@ -1828,7 +2352,9 @@
       if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
 
       if (isAdmin) {
+        detachMemberCommentsListener();
         authGate.classList.remove('active');
+        authGate.classList.remove('profile-mode');
         workspace.classList.add('active');
         userChip.classList.add('visible');
         if (user.photoURL) {
@@ -1847,6 +2373,7 @@
       } else {
         detachDbListener();
         authGate.classList.add('active');
+        authGate.classList.add('profile-mode');
         loginFormBox.style.display = 'none';
         nonAdminProfileBox.classList.add('active');
         workspace.classList.remove('active');
@@ -1861,6 +2388,8 @@
         }
         profileDisplayName.innerText = user.displayName || 'Akun Google';
         profileEmailText.innerText = user.email || '';
+
+        subscribeMemberComments(user);
       }
     });
 
