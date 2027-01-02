@@ -224,6 +224,17 @@
       font-size: 0.672rem;
       outline: none;
       transition: background 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .nav-search input::-webkit-search-cancel-button,
+    .nav-search input::-webkit-search-decoration,
+    .nav-search input::-webkit-search-results-button,
+    .nav-search input::-webkit-search-results-decoration {
+      -webkit-appearance: none;
+      appearance: none;
+      display: none;
     }
 
     .nav-search input::placeholder {
@@ -1204,7 +1215,7 @@
 
       <div class="nav-right">
         <div class="nav-search" id="navSearchBox">
-          <input type="text" id="searchInput" placeholder="Search anime..." oninput="handleSearchInput()" onfocus="updateSearchPanelPosition()" onkeydown="if(event.key==='Enter') searchAnime()">
+          <input type="search" id="searchInput" placeholder="Search anime..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="handleSearchInput()" onfocus="updateSearchPanelPosition()" onkeydown="if(event.key==='Enter') searchAnime()">
           <button onclick="searchAnime()" title="Cari">
             <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"/>
@@ -1694,8 +1705,6 @@
       if (Array.isArray(rawEpisodesData)) {
         rawEpisodesData.forEach((entry, arrayIndex) => {
           if (entry == null || entry === false) return;
-          // Jika Firebase mengembalikan array ber-index 1..N (slot 0 kosong/null),
-          // key episode aslinya adalah arrayIndex (bukan arrayIndex + 1).
           const hasLeadingSparseSlot = rawEpisodesData[0] == null;
           const inferredEpNumber = (entry && typeof entry === 'object' && entry.episode != null)
             ? extractEpNumberFromRaw(entry.episode)
